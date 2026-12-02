@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23D6403C'/%3E%3Cpolyline points='4 12 8 12 10 6 13 18 15 12 20 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Roboto+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Roboto+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
 --paper:#FAF4EC;--surface:#FFFCF7;--surface-2:#F5EDE1;--surface-3:#EFE4D3;
@@ -23,7 +23,7 @@
 --fd:'Archivo Black','Archivo',sans-serif;
 --fb:'Archivo',system-ui,sans-serif;
 --fm:'Roboto Mono',ui-monospace,Menlo,monospace;
---fn:'Space Grotesk','Roboto Mono',system-ui,sans-serif;
+--fn:'Sora','Archivo',system-ui,sans-serif;
 --fbrand:'Space Grotesk','Archivo',sans-serif;
 --num:'tnum' 1,'lnum' 1;
 --sh:0 1px 2px rgba(80,55,25,.06),0 10px 28px rgba(80,55,25,.08);
@@ -459,6 +459,9 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:point
 .stc{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px 16px;box-shadow:var(--sh);overflow:hidden;animation:fadeUp .5s ease both}
 .stc:nth-child(2){animation-delay:.06s}.stc:nth-child(3){animation-delay:.12s}.stc:nth-child(4){animation-delay:.18s}
 .stc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--sc)}
+.stc.click{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.stc.click:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(80,55,25,.15)}
+.stc.click:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .stt{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .stl{font:600 9px var(--fm);letter-spacing:.13em;color:var(--ink-3)}
 .sti{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--sci);background:var(--scs)}
@@ -473,9 +476,17 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:point
 .ccard{padding:16px;animation:fadeUp .5s .1s ease both}
 .cch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .cct{font:600 10px var(--fm);letter-spacing:.14em;color:var(--ink-3)}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .leg{display:flex;gap:11px;flex-wrap:wrap}
 .leg span{display:inline-flex;align-items:center;gap:5px;font:500 10.5px var(--fb);color:var(--ink-2)}
 .leg i{width:11px;height:11px;border-radius:3px}
+.legbtn{gap:6px;margin-bottom:12px}
+.lgb{display:inline-flex;align-items:center;gap:6px;font:600 10.5px var(--fb);color:var(--ink-2);padding:5px 11px;border-radius:99px;border:1.5px solid var(--line-strong);background:#fff;cursor:pointer;transition:.13s}
+.lgb i{width:11px;height:11px;border-radius:3px;flex:none}
+.lgb:hover{border-color:var(--ink-2);color:var(--ink)}
+.lgb.on{border-color:var(--ink-2);box-shadow:0 1px 4px rgba(80,55,25,.12)}
+.lgb.off{opacity:.45;text-decoration:line-through}
+.lgb.off i{filter:grayscale(1)}
 .lp{background:var(--red)}.lr{background:repeating-linear-gradient(45deg,var(--blue) 0 3px,#7EA6E4 3px 5px)}
 .lj{background:var(--amber)}.ln{background:repeating-linear-gradient(-45deg,var(--green) 0 3px,#6FD9B4 3px 5px)}
 .csvg{width:100%;height:auto;display:block}
@@ -489,6 +500,9 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:point
 @keyframes grow{from{transform:scaleY(0)}}
 .cempty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 10px;color:var(--ink-3);font-size:12px;text-align:center}
 .ocr{display:flex;align-items:center;gap:10px;padding:7px 0}
+.ocr[data-act]{cursor:pointer;border-radius:9px;padding:7px 8px;transition:background .13s,box-shadow .13s}
+.ocr[data-act]:hover{background:var(--surface-2)}
+.ocr.on{background:var(--blue-soft);box-shadow:inset 0 0 0 1.5px #C6DAF4}
 .ocn{font:600 10px var(--fm);color:var(--ink-3);width:14px;flex:none}
 .ocm{flex:1;min-width:0}
 .ocnm{display:flex;align-items:baseline;gap:7px;margin-bottom:4px}
@@ -497,8 +511,10 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:point
 .ocb{height:8px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
 .ocb span{display:block;height:100%;border-radius:99px;animation:growW .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes growW{from{width:0!important}}
+.ocsub{display:block;font:500 9px var(--fm);color:var(--ink-3);margin-top:3px}
 .ocv{font:700 13px var(--fn);font-variant-numeric:tabular-nums;text-align:right;flex:none}
 .ocv small{display:block;font:500 9px var(--fm);color:var(--ink-3)}
+.ocu{font:600 9px var(--fm);color:var(--ink-3);margin-left:3px}
 .tool{margin-top:14px;padding:13px 15px;animation:fadeUp .5s .16s ease both}
 .tbr{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
 .tbr+.tbr{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
@@ -822,7 +838,7 @@ body>*:not(#printArea){display:none!important}
 .p-tbl{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:12px;font-variant-numeric:tabular-nums}
 .p-tbl th,.p-tbl td{border:1px solid #555;padding:5px 7px;text-align:left;vertical-align:top}
 .p-tbl th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9px;text-transform:uppercase}
-.p-tbl .r{text-align:right;font-family:'Space Grotesk','Roboto Mono',sans-serif}
+.p-tbl .r{text-align:right;font-family:'Sora','Archivo',sans-serif}
 .p-tbl .nc{background:#EAFBF3!important;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-tbl .tc{background:#FDF4E3!important;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-tbl .sc{background:#E8F0FB!important;font-family:'Roboto Mono',monospace;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -836,13 +852,13 @@ body>*:not(#printArea){display:none!important}
 .p-id td:first-child{background:#f2f2f2!important;font-weight:600;width:150px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-net{border:2px solid #0B6E50;border-radius:8px;padding:9px 12px;margin:0 0 12px;background:#EAFBF3!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-net label{font:600 8.5px 'Roboto Mono',monospace;letter-spacing:.12em;color:#0B6E50;display:block}
-.p-net b{font:700 23px 'Space Grotesk',sans-serif;color:#0B6E50;display:block;margin-top:2px}
-.p-net span{font:500 10px 'Space Grotesk',sans-serif;color:#3C7A63}
+.p-net b{font:700 23px 'Sora','Archivo',sans-serif;color:#0B6E50;display:block;margin-top:2px}
+.p-net span{font:500 10px 'Sora','Archivo',sans-serif;color:#3C7A63}
 .p-time{border:1.5px solid #6438A8;border-radius:8px;padding:8px 12px;margin:0 0 12px;background:#F3EDFB!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-time label{font:600 8.5px 'Roboto Mono',monospace;letter-spacing:.12em;color:#6438A8;display:block}
-.p-time b{font:700 17px 'Space Grotesk',sans-serif;color:#4A2585;display:block;margin-top:2px}
-.p-time span{font:500 10px 'Space Grotesk',sans-serif;color:#6B4C9E}
-.p-line{font:600 10px 'Space Grotesk',sans-serif;color:#7A4E06;margin:-8px 0 8px}
+.p-time b{font:700 17px 'Sora','Archivo',sans-serif;color:#4A2585;display:block;margin-top:2px}
+.p-time span{font:500 10px 'Sora','Archivo',sans-serif;color:#6B4C9E}
+.p-line{font:600 10px 'Sora','Archivo',sans-serif;color:#7A4E06;margin:-8px 0 8px}
 .p-ket{border-left:3px solid #7B4FC0;padding:5px 9px;margin:0 0 12px;background:#F8F4FD!important;font-size:10px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-ket b{color:#4A2585}
 .p-sign{width:100%;margin-top:26px;font-size:11px;text-align:center;border:none}
@@ -1212,8 +1228,8 @@ html{scroll-behavior:auto}}
 </div>
 <div class="sgrid" id="hStats"></div>
 <div class="cgrid">
-<div class="card ccard"><header class="cch"><span class="cct">PRODUKSI 7 HARI TERAKHIR</span><div class="leg"><span><i class="lp"></i>Pack</span><span><i class="lr"></i>Roll</span><span><i class="ln"></i>Bersih</span><span><i class="lj"></i>Reject</span></div></header><div id="barChart"></div></div>
-<div class="card ccard"><header class="cch"><span class="cct" id="opChartT">OPERATOR TERAKTIF · 7 HARI</span><span class="cct">hasil bersih</span></header><div id="opChart"></div></div>
+<div class="card ccard"><header class="cch"><span class="cct">PRODUKSI 7 HARI TERAKHIR</span><span class="cct" id="cuLbl"></span></header><div class="ctabs" id="cTabs"></div><div class="leg legbtn" id="cLeg"></div><div id="barChart"></div></div>
+<div class="card ccard"><header class="cch"><span class="cct" id="opChartT">OPERATOR TERAKTIF · 7 HARI</span><span class="cct">hasil bersih · klik = filter</span></header><div id="opChart"></div></div>
 </div>
 <div class="card tool">
 <div class="tbr">
@@ -1540,6 +1556,7 @@ const bEx=()=>({key:uid(),waktu:'',ket:''});
 const bForm=()=>({mode:'create',editId:null,operatorId:(S.me&&S.me.role==='operator')?S.me.kode:'',date:today(),shift:autoShift(),jenis:'pack',multi:false,items:[bItem()],hasCut:'tidak',cut:[bCut()],hasAgenda:'ya',agenda:[bAg()],hasExtra:'tidak',extra:[bEx()]});
 let S={mode:'local',me:null,view:'login',profiles:[],products:[],reports:[],audit:[],views:[],sound:true,uq:'',dir:[],dirSrc:'seed',lastRole:'',
 lmode:'kode',lemail:'',acct:[],acctRun:false,prov:'unknown',rawErr:'',
+cu:'unit',cs:{pack:true,roll:true,hasil:true,bersih:true,reject:true},
 f:{q:'',operator:'all',jenis:'all',status:'all',period:'all',sort:'dateDesc',arch:false},
 sel:new Set(),vsel:new Set(),vtab:'submit',utab:'pengguna',drawer:null,hl:null,form:null,sync:null};
 S.form=bForm();
@@ -1586,6 +1603,10 @@ const rS=r=>(r.items||[]).reduce((a,i)=>a+num(i.setting),0);
 const rO=r=>(r.items||[]).reduce((a,i)=>a+num(i.ops),0);
 const rKC=r=>(r.items||[]).filter(i=>iK(i)).length;
 const rK1=r=>{const i=(r.items||[]).find(x=>iK(x));return i?iK(i):''};
+const sumF=(a,f)=>a.reduce((x,r)=>x+f(r),0);
+const rFam=r=>{const u=rUnit(r);return u==='meter'?'meter':(u==='pack'||u==='roll')?'unit':'none'};
+const unitRows=a=>a.filter(r=>rFam(r)==='unit');
+const meterRows=a=>a.filter(r=>rFam(r)==='meter');
 const jB=j=>{const m=JENIS[j]||JENIS.pack;return `<span class="badge b-${m.cls}">${icon(m.icon,11)} ${m.short}</span>`};
 const sB=s=>{const m=ST[s]||ST.submit;return `<span class="badge ${m.cls}">${icon(m.icon,11)} ${m.short}</span>`};
 const rB=r=>{const m=ROLES[r]||ROLES.operator;return `<span class="badge ${m.cls}">${icon(m.icon,11)} ${m.short}</span>`};
@@ -2245,42 +2266,77 @@ ${k?`<div class="rcket">${icon('note',13)}<span>${esc(clip(k,120))}${kc>1?` <b>+
 ${p?`<div class="rcnet ${nCls(n)}"><div><label>TOTAL HASIL BERSIH</label><b>${fNum(n)} <span style="font-size:11px">${u}</span></b></div><span class="calc">${fNum(h)} − ${fNum(j)}</span></div>`:''}
 <div class="rcst"><div class="rcs"><label>HASIL</label><b>${p?fNum(h):'—'} <small>${p?u:''}</small></b></div><div class="rcs"><label>REJECT</label><b>${p?fNum(j):'—'} ${p?`<small>${rt.toFixed(1)}%</small>`:''}</b></div><div class="rcs time"><label>WAKTU TOTAL</label><b>${fMin(w)}</b></div><div class="rcs"><label>KEG. LAINNYA</label><b>${fMin(x)}</b></div></div>
 <div class="rcacts"><button class="btn btn-ghost btn-sm" data-act="eye" data-id="${r.id}">${icon('eye',13)} Detail</button>${canEdit(r)?`<button class="btn btn-ghost btn-sm" data-act="edit" data-id="${r.id}">${icon('pencil',13)} Edit</button>`:''}${canV()&&r.status==='submit'&&!r.deletedAt?`<button class="btn btn-green btn-sm" data-act="verify" data-id="${r.id}">${icon('check',13)} Verifikasi</button>`:''}${canA()?`<button class="ib danger" data-act="del" data-id="${r.id}">${icon(r.deletedAt?'undo':'trash',15)}</button>`:''}</div></article>`}
-const stat=(c,i,l,v,s)=>`<div class="stc ${c}"><div class="stt"><span class="stl">${l}</span><span class="sti">${icon(i,16)}</span></div><div class="stv" data-count="${v}">0</div><div class="sts">${s}</div></div>`;
+const stat=(c,i,l,v,s,act,u)=>`<div class="stc ${c}${act?' click':''}"${act?` data-act="${act}" data-u="${u}" role="button" tabindex="0" title="Klik: fokuskan grafik ke satuan ini"`:''}><div class="stt"><span class="stl">${l}</span><span class="sti">${icon(i,16)}</span></div><div class="stv" data-count="${v}">0</div><div class="sts">${s}</div></div>`;
 function countUp(el,to){const d=650,t0=performance.now();const s=t=>{if(!el.isConnected)return;const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=fNum(to*e);if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)}
-function barChart(){const src=vis(),T=today(),days=[...Array(7)].map((_,i)=>addDays(T,i-6));
-const d=days.map(x=>{let p=0,r=0,j=0,n=0;src.forEach(y=>{if(y.date===x){if(y.jenis==='pack')p+=rH(y);if(y.jenis==='roll')r+=rH(y);j+=rJ(y);n+=rN(y)}});return{d:x,p,r,j,n}});
-if(d.every(x=>!x.p&&!x.r&&!x.j))return `<div class="cempty">${icon('barChart',24)}<p>Belum ada produksi 7 hari terakhir.<br>Grafik terisi setelah laporan disimpan.</p></div>`;
-const nice=Math.ceil(Math.max(50,...d.map(x=>Math.max(x.p,x.r,x.j,x.n)))/50)*50;
+function chartData(){const src=vis(),T=today(),days=[...Array(7)].map((_,i)=>addDays(T,i-6));
+return days.map(d=>{const day=src.filter(r=>r.date===d),un=unitRows(day),me=meterRows(day);
+return{d,
+pack:sumF(un.filter(r=>rUnit(r)==='pack'),rH),
+roll:sumF(un.filter(r=>rUnit(r)==='roll'),rH),
+uN:sumF(un,rN),uJ:sumF(un,rJ),
+mH:sumF(me,rH),mN:sumF(me,rN),mJ:sumF(me,rJ),
+cH:sumF(day,rCH),cN:sumF(day,rCN),cJ:sumF(day,rCJ)}})}
+const CSER={
+unit:[{k:'pack',l:'Pack',f:'#D6403C',u:'pack',get:x=>x.pack},
+{k:'roll',l:'Roll',f:'url(#hB)',u:'roll',get:x=>x.roll},
+{k:'bersih',l:'Bersih',f:'url(#hN)',u:'unit',get:x=>x.uN},
+{k:'reject',l:'Reject',f:'#E8940F',u:'unit',get:x=>x.uJ}],
+meter:[{k:'hasil',l:'Hasil (m)',f:'#D6403C',u:'m',get:x=>x.mH},
+{k:'bersih',l:'Bersih (m)',f:'url(#hN)',u:'m',get:x=>x.mN},
+{k:'reject',l:'Reject (m)',f:'#E8940F',u:'m',get:x=>x.mJ}],
+pcs:[{k:'hasil',l:'Hasil (pcs)',f:'#0FA3A3',u:'pcs',get:x=>x.cH},
+{k:'bersih',l:'Bersih (pcs)',f:'url(#hN)',u:'pcs',get:x=>x.cN},
+{k:'reject',l:'Reject (pcs)',f:'#E8940F',u:'pcs',get:x=>x.cJ}]};
+const CU_LBL={unit:'pack / roll (unit)',meter:'meter (panjang · Flexo)',pcs:'pcs (cutting core)'};
+function chartTabs(){return [['unit','Pack & Roll · unit'],['meter','Panjang · Flexo · m'],['pcs','Cutting Core · pcs']].map(([u,l])=>`<button type="button" class="chip ${S.cu===u?'active':''}" data-act="cunit" data-u="${u}" aria-pressed="${S.cu===u}">${l}</button>`).join('')}
+function chartLegend(){return CSER[S.cu].map(s=>{const on=S.cs[s.k];
+const sw=s.f==='url(#hB)'?'repeating-linear-gradient(45deg,var(--blue) 0 3px,#7EA6E4 3px 5px)':s.f==='url(#hN)'?'repeating-linear-gradient(-45deg,var(--green) 0 3px,#6FD9B4 3px 5px)':s.f;
+return `<button type="button" class="lgb ${on?'on':'off'}" data-act="cseries" data-k="${s.k}" aria-pressed="${on}" title="Klik untuk ${on?'menyembunyikan':'menampilkan'} seri ${s.l}"><i style="background:${sw}"></i>${s.l}</button>`}).join('')}
+function barChart(){const d=chartData(),T=today();
+const ser=CSER[S.cu].filter(s=>S.cs[s.k]);
+const ul=CU_LBL[S.cu];
+if(!ser.length)return `<div class="cempty">${icon('barChart',24)}<p>Semua keterangan dimatikan.<br>Aktifkan minimal satu keterangan di atas untuk melihat grafik.</p></div>`;
+if(d.every(x=>ser.every(s=>!s.get(x))))return `<div class="cempty">${icon('barChart',24)}<p>Belum ada produksi ${ul} 7 hari terakhir.<br>Grafik terisi setelah laporan disimpan.</p></div>`;
+const nice=Math.ceil(Math.max(50,...d.map(x=>Math.max(...ser.map(s=>s.get(x)),0)))/50)*50;
 const W=720,H=250,L=46,R=10,Tp=18,B=30,pw=W-L-R,ph=H-Tp-B,gw=pw/7;
-let s=`<svg viewBox="0 0 ${W} ${H}" class="csvg" role="img" aria-label="Grafik produksi 7 hari"><defs><pattern id="hB" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#236FD6"/><rect width="2.2" height="6" fill="rgba(255,255,255,.45)"/></pattern><pattern id="hN" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="#129D72"/><rect width="2.2" height="6" fill="rgba(255,255,255,.5)"/></pattern></defs>`;
+let s=`<svg viewBox="0 0 ${W} ${H}" class="csvg" role="img" aria-label="Grafik produksi 7 hari (${ul})"><defs><pattern id="hB" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#236FD6"/><rect width="2.2" height="6" fill="rgba(255,255,255,.45)"/></pattern><pattern id="hN" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="#129D72"/><rect width="2.2" height="6" fill="rgba(255,255,255,.5)"/></pattern></defs>`;
 for(let k=0;k<=4;k++){const y=Tp+ph-ph*k/4;s+=`<line class="gl" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text class="gt" x="${L-7}" y="${y+3}" text-anchor="end">${fNum(nice*k/4)}</text>`}
+const bw=Math.max(8,Math.min(20,Math.floor(56/ser.length))),g=4,tot=bw*ser.length+g*(ser.length-1);
 d.forEach((x,i)=>{const cx=L+gw*i+gw/2,t=x.d===T;
 if(t)s+=`<rect x="${L+gw*i+2}" y="${Tp}" width="${gw-4}" height="${ph}" rx="6" fill="rgba(214,64,60,.06)"/>`;
-const bw=13,rw=7,g=4,tot=bw*3+rw+g*3;let bx=cx-tot/2;
-[{v:x.p,f:'#D6403C',l:'Pack',w:bw},{v:x.r,f:'url(#hB)',l:'Roll',w:bw},{v:x.n,f:'url(#hN)',l:'Bersih',w:bw},{v:x.j,f:'#E8940F',l:'Reject',w:rw}].forEach((b,bi)=>{
-const h=ph*Math.max(b.v,0)/nice,y=Tp+ph-h;
-if(b.v>0){s+=`<rect class="bar" style="animation-delay:${i*60+bi*40}ms" x="${bx.toFixed(1)}" y="${y.toFixed(1)}" width="${b.w}" height="${Math.max(h,2).toFixed(1)}" rx="2.5" fill="${b.f}"><title>${fShort(x.d)} — ${b.l}: ${fNum(b.v)}</title></rect><text class="cv" x="${(bx+b.w/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle">${b.v}</text>`}
-bx+=b.w+g});
+let bx=cx-tot/2;
+ser.forEach((b,bi)=>{const v=b.get(x),h=ph*Math.max(v,0)/nice,y=Tp+ph-h;
+if(v>0){s+=`<rect class="bar" style="animation-delay:${i*60+bi*40}ms" x="${bx.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${Math.max(h,2).toFixed(1)}" rx="2.5" fill="${b.f}"><title>${fShort(x.d)} — ${b.l}: ${fNum(v)} ${b.u}</title></rect><text class="cv" x="${(bx+bw/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle">${fNum(v)}</text>`}
+bx+=bw+g});
 const dd=new Date(x.d+'T00:00:00');
 s+=`<text class="cl ${t?'today':''}" x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle">${dd.toLocaleDateString('id-ID',{weekday:'short'})} ${dd.getDate()}/${dd.getMonth()+1}</text>`});
 return s+'</svg>'}
 function opChart(){const T=today(),l7=vis().filter(r=>r.date>=addDays(T,-6)),m={};
-l7.forEach(r=>{const x=m[r.operatorId]||(m[r.operatorId]={u:0,c:0});x.u+=rN(r);x.c++});
-const a=Object.entries(m).map(([id,x])=>({o:prof(id)||dirOf(id)||{nama:id,warna:'#999',mesin:''},...x})).sort((x,y)=>y.u-x.u||y.c-x.c).slice(0,6);
+l7.forEach(r=>{const x=m[r.operatorId]||(m[r.operatorId]={unit:0,meter:0,pcs:0,c:0});const f=rFam(r);if(f==='unit')x.unit+=rN(r);else if(f==='meter')x.meter+=rN(r);x.pcs+=rCN(r);x.c++});
+const a=Object.entries(m).map(([id,x])=>({o:prof(id)||dirOf(id)||{nama:id,warna:'#999',mesin:''},id,...x})).sort((x,y)=>Math.max(y.unit,y.meter,y.pcs)-Math.max(x.unit,x.meter,x.pcs)||y.c-x.c).slice(0,6);
 if(!a.length)return `<div class="cempty">${icon('users',24)}<p>Belum ada aktivitas 7 hari terakhir.</p></div>`;
-const mx=Math.max(...a.map(x=>Math.abs(x.u)),1);
-return a.map((x,i)=>`<div class="ocr"><span class="ocn">${i+1}</span><span class="av sm" style="--av:${x.o.warna||'#999'}">${ini(x.o.nama)}</span><div class="ocm"><div class="ocnm"><b>${esc(x.o.nama)}</b><small>${esc(x.o.mesin||'')}</small></div><div class="ocb"><span style="width:${Math.max(Math.abs(x.u)/mx*100,x.u!==0?3:0).toFixed(1)}%;background:${x.u<0?'var(--red)':(x.o.warna||'#999')};animation-delay:${i*70}ms"></span></div></div><div class="ocv">${fNum(x.u)}<small>${x.c} lap.</small></div></div>`).join('')}
+const mx=Math.max(...a.map(x=>Math.max(x.unit,x.meter,x.pcs)),1);
+return a.map((x,i)=>{const prim=x.unit>0?{v:x.unit,u:'unit'}:x.meter>0?{v:x.meter,u:'m'}:{v:x.pcs,u:'pcs'};
+const subs=[];if(x.meter>0&&prim.u!=='m')subs.push(`panjang ${fNum(x.meter)} m`);if(x.pcs>0&&prim.u!=='pcs')subs.push(`cutting ${fNum(x.pcs)} pcs`);if(x.unit>0&&prim.u!=='unit')subs.push(`unit ${fNum(x.unit)}`);
+const on=S.f.operator===x.id;
+return `<div class="ocr ${on?'on':''}" data-act="opfocus" data-id="${esc(x.id)}" role="button" tabindex="0" title="Klik untuk memfilter riwayat ke operator ini"><span class="ocn">${i+1}</span><span class="av sm" style="--av:${x.o.warna||'#999'}">${ini(x.o.nama)}</span><div class="ocm"><div class="ocnm"><b>${esc(x.o.nama)}</b><small>${esc(x.o.mesin||'')}</small></div><div class="ocb"><span style="width:${Math.max(Math.abs(prim.v)/mx*100,prim.v!==0?3:0).toFixed(1)}%;background:${prim.v<0?'var(--red)':(x.o.warna||'#999')};animation-delay:${i*70}ms"></span></div>${subs.length?`<span class="ocsub">${subs.join(' · ')}</span>`:''}</div><div class="ocv">${fNum(prim.v)}<span class="ocu">${prim.u}</span><small>${x.c} lap.</small></div></div>`}).join('')}
+function renderCharts(){$('#cTabs').innerHTML=chartTabs();$('#cLeg').innerHTML=chartLegend();$('#cuLbl').textContent='satuan: '+CU_LBL[S.cu];$('#barChart').innerHTML=barChart();$('#opChart').innerHTML=opChart()}
 function savedChips(){$('#savedChips').innerHTML=S.views.map(v=>{const on=JSON.stringify(v.f)===JSON.stringify(S.f);
 return `<span class="chip saved ${on?'active':''}" role="button" tabindex="0" data-act="view-apply" data-id="${v.id}">${icon('bookmark',11)} ${esc(v.name)}<button class="chipx" data-act="view-del" data-id="${v.id}" title="Hapus">${icon('x',10)}</button></span>`}).join('')}
-function renderHist(){const all=vis(),rows=filtered(),T=today(),sum=(a,f)=>a.reduce((x,r)=>x+f(r),0);
+function renderHist(){const all=vis(),rows=filtered(),T=today();
 const td=all.filter(r=>r.date===T),l7=all.filter(r=>r.date>=addDays(T,-6));
-const p7=sum(l7.filter(r=>r.jenis==='pack'),rH),r7=sum(l7.filter(r=>r.jenis==='roll'),rH),j7=sum(l7,rJ),n7=sum(l7,rN),h7=sum(l7,rH),w7=sum(l7,rW);
-$('#hStats').innerHTML=stat('st-green','sigma','HASIL BERSIH · 7 HARI',n7,`hari ini ${fNum(sum(td,rN))} unit · hasil − reject`)+
-stat('st-red','package','PACK · 7 HARI',p7,`bersih <b>${fNum(sum(l7.filter(r=>r.jenis==='pack'),rN))}</b> pack`)+
-stat('st-blue','roll','ROLL · 7 HARI',r7,`bersih <b>${fNum(sum(l7.filter(r=>r.jenis==='roll'),rN))}</b> roll`)+
-stat('st-amber','timer','TOTAL WAKTU · 7 HARI',w7,`${fMin(w7)} · reject ${fNum(j7)} (${rate(h7,j7).toFixed(1)}%)`);
+const un7=unitRows(l7),me7=meterRows(l7);
+const uN7=sumF(un7,rN),p7=sumF(un7.filter(r=>rUnit(r)==='pack'),rH),r7=sumF(un7.filter(r=>rUnit(r)==='roll'),rH);
+const mN7=sumF(me7,rN),mH7=sumF(me7,rH),mJ7=sumF(me7,rJ);
+const cN7=sumF(l7,rCN),cH7=sumF(l7,rCH),cJ7=sumF(l7,rCJ);
+const w7=sumF(l7,rW),uJ7=sumF(un7,rJ),uH7=sumF(un7,rH);
+$('#hStats').innerHTML=
+stat('st-green','sigma','BERSIH · PACK + ROLL',uN7,`pack ${fNum(p7)} · roll ${fNum(r7)} · hari ini ${fNum(sumF(unitRows(td),rN))} unit`,'cunit','unit')+
+stat('st-red','activity','PANJANG · FLEXO (M)',mN7,`${fNum(mH7)} m hasil − ${fNum(mJ7)} m reject · operator Flexo`,'cunit','meter')+
+stat('st-blue','database','CUTTING CORE (PCS)',cN7,`${fNum(cH7)} pcs hasil − ${fNum(cJ7)} pcs reject`,'cunit','pcs')+
+stat('st-amber','timer','TOTAL WAKTU · 7 HARI',w7,`${fMin(w7)} · reject unit ${fNum(uJ7)} (${rate(uH7,uJ7).toFixed(1)}%)`);
 $$('#hStats [data-count]').forEach(e=>countUp(e,Number(e.dataset.count)));
-$('#barChart').innerHTML=barChart();$('#opChart').innerHTML=opChart();
+renderCharts();
 $$('#periodChips .chip[data-period]').forEach(c=>c.classList.toggle('active',c.dataset.period===S.f.period));
 $('#archChip').classList.toggle('active',S.f.arch);savedChips();
 $$('#hTable th[data-sort]').forEach(th=>{const s=th.dataset.sort,c=S.f.sort;th.classList.toggle('sorted',c.startsWith(s));th.querySelector('.sarr').textContent=c===s+'Asc'?'▲':c===s+'Desc'?'▼':''});
@@ -2291,7 +2347,7 @@ if(hide)$('#hEmpty').innerHTML=none?`<svg class="flat" viewBox="0 0 320 44"><pat
 :`<svg class="flat" viewBox="0 0 320 44"><path d="M0 22 L320 22" fill="none" stroke="#D8C9B2" stroke-width="2" stroke-dasharray="4 6"/></svg><h3>Tidak ada hasil untuk filter ini</h3><p>Coba ubah kata kunci, operator, jenis, status, atau periode.</p><div class="ebtns"><button class="btn btn-ghost" data-act="filter-reset">${icon('rotate',14)} Reset Filter</button></div>`;
 const b=$('#bulkBar');b.hidden=S.sel.size===0;
 if(S.sel.size){const sr=S.reports.filter(r=>S.sel.has(r.id));
-b.innerHTML=`${icon('check',15)} <b>${S.sel.size} dipilih</b> · bersih <b>${fNum(sum(sr,rN))}</b> unit · waktu <b>${fMin(sum(sr,rW))}</b><span class="bba">
+b.innerHTML=`${icon('check',15)} <b>${S.sel.size} dipilih</b> · unit <b>${fNum(sumF(unitRows(sr),rN))}</b> · panjang <b>${fNum(sumF(meterRows(sr),rN))} m</b> · cutting <b>${fNum(sumF(sr,rCN))} pcs</b> · waktu <b>${fMin(sumF(sr,rW))}</b><span class="bba">
 ${canE()?`<button class="btn btn-x btn-sm" data-act="bulk-xlsx">${icon('sheet',13)} Excel</button><button class="btn btn-ghost btn-sm" data-act="bulk-csv">${icon('download',13)} CSV</button>`:''}
 ${canV()&&!S.f.arch?`<button class="btn btn-green btn-sm" data-act="bulk-verify">${icon('checkCircle',13)} Verifikasi</button>`:''}
 ${canA()?`<button class="btn ${S.f.arch?'btn-ghost':'btn-danger'} btn-sm" data-act="bulk-del">${icon(S.f.arch?'undo':'trash',13)} ${S.f.arch?'Pulihkan':'Arsipkan'}</button>`:''}
@@ -2299,7 +2355,7 @@ ${canP()&&S.f.arch?`<button class="btn btn-danger btn-sm" data-act="bulk-purge">
 <button class="btn btn-ghost btn-sm" data-act="bulk-clear">Batal</button></span>`}
 const ids=rows.map(r=>r.id),sv=ids.filter(i=>S.sel.has(i)).length,ca=$('#chkAll');
 ca.checked=rows.length>0&&sv===rows.length;ca.indeterminate=sv>0&&sv<rows.length;
-$('#hFoot').innerHTML=`MENAMPILKAN ${rows.length} DARI ${all.length} LAPORAN · HASIL ${fNum(sum(rows,rH))} − REJECT ${fNum(sum(rows,rJ))} = <b>BERSIH ${fNum(sum(rows,rN))} UNIT</b> · WAKTU ${fMin(sum(rows,rW))}`;
+$('#hFoot').innerHTML=`MENAMPILKAN ${rows.length} DARI ${all.length} LAPORAN · UNIT: hasil ${fNum(sumF(unitRows(rows),rH))} − reject ${fNum(sumF(unitRows(rows),rJ))} = <b>${fNum(sumF(unitRows(rows),rN))}</b> · PANJANG: <b>${fNum(sumF(meterRows(rows),rN))} m</b> · CUTTING: <b>${fNum(sumF(rows,rCN))} pcs</b> · WAKTU ${fMin(sumF(rows,rW))}`;
 $('#hCount').textContent=`${all.length} LAPORAN`;buildTabs();
 if(S.hl){const t=$(`#hBody tr[data-row="${S.hl}"]`);if(t)t.classList.add('flash');const c=$(`#hCards [data-row="${S.hl}"]`);if(c)c.classList.add('flash');S.hl=null}}
 function refresh(){buildTabs();if(S.view==='history')renderHist();if(S.view==='verify')renderVer();if(S.view==='users')renderUsers();
@@ -2310,9 +2366,9 @@ $('#cSub').textContent=c.submit;$('#cRev').textContent=c.revisi;$('#cVer').textC
 $$('#vTabs .chip').forEach(b=>b.classList.toggle('active',b.dataset.tab===S.vtab));
 const w=live.filter(r=>r.status==='submit');
 $('#vStats').innerHTML=stat('st-amber','clock','MENUNGGU VERIFIKASI',c.submit,`${new Set(w.map(r=>r.operatorId)).size} operator menunggu`)+
-stat('st-green','sigma','BERSIH MENUNGGU',w.reduce((a,r)=>a+rN(r),0),'unit siap diverifikasi')+
+stat('st-green','sigma','BERSIH UNIT MENUNGGU',sumF(unitRows(w),rN),`panjang ${fNum(sumF(meterRows(w),rN))} m · cutting ${fNum(sumF(w,rCN))} pcs`)+
 stat('st-red','alert','PERLU REVISI',c.revisi,'dikembalikan ke operator')+
-stat('st-blue','checkCircle','TERVERIFIKASI',c.verified,`bersih ${fNum(live.filter(r=>r.status==='verified').reduce((a,r)=>a+rN(r),0))} unit`);
+stat('st-blue','checkCircle','TERVERIFIKASI',c.verified,`bersih unit ${fNum(sumF(unitRows(live.filter(r=>r.status==='verified')),rN))}`);
 $$('#vStats [data-count]').forEach(e=>countUp(e,Number(e.dataset.count)));
 const rows=live.filter(r=>r.status===S.vtab).sort(CMP.dateDesc);
 $('#vQueue').innerHTML=rows.map(vCard).join('');$('#vEmpty').hidden=rows.length>0;
@@ -2796,6 +2852,7 @@ if($('#drawer').classList.contains('open')){closeDrawer();return}
 $('#uMenu').hidden=true;if(e.target.id==='fl-q'&&e.target.value){e.target.value='';S.f.q='';renderHist()}}
 if(e.key==='Enter'&&e.target.id==='moI'&&!e.shiftKey){e.preventDefault();closeMo(e.target.value.trim()||null)}
 if(e.key==='Enter'&&e.target.matches&&e.target.matches('.chip.saved'))e.target.click();
+if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.stc.click,.ocr[data-act]')){e.preventDefault();e.target.click();return}
 if(e.key==='/'&&S.view==='history'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#fl-q').focus()}});
 $('#scrim').addEventListener('click',closeDrawer);
 $('#modalW').addEventListener('click',e=>{if(e.target.id==='modalW')closeMo(moPrompt?null:false)});
@@ -2882,6 +2939,9 @@ case 'agenda-add':{S.form.agenda.push(bAg());renderAgenda();sumOther();sfx.tick(
 case 'agenda-del':S.form.agenda=S.form.agenda.filter(x=>x.key!==t.dataset.key);if(!S.form.agenda.length)S.form.agenda.push(bAg());renderAgenda();sumOther();sfx.del();break;
 case 'period':S.f.period=t.dataset.period;renderHist();break;
 case 'arch':S.f.arch=!S.f.arch;S.sel.clear();renderHist();sfx.tick();break;
+case 'cunit':S.cu=t.dataset.u;renderCharts();sfx.tick();break;
+case 'cseries':{const k=t.dataset.k;S.cs[k]=!S.cs[k];renderCharts();sfx.tick();break}
+case 'opfocus':{const id=t.dataset.id;S.f.operator=S.f.operator===id?'all':id;syncTool();renderHist();sfx.tick();break}
 case 'view-apply':{const v=S.views.find(x=>x.id===t.dataset.id);if(v){S.f={...S.f,...v.f};if(S.me.role==='operator')S.f.operator=S.me.kode;syncTool();renderHist();sfx.tick()}break}
 case 'view-del':e.stopPropagation();S.views=S.views.filter(x=>x.id!==t.dataset.id);savePref();renderHist();toast('Tampilan dihapus.',{type:'info',icon:'bookmark',duration:2200});break;
 case 'view-save':{const n=await promptBox({title:'Simpan Tampilan Filter',msg:'Kombinasi filter saat ini disimpan sebagai pintasan.',label:'Nama tampilan',placeholder:'cth: Pack Menunggu Verifikasi'});
