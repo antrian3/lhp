@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23D6403C'/%3E%3Cpolyline points='4 12 8 12 10 6 13 18 15 12 20 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Roboto+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Noto+Sans+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
 --paper:#FAF4EC;--surface:#FFFCF7;--surface-2:#F5EDE1;--surface-3:#EFE4D3;
@@ -22,7 +22,7 @@
 --plum:#7B4FC0;--plum-soft:#F0E9F9;--teal:#0FA3A3;--teal-soft:#E1F5F5;
 --fd:'Archivo Black','Archivo',sans-serif;
 --fb:'Archivo',system-ui,sans-serif;
---fm:'Roboto Mono',ui-monospace,Menlo,monospace;
+--fm:'Noto Sans Mono',ui-monospace,Menlo,monospace;
 --fn:'Sora','Archivo',system-ui,sans-serif;
 --fbrand:'Space Grotesk','Archivo',sans-serif;
 --num:'tnum' 1,'lnum' 1;
@@ -200,7 +200,7 @@ textarea.inp{resize:vertical;min-height:70px;line-height:1.5}
 .inp:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(214,64,60,.14)}
 .inp.invalid{border-color:var(--red-deep);background:#FFF7F6}
 .inp.num{font-family:var(--fn);font-variant-numeric:tabular-nums;font-size:14px}
-.inp.mono{font-family:var(--fm);font-size:12.5px}
+.inp.mono{font-family:var(--fm);font-size:13px;letter-spacing:.02em}
 .inp-color{padding:4px;height:42px;cursor:pointer}
 .inp:disabled{background:var(--surface-2);color:var(--ink-3);cursor:not-allowed}
 .inp::placeholder{color:#B9BDC7;font-weight:400}
@@ -715,10 +715,10 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:point
 .dc label{font:600 8px var(--fm);letter-spacing:.12em;color:var(--ink-3);display:block}
 .dc b{font:700 12.5px var(--fn);font-variant-numeric:tabular-nums}
 .dc b small{font-size:9px;color:var(--ink-3)}
-.dc.tr b{font-family:var(--fm);font-size:11.5px;word-break:break-all}
+.dc.tr b{font-family:var(--fm);font-size:12.5px;letter-spacing:.02em;word-break:break-all}
 .dc.hl{background:var(--green-soft)}.dc.hl b{color:var(--green)}
 .dc.warn{background:var(--amber-soft)}.dc.warn b{color:#B26F05}
-.dc.sn{background:var(--blue-soft)}.dc.sn b{color:#1D539E;font-family:var(--fm);font-size:12px}
+.dc.sn{background:var(--blue-soft)}.dc.sn b{color:#1D539E;font-family:var(--fm);font-size:12.5px;letter-spacing:.02em}
 .dc.lot{background:var(--plum-soft)}.dc.lot b{color:#5E379C;font-family:var(--fm);font-size:12px}
 .dc.im{background:var(--red-soft)}.dc.im b{color:var(--red-deep)}
 .dc.ih{background:#ECEEF2}.dc.ih b{color:#232733}
@@ -832,7 +832,7 @@ body>*:not(#printArea){display:none!important}
 .p-logo{width:32px;height:32px;background:#D6403C;color:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-brand b{font:700 15px 'Space Grotesk','Archivo',sans-serif;letter-spacing:.07em;display:block}
 .p-brand small{display:block;color:#333;font-size:10px}
-.p-doc{font:600 9px 'Roboto Mono',monospace;color:#333;text-align:right}
+.p-doc{font:600 9px 'Noto Sans Mono',monospace;color:#333;text-align:right}
 .p-title{font:900 16px 'Archivo Black','Archivo',sans-serif;margin:8px 0 2px;text-transform:uppercase}
 .p-sub{color:#333;margin:0 0 11px;font-size:11px}
 .p-tbl{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:12px;font-variant-numeric:tabular-nums}
@@ -841,21 +841,21 @@ body>*:not(#printArea){display:none!important}
 .p-tbl .r{text-align:right;font-family:'Sora','Archivo',sans-serif}
 .p-tbl .nc{background:#EAFBF3!important;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-tbl .tc{background:#FDF4E3!important;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-tbl .sc{background:#E8F0FB!important;font-family:'Roboto Mono',monospace;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-tbl .lc{background:#F3EDFB!important;font-family:'Roboto Mono',monospace;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-tbl .mc{background:#FBEAE8!important;color:#B22F2C;font-family:'Roboto Mono',monospace;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-tbl .hc{background:#ECEEF2!important;color:#232733;font-family:'Roboto Mono',monospace;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-tbl .gc{background:#E4F5EE!important;color:#0B6E50;font-family:'Roboto Mono',monospace;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-tbl .pc{background:#E1F5F5!important;color:#0A7373;font-family:'Roboto Mono',monospace;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-tbl .sc{background:#E8F0FB!important;font-family:'Noto Sans Mono',monospace;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-tbl .lc{background:#F3EDFB!important;font-family:'Noto Sans Mono',monospace;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-tbl .mc{background:#FBEAE8!important;color:#B22F2C;font-family:'Noto Sans Mono',monospace;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-tbl .hc{background:#ECEEF2!important;color:#232733;font-family:'Noto Sans Mono',monospace;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-tbl .gc{background:#E4F5EE!important;color:#0B6E50;font-family:'Noto Sans Mono',monospace;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-tbl .pc{background:#E1F5F5!important;color:#0A7373;font-family:'Noto Sans Mono',monospace;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-id{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px}
 .p-id td{border:1px solid #555;padding:5px 8px}
 .p-id td:first-child{background:#f2f2f2!important;font-weight:600;width:150px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-net{border:2px solid #0B6E50;border-radius:8px;padding:9px 12px;margin:0 0 12px;background:#EAFBF3!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-net label{font:600 8.5px 'Roboto Mono',monospace;letter-spacing:.12em;color:#0B6E50;display:block}
+.p-net label{font:600 8.5px 'Noto Sans Mono',monospace;letter-spacing:.12em;color:#0B6E50;display:block}
 .p-net b{font:700 23px 'Sora','Archivo',sans-serif;color:#0B6E50;display:block;margin-top:2px}
 .p-net span{font:500 10px 'Sora','Archivo',sans-serif;color:#3C7A63}
 .p-time{border:1.5px solid #6438A8;border-radius:8px;padding:8px 12px;margin:0 0 12px;background:#F3EDFB!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-time label{font:600 8.5px 'Roboto Mono',monospace;letter-spacing:.12em;color:#6438A8;display:block}
+.p-time label{font:600 8.5px 'Noto Sans Mono',monospace;letter-spacing:.12em;color:#6438A8;display:block}
 .p-time b{font:700 17px 'Sora','Archivo',sans-serif;color:#4A2585;display:block;margin-top:2px}
 .p-time span{font:500 10px 'Sora','Archivo',sans-serif;color:#6B4C9E}
 .p-line{font:600 10px 'Sora','Archivo',sans-serif;color:#7A4E06;margin:-8px 0 8px}
@@ -865,7 +865,7 @@ body>*:not(#printArea){display:none!important}
 .p-sign td{width:33%;padding:6px;vertical-align:top}
 .p-foot{margin-top:14px;font-size:9px;color:#444;border-top:1px solid #999;padding-top:6px}
 .p-sec{font:700 12px 'Archivo',sans-serif;margin:12px 0 5px;text-transform:uppercase}
-.p-stamp{display:inline-block;border:2px solid #0B6E50;color:#0B6E50;padding:4px 10px;border-radius:6px;font:700 10px 'Roboto Mono',monospace;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-stamp{display:inline-block;border:2px solid #0B6E50;color:#0B6E50;padding:4px 10px;border-radius:6px;font:700 10px 'Noto Sans Mono',monospace;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media (max-width:1240px){
 .fl{grid-template-columns:1fr}
