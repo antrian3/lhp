@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG</title>
+<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V6 Fix Angka 0</title>
 <meta name="description" content="Laporan harian produksi kertas ECG/EKG — Paper Pack, Paper Roll, Cutting Core, kegiatan di luar jobdesk. SN jumbo roll wajib, LOT tinta per warna, LOT pipa cutting. Tiga hak akses, rekap, verifikasi, dan export Excel.">
 <meta name="theme-color" content="#D6403C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23D6403C'/%3E%3Cpolyline points='4 12 8 12 10 6 13 18 15 12 20 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Roboto+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
 --paper:#FAF4EC;--surface:#FFFCF7;--surface-2:#F5EDE1;--surface-3:#EFE4D3;
@@ -22,8 +22,8 @@
 --plum:#7B4FC0;--plum-soft:#F0E9F9;--teal:#0FA3A3;--teal-soft:#E1F5F5;
 --fd:'Archivo Black','Archivo',sans-serif;
 --fb:'Archivo',system-ui,sans-serif;
---fm:'Roboto Mono','Archivo',system-ui,monospace;
---fn:'Archivo',system-ui,sans-serif;
+--fm:'Inter','Archivo',system-ui,sans-serif; /* FIX 0: Inter = 0 oval polos, tanpa garis/titik di tengah */
+--fn:'Sora','Archivo',system-ui,sans-serif;
 --fbrand:'Space Grotesk','Archivo',sans-serif;
 --num:'tnum' 1,'lnum' 1;
 --sh:0 1px 2px rgba(80,55,25,.06),0 10px 28px rgba(80,55,25,.08);
@@ -31,7 +31,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{font:400 14px/1.5 var(--fb);color:var(--ink);background:var(--paper);min-height:100vh;-webkit-font-smoothing:antialiased;font-feature-settings:'zero' 0}
+body{font:400 14px/1.5 var(--fb);color:var(--ink);background:var(--paper);min-height:100vh;-webkit-font-smoothing:antialiased}
 body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(1100px 520px at 88% -12%,rgba(35,111,214,.07),transparent 60%),radial-gradient(900px 480px at -8% -4%,rgba(214,64,60,.09),transparent 55%),radial-gradient(700px 700px at 50% 120%,rgba(123,79,192,.05),transparent 60%),var(--paper)}
 body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(214,64,60,.045) 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,rgba(214,64,60,.045) 0 1px,transparent 1px 8px),repeating-linear-gradient(0deg,rgba(214,64,60,.085) 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,rgba(214,64,60,.085) 0 1px,transparent 1px 40px);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.5) 34%,rgba(0,0,0,.35));mask-image:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.5) 34%,rgba(0,0,0,.35))}
 body[data-view="login"]::before,body[data-view="login"]::after{display:none}
@@ -47,7 +47,10 @@ input,select,textarea{font-family:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
 b,strong{font-weight:600}
 code{font-family:var(--fm);font-size:.92em;background:rgba(35,39,51,.06);padding:1px 5px;border-radius:4px}
-.mono{font-family:var(--fm);font-variant-numeric:tabular-nums lining-nums}
+.mono{font-family:var(--fm);font-variant-numeric:tabular-nums lining-nums;font-feature-settings:'tnum' 1,'lnum' 1,'zero' 0;letter-spacing:.01em}
+/* FIX ANGKA 0 — matikan slashed/dotted zero di semua angka */
+body,.mono,code,.num,.p-doc,.p-tbl,.p-tbl *,.p-net,.p-time,.p-stamp{font-feature-settings:'tnum' 1,'lnum' 1,'zero' 0}
+
 .muted{color:var(--ink-3)}.sm{font-size:11px}.ta-r{text-align:right}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ic{display:inline-block;vertical-align:-2px;flex:none}
@@ -263,8 +266,6 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:point
 .seg button{padding:7px 20px;border-radius:7px;font:600 13px var(--fb);color:var(--ink-2);transition:.15s}
 .seg button:hover{color:var(--ink)}
 .seg button.active{background:#fff;color:var(--red-deep);box-shadow:0 1px 4px rgba(80,55,25,.18)}
-.seg.segp{margin-left:auto;padding:2px;gap:2px}
-.segp button{padding:5px 11px;font:600 10.5px var(--fb);letter-spacing:.02em}
 .ssub{display:flex;flex-direction:column;gap:6px;margin-top:3px;animation:slideIn .25s ease}
 .segs{width:100%;flex-wrap:wrap}
 .segs button{flex:1 1 auto;font:600 11.5px var(--fn);font-variant-numeric:tabular-nums;padding:8px 10px;white-space:nowrap}
@@ -834,40 +835,40 @@ body>*:not(#printArea){display:none!important}
 .p-logo{width:32px;height:32px;background:#D6403C;color:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-brand b{font:700 15px 'Space Grotesk','Archivo',sans-serif;letter-spacing:.07em;display:block}
 .p-brand small{display:block;color:#333;font-size:10px}
-.p-doc{font:600 9px 'Roboto Mono',monospace;color:#333;text-align:right}
+.p-doc{font:600 9px 'Inter','Archivo',sans-serif;color:#333;text-align:right}
 .p-title{font:900 16px 'Archivo Black','Archivo',sans-serif;margin:8px 0 2px;text-transform:uppercase}
 .p-sub{color:#333;margin:0 0 11px;font-size:11px}
 .p-tbl{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:12px;font-variant-numeric:tabular-nums}
 .p-tbl th,.p-tbl td{border:1px solid #555;padding:5px 7px;text-align:left;vertical-align:top}
 .p-tbl th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9px;text-transform:uppercase}
-.p-tbl .r{text-align:right;font-family:'Archivo',sans-serif}
+.p-tbl .r{text-align:right;font-family:'Sora','Archivo',sans-serif}
 .p-tbl .nc{background:#EAFBF3!important;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-tbl .tc{background:#FDF4E3!important;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-tbl .sc{background:#E8F0FB!important;font-family:'Roboto Mono',monospace;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-tbl .lc{background:#F3EDFB!important;font-family:'Roboto Mono',monospace;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-tbl .mc{background:#FBEAE8!important;color:#B22F2C;font-family:'Roboto Mono',monospace;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-tbl .hc{background:#ECEEF2!important;color:#232733;font-family:'Roboto Mono',monospace;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-tbl .gc{background:#E4F5EE!important;color:#0B6E50;font-family:'Roboto Mono',monospace;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-tbl .pc{background:#E1F5F5!important;color:#0A7373;font-family:'Roboto Mono',monospace;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-tbl .sc{background:#E8F0FB!important;font-family:'Inter','Archivo',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-tbl .lc{background:#F3EDFB!important;font-family:'Inter','Archivo',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-tbl .mc{background:#FBEAE8!important;color:#B22F2C;font-family:'Inter','Archivo',sans-serif;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-tbl .hc{background:#ECEEF2!important;color:#232733;font-family:'Inter','Archivo',sans-serif;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-tbl .gc{background:#E4F5EE!important;color:#0B6E50;font-family:'Inter','Archivo',sans-serif;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-tbl .pc{background:#E1F5F5!important;color:#0A7373;font-family:'Inter','Archivo',sans-serif;font-size:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-id{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px}
 .p-id td{border:1px solid #555;padding:5px 8px}
 .p-id td:first-child{background:#f2f2f2!important;font-weight:600;width:150px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-net{border:2px solid #0B6E50;border-radius:8px;padding:9px 12px;margin:0 0 12px;background:#EAFBF3!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-net label{font:600 8.5px 'Roboto Mono',monospace;letter-spacing:.12em;color:#0B6E50;display:block}
-.p-net b{font:700 23px 'Archivo',sans-serif;color:#0B6E50;display:block;margin-top:2px}
-.p-net span{font:500 10px 'Archivo',sans-serif;color:#3C7A63}
+.p-net label{font:600 8.5px 'Inter','Archivo',sans-serif;letter-spacing:.12em;color:#0B6E50;display:block}
+.p-net b{font:700 23px 'Sora','Archivo',sans-serif;color:#0B6E50;display:block;margin-top:2px}
+.p-net span{font:500 10px 'Sora','Archivo',sans-serif;color:#3C7A63}
 .p-time{border:1.5px solid #6438A8;border-radius:8px;padding:8px 12px;margin:0 0 12px;background:#F3EDFB!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p-time label{font:600 8.5px 'Roboto Mono',monospace;letter-spacing:.12em;color:#6438A8;display:block}
-.p-time b{font:700 17px 'Archivo',sans-serif;color:#4A2585;display:block;margin-top:2px}
-.p-time span{font:500 10px 'Archivo',sans-serif;color:#6B4C9E}
-.p-line{font:600 10px 'Archivo',sans-serif;color:#7A4E06;margin:-8px 0 8px}
+.p-time label{font:600 8.5px 'Inter','Archivo',sans-serif;letter-spacing:.12em;color:#6438A8;display:block}
+.p-time b{font:700 17px 'Sora','Archivo',sans-serif;color:#4A2585;display:block;margin-top:2px}
+.p-time span{font:500 10px 'Sora','Archivo',sans-serif;color:#6B4C9E}
+.p-line{font:600 10px 'Sora','Archivo',sans-serif;color:#7A4E06;margin:-8px 0 8px}
 .p-ket{border-left:3px solid #7B4FC0;padding:5px 9px;margin:0 0 12px;background:#F8F4FD!important;font-size:10px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-ket b{color:#4A2585}
 .p-sign{width:100%;margin-top:26px;font-size:11px;text-align:center;border:none}
 .p-sign td{width:33%;padding:6px;vertical-align:top}
 .p-foot{margin-top:14px;font-size:9px;color:#444;border-top:1px solid #999;padding-top:6px}
 .p-sec{font:700 12px 'Archivo',sans-serif;margin:12px 0 5px;text-transform:uppercase}
-.p-stamp{display:inline-block;border:2px solid #0B6E50;color:#0B6E50;padding:4px 10px;border-radius:6px;font:700 10px 'Roboto Mono',monospace;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-stamp{display:inline-block;border:2px solid #0B6E50;color:#0B6E50;padding:4px 10px;border-radius:6px;font:700 10px 'Inter','Archivo',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media (max-width:1240px){
 .fl{grid-template-columns:1fr}
@@ -932,8 +933,7 @@ body[data-view="other"] #mbO{display:flex}
 .vgrid,.ugrid{grid-template-columns:1fr}
 .vnums{grid-template-columns:repeat(2,1fr)}
 .ncalc,.dncalc,.dnl .calc,.dtl .calc,.inet .calc,.itime .calc{margin-left:0;text-align:left;width:100%}
-.mleg{flex-direction:column}
-.seg.segp{margin-left:0}}
+.mleg{flex-direction:column}}
 @media (max-width:560px){
 :root{--gap:16px}
 .g2,.trace{grid-template-columns:1fr}
@@ -1231,8 +1231,8 @@ html{scroll-behavior:auto}}
 </div>
 <div class="sgrid" id="hStats"></div>
 <div class="cgrid">
-<div class="card ccard"><header class="cch"><span class="cct" id="prodChartT">PRODUKSI 7 HARI TERAKHIR</span><span class="cct" id="cuLbl"></span><div class="seg segp" id="cPeriod" role="group" aria-label="Periode grafik produksi"></div></header><div class="ctabs" id="cTabs"></div><div class="leg legbtn" id="cLeg"></div><div id="barChart"></div></div>
-<div class="card ccard"><header class="cch"><span class="cct" id="opChartT">OPERATOR TERAKTIF</span></header><div id="opChart"></div></div>
+<div class="card ccard"><header class="cch"><span class="cct">PRODUKSI 7 HARI TERAKHIR</span><span class="cct" id="cuLbl"></span></header><div class="ctabs" id="cTabs"></div><div class="leg legbtn" id="cLeg"></div><div id="barChart"></div></div>
+<div class="card ccard"><header class="cch"><span class="cct" id="opChartT">OPERATOR TERAKTIF · 7 HARI</span><span class="cct">hasil bersih · klik = filter</span></header><div id="opChart"></div></div>
 </div>
 <div class="card tool">
 <div class="tbr">
@@ -1559,7 +1559,7 @@ const bEx=()=>({key:uid(),waktu:'',ket:''});
 const bForm=()=>({mode:'create',editId:null,operatorId:(S.me&&S.me.role==='operator')?S.me.kode:'',date:today(),shift:autoShift(),jenis:'pack',multi:false,items:[bItem()],hasCut:'tidak',cut:[bCut()],hasAgenda:'ya',agenda:[bAg()],hasExtra:'tidak',extra:[bEx()]});
 let S={mode:'local',me:null,view:'login',profiles:[],products:[],reports:[],audit:[],views:[],sound:true,uq:'',dir:[],dirSrc:'seed',lastRole:'',
 lmode:'kode',lemail:'',acct:[],acctRun:false,prov:'unknown',rawErr:'',
-cu:'unit',cdays:7,cs:{pack:true,roll:true,hasil:true,bersih:true,reject:true},
+cu:'unit',cs:{pack:true,roll:true,hasil:true,bersih:true,reject:true},
 f:{q:'',operator:'all',jenis:'all',status:'all',period:'all',sort:'dateDesc',arch:false},
 sel:new Set(),vsel:new Set(),vtab:'submit',utab:'pengguna',drawer:null,hl:null,form:null,sync:null};
 S.form=bForm();
@@ -1966,7 +1966,7 @@ $('#sync').hidden=!connOK();$('#umSetup').hidden=!connOK();
 $('#identHint').textContent=op?'Operator terkunci pada akun Anda sendiri.':'Hanya akun berperan Operator yang dapat dipilih.';
 $('#fl-op').disabled=op;$('#archChip').hidden=op;
 $('#hScope').textContent=op?'ARSIP PRIBADI · '+S.me.nama.toUpperCase():'REKAP & ARSIP · DIVISI KONVERSI';
-$('#opChartT').textContent=op?'PRODUKSI SAYA':'OPERATOR TERAKTIF';
+$('#opChartT').textContent=op?'PRODUKSI SAYA · 7 HARI':'OPERATOR TERAKTIF · 7 HARI';
 $('#sysCard').hidden=!k;requestAnimationFrame(arrows)}
 function syncUI(){const c=$('#sync');c.classList.toggle('cloud',S.mode==='cloud');$('#syncL').textContent=S.mode==='cloud'?'CLOUD':'LOKAL';c.hidden=!connOK()}
 function buildSelects(){const o=ops(),opt=o.map(x=>`<option value="${esc(x.kode)}">${esc(opLbl(x))}</option>`).join('');
@@ -2271,7 +2271,7 @@ ${p?`<div class="rcnet ${nCls(n)}"><div><label>TOTAL HASIL BERSIH</label><b>${fN
 <div class="rcacts"><button class="btn btn-ghost btn-sm" data-act="eye" data-id="${r.id}">${icon('eye',13)} Detail</button>${canEdit(r)?`<button class="btn btn-ghost btn-sm" data-act="edit" data-id="${r.id}">${icon('pencil',13)} Edit</button>`:''}${canV()&&r.status==='submit'&&!r.deletedAt?`<button class="btn btn-green btn-sm" data-act="verify" data-id="${r.id}">${icon('check',13)} Verifikasi</button>`:''}${canA()?`<button class="ib danger" data-act="del" data-id="${r.id}">${icon(r.deletedAt?'undo':'trash',15)}</button>`:''}</div></article>`}
 const stat=(c,i,l,v,s,act,u)=>`<div class="stc ${c}${act?' click':''}"${act?` data-act="${act}" data-u="${u}" role="button" tabindex="0" title="Klik: fokuskan grafik ke satuan ini"`:''}><div class="stt"><span class="stl">${l}</span><span class="sti">${icon(i,16)}</span></div><div class="stv" data-count="${v}">0</div><div class="sts">${s}</div></div>`;
 function countUp(el,to){const d=650,t0=performance.now();const s=t=>{if(!el.isConnected)return;const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=fNum(to*e);if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)}
-function chartData(n){const src=vis(),T=today(),days=[...Array(n)].map((_,i)=>addDays(T,i-(n-1)));
+function chartData(){const src=vis(),T=today(),days=[...Array(7)].map((_,i)=>addDays(T,i-6));
 return days.map(d=>{const day=src.filter(r=>r.date===d),un=unitRows(day),me=meterRows(day);
 return{d,
 pack:sumF(un.filter(r=>rUnit(r)==='pack'),rH),
@@ -2292,42 +2292,38 @@ pcs:[{k:'hasil',l:'Hasil (pcs)',f:'#0FA3A3',u:'pcs',get:x=>x.cH},
 {k:'reject',l:'Reject (pcs)',f:'#E8940F',u:'pcs',get:x=>x.cJ}]};
 const CU_LBL={unit:'pack / roll (unit)',meter:'meter (panjang · Flexo)',pcs:'pcs (cutting core)'};
 function chartTabs(){return [['unit','Pack & Roll · unit'],['meter','Panjang · Flexo · m'],['pcs','Cutting Core · pcs']].map(([u,l])=>`<button type="button" class="chip ${S.cu===u?'active':''}" data-act="cunit" data-u="${u}" aria-pressed="${S.cu===u}">${l}</button>`).join('')}
-function chartPeriod(){return [7,14,30].map(d=>`<button type="button" class="${S.cdays===d?'active':''}" data-act="cdays" data-d="${d}" aria-pressed="${S.cdays===d}">${d} Hari</button>`).join('')}
 function chartLegend(){return CSER[S.cu].map(s=>{const on=S.cs[s.k];
 const sw=s.f==='url(#hB)'?'repeating-linear-gradient(45deg,var(--blue) 0 3px,#7EA6E4 3px 5px)':s.f==='url(#hN)'?'repeating-linear-gradient(-45deg,var(--green) 0 3px,#6FD9B4 3px 5px)':s.f;
 return `<button type="button" class="lgb ${on?'on':'off'}" data-act="cseries" data-k="${s.k}" aria-pressed="${on}" title="Klik untuk ${on?'menyembunyikan':'menampilkan'} seri ${s.l}"><i style="background:${sw}"></i>${s.l}</button>`}).join('')}
-function barChart(){const n=S.cdays,d=chartData(n),T=today();
+function barChart(){const d=chartData(),T=today();
 const ser=CSER[S.cu].filter(s=>S.cs[s.k]);
 const ul=CU_LBL[S.cu];
 if(!ser.length)return `<div class="cempty">${icon('barChart',24)}<p>Semua keterangan dimatikan.<br>Aktifkan minimal satu keterangan di atas untuk melihat grafik.</p></div>`;
-if(d.every(x=>ser.every(s=>!s.get(x))))return `<div class="cempty">${icon('barChart',24)}<p>Belum ada produksi ${ul} ${n} hari terakhir.<br>Grafik terisi setelah laporan disimpan.</p></div>`;
+if(d.every(x=>ser.every(s=>!s.get(x))))return `<div class="cempty">${icon('barChart',24)}<p>Belum ada produksi ${ul} 7 hari terakhir.<br>Grafik terisi setelah laporan disimpan.</p></div>`;
 const nice=Math.ceil(Math.max(50,...d.map(x=>Math.max(...ser.map(s=>s.get(x)),0)))/50)*50;
-const W=720,H=250,L=46,R=10,Tp=18,B=30,pw=W-L-R,ph=H-Tp-B,gw=pw/n;
-let s=`<svg viewBox="0 0 ${W} ${H}" class="csvg" role="img" aria-label="Grafik produksi ${n} hari (${ul})"><defs><pattern id="hB" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#236FD6"/><rect width="2.2" height="6" fill="rgba(255,255,255,.45)"/></pattern><pattern id="hN" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="#129D72"/><rect width="2.2" height="6" fill="rgba(255,255,255,.5)"/></pattern></defs>`;
+const W=720,H=250,L=46,R=10,Tp=18,B=30,pw=W-L-R,ph=H-Tp-B,gw=pw/7;
+let s=`<svg viewBox="0 0 ${W} ${H}" class="csvg" role="img" aria-label="Grafik produksi 7 hari (${ul})"><defs><pattern id="hB" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#236FD6"/><rect width="2.2" height="6" fill="rgba(255,255,255,.45)"/></pattern><pattern id="hN" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="#129D72"/><rect width="2.2" height="6" fill="rgba(255,255,255,.5)"/></pattern></defs>`;
 for(let k=0;k<=4;k++){const y=Tp+ph-ph*k/4;s+=`<line class="gl" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text class="gt" x="${L-7}" y="${y+3}" text-anchor="end">${fNum(nice*k/4)}</text>`}
-const g=n>14?2:4,bw=Math.max(2,Math.min(20,Math.floor((gw*.8-g*(ser.length-1))/ser.length))),tot=bw*ser.length+g*(ser.length-1),step=Math.ceil(n/8);
+const bw=Math.max(8,Math.min(20,Math.floor(56/ser.length))),g=4,tot=bw*ser.length+g*(ser.length-1);
 d.forEach((x,i)=>{const cx=L+gw*i+gw/2,t=x.d===T;
-if(t)s+=`<rect x="${(L+gw*i+2).toFixed(1)}" y="${Tp}" width="${(gw-4).toFixed(1)}" height="${ph}" rx="6" fill="rgba(214,64,60,.06)"/>`;
+if(t)s+=`<rect x="${L+gw*i+2}" y="${Tp}" width="${gw-4}" height="${ph}" rx="6" fill="rgba(214,64,60,.06)"/>`;
 let bx=cx-tot/2;
 ser.forEach((b,bi)=>{const v=b.get(x),h=ph*Math.max(v,0)/nice,y=Tp+ph-h;
-if(v>0){s+=`<rect class="bar" style="animation-delay:${Math.min(i*40+bi*30,520)}ms" x="${bx.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${Math.max(h,2).toFixed(1)}" rx="${bw>=6?2.5:1}" fill="${b.f}"><title>${fShort(x.d)} — ${b.l}: ${fNum(v)} ${b.u}</title></rect>`;
-if(n<=7&&bw>=9)s+=`<text class="cv" x="${(bx+bw/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle">${fNum(v)}</text>`}
+if(v>0){s+=`<rect class="bar" style="animation-delay:${i*60+bi*40}ms" x="${bx.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${Math.max(h,2).toFixed(1)}" rx="2.5" fill="${b.f}"><title>${fShort(x.d)} — ${b.l}: ${fNum(v)} ${b.u}</title></rect><text class="cv" x="${(bx+bw/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle">${fNum(v)}</text>`}
 bx+=bw+g});
-const showLbl=n<=7||(i===n-1||(i%step===0&&(n-1-i)>=Math.ceil(step/2)+1));
-if(showLbl){const dd=new Date(x.d+'T00:00:00');
-s+=`<text class="cl ${t?'today':''}" x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle">${n<=7?dd.toLocaleDateString('id-ID',{weekday:'short'})+' '+dd.getDate()+'/'+(dd.getMonth()+1):dd.getDate()+'/'+(dd.getMonth()+1)}</text>`}});
+const dd=new Date(x.d+'T00:00:00');
+s+=`<text class="cl ${t?'today':''}" x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle">${dd.toLocaleDateString('id-ID',{weekday:'short'})} ${dd.getDate()}/${dd.getMonth()+1}</text>`});
 return s+'</svg>'}
 function opChart(){const T=today(),l7=vis().filter(r=>r.date>=addDays(T,-6)),m={};
 l7.forEach(r=>{const x=m[r.operatorId]||(m[r.operatorId]={unit:0,meter:0,pcs:0,c:0});const f=rFam(r);if(f==='unit')x.unit+=rN(r);else if(f==='meter')x.meter+=rN(r);x.pcs+=rCN(r);x.c++});
-if(S.me&&S.me.role!=='operator')ops().forEach(p=>{if(!m[p.kode])m[p.kode]={unit:0,meter:0,pcs:0,c:0}});
-const a=Object.entries(m).map(([id,x])=>({o:prof(id)||dirOf(id)||{nama:id,warna:'#999',mesin:''},id,...x})).sort((x,y)=>Math.max(y.unit,y.meter,y.pcs)-Math.max(x.unit,x.meter,x.pcs)||y.c-x.c||x.o.nama.localeCompare(y.o.nama));
+const a=Object.entries(m).map(([id,x])=>({o:prof(id)||dirOf(id)||{nama:id,warna:'#999',mesin:''},id,...x})).sort((x,y)=>Math.max(y.unit,y.meter,y.pcs)-Math.max(x.unit,x.meter,x.pcs)||y.c-x.c).slice(0,6);
 if(!a.length)return `<div class="cempty">${icon('users',24)}<p>Belum ada aktivitas 7 hari terakhir.</p></div>`;
 const mx=Math.max(...a.map(x=>Math.max(x.unit,x.meter,x.pcs)),1);
-return a.map((x,i)=>{const prim=x.unit>0?{v:x.unit,u:'unit'}:x.meter>0?{v:x.meter,u:'m'}:x.pcs!==0?{v:x.pcs,u:'pcs'}:{v:0,u:'unit'};
+return a.map((x,i)=>{const prim=x.unit>0?{v:x.unit,u:'unit'}:x.meter>0?{v:x.meter,u:'m'}:{v:x.pcs,u:'pcs'};
 const subs=[];if(x.meter>0&&prim.u!=='m')subs.push(`panjang ${fNum(x.meter)} m`);if(x.pcs>0&&prim.u!=='pcs')subs.push(`cutting ${fNum(x.pcs)} pcs`);if(x.unit>0&&prim.u!=='unit')subs.push(`unit ${fNum(x.unit)}`);
 const on=S.f.operator===x.id;
 return `<div class="ocr ${on?'on':''}" data-act="opfocus" data-id="${esc(x.id)}" role="button" tabindex="0" title="Klik untuk memfilter riwayat ke operator ini"><span class="ocn">${i+1}</span><span class="av sm" style="--av:${x.o.warna||'#999'}">${ini(x.o.nama)}</span><div class="ocm"><div class="ocnm"><b>${esc(x.o.nama)}</b><small>${esc(x.o.mesin||'')}</small></div><div class="ocb"><span style="width:${Math.max(Math.abs(prim.v)/mx*100,prim.v!==0?3:0).toFixed(1)}%;background:${prim.v<0?'var(--red)':(x.o.warna||'#999')};animation-delay:${i*70}ms"></span></div>${subs.length?`<span class="ocsub">${subs.join(' · ')}</span>`:''}</div><div class="ocv">${fNum(prim.v)}<span class="ocu">${prim.u}</span><small>${x.c} lap.</small></div></div>`}).join('')}
-function renderCharts(){$('#prodChartT').textContent='PRODUKSI '+S.cdays+' HARI TERAKHIR';$('#cPeriod').innerHTML=chartPeriod();$('#cTabs').innerHTML=chartTabs();$('#cLeg').innerHTML=chartLegend();$('#cuLbl').textContent='satuan: '+CU_LBL[S.cu];$('#barChart').innerHTML=barChart();$('#opChart').innerHTML=opChart()}
+function renderCharts(){$('#cTabs').innerHTML=chartTabs();$('#cLeg').innerHTML=chartLegend();$('#cuLbl').textContent='satuan: '+CU_LBL[S.cu];$('#barChart').innerHTML=barChart();$('#opChart').innerHTML=opChart()}
 function savedChips(){$('#savedChips').innerHTML=S.views.map(v=>{const on=JSON.stringify(v.f)===JSON.stringify(S.f);
 return `<span class="chip saved ${on?'active':''}" role="button" tabindex="0" data-act="view-apply" data-id="${v.id}">${icon('bookmark',11)} ${esc(v.name)}<button class="chipx" data-act="view-del" data-id="${v.id}" title="Hapus">${icon('x',10)}</button></span>`}).join('')}
 function renderHist(){const all=vis(),rows=filtered(),T=today();
@@ -2947,7 +2943,6 @@ case 'agenda-del':S.form.agenda=S.form.agenda.filter(x=>x.key!==t.dataset.key);i
 case 'period':S.f.period=t.dataset.period;renderHist();break;
 case 'arch':S.f.arch=!S.f.arch;S.sel.clear();renderHist();sfx.tick();break;
 case 'cunit':S.cu=t.dataset.u;renderCharts();sfx.tick();break;
-case 'cdays':{const d=Number(t.dataset.d);if(d&&d!==S.cdays){S.cdays=d;renderCharts();sfx.tick()}break}
 case 'cseries':{const k=t.dataset.k;S.cs[k]=!S.cs[k];renderCharts();sfx.tick();break}
 case 'opfocus':{const id=t.dataset.id;S.f.operator=S.f.operator===id?'all':id;syncTool();renderHist();sfx.tick();break}
 case 'view-apply':{const v=S.views.find(x=>x.id===t.dataset.id);if(v){S.f={...S.f,...v.f};if(S.me.role==='operator')S.f.operator=S.me.kode;syncTool();renderHist();sfx.tick()}break}
