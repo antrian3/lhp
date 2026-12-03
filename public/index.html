@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V7 Operator Lengkap</title>
+<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V8 Pack Roll Terpisah</title>
 <meta name="description" content="Laporan harian produksi kertas ECG/EKG — Paper Pack, Paper Roll, Cutting Core, kegiatan di luar jobdesk. SN jumbo roll wajib, LOT tinta per warna, LOT pipa cutting. Tiga hak akses, rekap, verifikasi, dan export Excel.">
 <meta name="theme-color" content="#D6403C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23D6403C'/%3E%3Cpolyline points='4 12 8 12 10 6 13 18 15 12 20 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -458,9 +458,9 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:point
 .rate.ok{background:var(--green-soft);color:var(--green)}
 .rate.warn{background:var(--amber-soft);color:#B26F05}
 .rate.bad{background:var(--red-soft);color:var(--red-deep)}
-.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}
 .stc{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px 16px;box-shadow:var(--sh);overflow:hidden;animation:fadeUp .5s ease both}
-.stc:nth-child(2){animation-delay:.06s}.stc:nth-child(3){animation-delay:.12s}.stc:nth-child(4){animation-delay:.18s}
+.stc:nth-child(2){animation-delay:.06s}.stc:nth-child(3){animation-delay:.12s}.stc:nth-child(4){animation-delay:.18s}.stc:nth-child(5){animation-delay:.24s}
 .stc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--sc)}
 .stc.click{cursor:pointer;transition:transform .15s,box-shadow .15s}
 .stc.click:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(80,55,25,.15)}
@@ -475,6 +475,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:point
 .st-red{--sc:linear-gradient(90deg,var(--red),var(--amber));--sci:var(--red-deep);--scs:var(--red-soft)}
 .st-blue{--sc:linear-gradient(90deg,var(--blue),var(--teal));--sci:var(--blue);--scs:var(--blue-soft)}
 .st-amber{--sc:linear-gradient(90deg,var(--amber),var(--red));--sci:#B26F05;--scs:var(--amber-soft)}
+.st-purple{--sc:linear-gradient(90deg,#7B4FC0,#236FD6);--sci:#7B4FC0;--scs:#F3EDFB}
 .cgrid{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;margin-top:14px}
 .ccard{padding:16px;animation:fadeUp .5s .1s ease both}
 .cch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -2331,12 +2332,13 @@ return `<span class="chip saved ${on?'active':''}" role="button" tabindex="0" da
 function renderHist(){const all=vis(),rows=filtered(),T=today();
 const td=all.filter(r=>r.date===T),l7=all.filter(r=>r.date>=addDays(T,-6));
 const un7=unitRows(l7),me7=meterRows(l7);
-const uN7=sumF(un7,rN),p7=sumF(un7.filter(r=>rUnit(r)==='pack'),rH),r7=sumF(un7.filter(r=>rUnit(r)==='roll'),rH);
+const uN7=sumF(un7,rN),packRows=un7.filter(r=>rUnit(r)==='pack'),rollRows=un7.filter(r=>rUnit(r)==='roll'),pN7=sumF(packRows,rN),pH7=sumF(packRows,rH),pJ7=sumF(packRows,rJ),rN7=sumF(rollRows,rN),rH7=sumF(rollRows,rH),rJ7=sumF(rollRows,rJ),pTd=sumF(unitRows(td).filter(r=>rUnit(r)==='pack'),rN),rTd=sumF(unitRows(td).filter(r=>rUnit(r)==='roll'),rN);
 const mN7=sumF(me7,rN),mH7=sumF(me7,rH),mJ7=sumF(me7,rJ);
 const cN7=sumF(l7,rCN),cH7=sumF(l7,rCH),cJ7=sumF(l7,rCJ);
 const w7=sumF(l7,rW),uJ7=sumF(un7,rJ),uH7=sumF(un7,rH);
 $('#hStats').innerHTML=
-stat('st-green','sigma','BERSIH · PACK + ROLL',uN7,`pack ${fNum(p7)} · roll ${fNum(r7)} · hari ini ${fNum(sumF(unitRows(td),rN))} unit`,'cunit','unit')+
+stat('st-green','package','BERSIH · PACK',pN7,`${fNum(pH7)} hasil − ${fNum(pJ7)} reject · hari ini ${fNum(pTd)}`,'cunit','unit')+
+stat('st-purple','roll','BERSIH · ROLL',rN7,`${fNum(rH7)} hasil − ${fNum(rJ7)} reject · hari ini ${fNum(rTd)}`,'cunit','unit')+
 stat('st-red','activity','PANJANG · FLEXO (M)',mN7,`${fNum(mH7)} m hasil − ${fNum(mJ7)} m reject · operator Flexo`,'cunit','meter')+
 stat('st-blue','database','CUTTING CORE (PCS)',cN7,`${fNum(cH7)} pcs hasil − ${fNum(cJ7)} pcs reject`,'cunit','pcs')+
 stat('st-amber','timer','TOTAL WAKTU · 7 HARI',w7,`${fMin(w7)} · reject unit ${fNum(uJ7)} (${rate(uH7,uJ7).toFixed(1)}%)`);
