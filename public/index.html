@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V6 Fix Angka 0</title>
+<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V7 Operator Lengkap</title>
 <meta name="description" content="Laporan harian produksi kertas ECG/EKG — Paper Pack, Paper Roll, Cutting Core, kegiatan di luar jobdesk. SN jumbo roll wajib, LOT tinta per warna, LOT pipa cutting. Tiga hak akses, rekap, verifikasi, dan export Excel.">
 <meta name="theme-color" content="#D6403C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23D6403C'/%3E%3Cpolyline points='4 12 8 12 10 6 13 18 15 12 20 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -1231,8 +1231,8 @@ html{scroll-behavior:auto}}
 </div>
 <div class="sgrid" id="hStats"></div>
 <div class="cgrid">
-<div class="card ccard"><header class="cch"><span class="cct">PRODUKSI 7 HARI TERAKHIR</span><span class="cct" id="cuLbl"></span></header><div class="ctabs" id="cTabs"></div><div class="leg legbtn" id="cLeg"></div><div id="barChart"></div></div>
-<div class="card ccard"><header class="cch"><span class="cct" id="opChartT">OPERATOR TERAKTIF · 7 HARI</span><span class="cct">hasil bersih · klik = filter</span></header><div id="opChart"></div></div>
+<div class="card ccard"><header class="cch"><span class="cct" id="prodChartT">PRODUKSI 7 HARI TERAKHIR</span><span class="cct" id="cuLbl"></span></header><div class="ctabs" id="cPeriodTabs"></div><div class="ctabs" id="cTabs"></div><div class="leg legbtn" id="cLeg"></div><div id="barChart"></div></div>
+<div class="card ccard"><header class="cch"><span class="cct" id="opChartT">OPERATOR TERAKTIF</span></header><div id="opChart"></div></div>
 </div>
 <div class="card tool">
 <div class="tbr">
@@ -1559,7 +1559,7 @@ const bEx=()=>({key:uid(),waktu:'',ket:''});
 const bForm=()=>({mode:'create',editId:null,operatorId:(S.me&&S.me.role==='operator')?S.me.kode:'',date:today(),shift:autoShift(),jenis:'pack',multi:false,items:[bItem()],hasCut:'tidak',cut:[bCut()],hasAgenda:'ya',agenda:[bAg()],hasExtra:'tidak',extra:[bEx()]});
 let S={mode:'local',me:null,view:'login',profiles:[],products:[],reports:[],audit:[],views:[],sound:true,uq:'',dir:[],dirSrc:'seed',lastRole:'',
 lmode:'kode',lemail:'',acct:[],acctRun:false,prov:'unknown',rawErr:'',
-cu:'unit',cs:{pack:true,roll:true,hasil:true,bersih:true,reject:true},
+cu:'unit',chartDays:7,cs:{pack:true,roll:true,hasil:true,bersih:true,reject:true},
 f:{q:'',operator:'all',jenis:'all',status:'all',period:'all',sort:'dateDesc',arch:false},
 sel:new Set(),vsel:new Set(),vtab:'submit',utab:'pengguna',drawer:null,hl:null,form:null,sync:null};
 S.form=bForm();
@@ -1966,7 +1966,7 @@ $('#sync').hidden=!connOK();$('#umSetup').hidden=!connOK();
 $('#identHint').textContent=op?'Operator terkunci pada akun Anda sendiri.':'Hanya akun berperan Operator yang dapat dipilih.';
 $('#fl-op').disabled=op;$('#archChip').hidden=op;
 $('#hScope').textContent=op?'ARSIP PRIBADI · '+S.me.nama.toUpperCase():'REKAP & ARSIP · DIVISI KONVERSI';
-$('#opChartT').textContent=op?'PRODUKSI SAYA · 7 HARI':'OPERATOR TERAKTIF · 7 HARI';
+$('#opChartT').textContent=op?'PRODUKSI SAYA':'OPERATOR TERAKTIF';
 $('#sysCard').hidden=!k;requestAnimationFrame(arrows)}
 function syncUI(){const c=$('#sync');c.classList.toggle('cloud',S.mode==='cloud');$('#syncL').textContent=S.mode==='cloud'?'CLOUD':'LOKAL';c.hidden=!connOK()}
 function buildSelects(){const o=ops(),opt=o.map(x=>`<option value="${esc(x.kode)}">${esc(opLbl(x))}</option>`).join('');
@@ -2271,7 +2271,7 @@ ${p?`<div class="rcnet ${nCls(n)}"><div><label>TOTAL HASIL BERSIH</label><b>${fN
 <div class="rcacts"><button class="btn btn-ghost btn-sm" data-act="eye" data-id="${r.id}">${icon('eye',13)} Detail</button>${canEdit(r)?`<button class="btn btn-ghost btn-sm" data-act="edit" data-id="${r.id}">${icon('pencil',13)} Edit</button>`:''}${canV()&&r.status==='submit'&&!r.deletedAt?`<button class="btn btn-green btn-sm" data-act="verify" data-id="${r.id}">${icon('check',13)} Verifikasi</button>`:''}${canA()?`<button class="ib danger" data-act="del" data-id="${r.id}">${icon(r.deletedAt?'undo':'trash',15)}</button>`:''}</div></article>`}
 const stat=(c,i,l,v,s,act,u)=>`<div class="stc ${c}${act?' click':''}"${act?` data-act="${act}" data-u="${u}" role="button" tabindex="0" title="Klik: fokuskan grafik ke satuan ini"`:''}><div class="stt"><span class="stl">${l}</span><span class="sti">${icon(i,16)}</span></div><div class="stv" data-count="${v}">0</div><div class="sts">${s}</div></div>`;
 function countUp(el,to){const d=650,t0=performance.now();const s=t=>{if(!el.isConnected)return;const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=fNum(to*e);if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)}
-function chartData(){const src=vis(),T=today(),days=[...Array(7)].map((_,i)=>addDays(T,i-6));
+function chartData(){const src=vis(),T=today(),N=S.chartDays||7,days=[...Array(N)].map((_,i)=>addDays(T,i-(N-1)));
 return days.map(d=>{const day=src.filter(r=>r.date===d),un=unitRows(day),me=meterRows(day);
 return{d,
 pack:sumF(un.filter(r=>rUnit(r)==='pack'),rH),
@@ -2291,6 +2291,7 @@ pcs:[{k:'hasil',l:'Hasil (pcs)',f:'#0FA3A3',u:'pcs',get:x=>x.cH},
 {k:'bersih',l:'Bersih (pcs)',f:'url(#hN)',u:'pcs',get:x=>x.cN},
 {k:'reject',l:'Reject (pcs)',f:'#E8940F',u:'pcs',get:x=>x.cJ}]};
 const CU_LBL={unit:'pack / roll (unit)',meter:'meter (panjang · Flexo)',pcs:'pcs (cutting core)'};
+function chartPeriodTabs(){return [[7,'7 Hari'],[14,'14 Hari'],[30,'30 Hari']].map(([n,l])=>`<button type="button" class="chip ${ (S.chartDays||7)===n?'active':''}" data-act="cperiod" data-days="${n}" aria-pressed="${(S.chartDays||7)===n}">${l}</button>`).join('')}
 function chartTabs(){return [['unit','Pack & Roll · unit'],['meter','Panjang · Flexo · m'],['pcs','Cutting Core · pcs']].map(([u,l])=>`<button type="button" class="chip ${S.cu===u?'active':''}" data-act="cunit" data-u="${u}" aria-pressed="${S.cu===u}">${l}</button>`).join('')}
 function chartLegend(){return CSER[S.cu].map(s=>{const on=S.cs[s.k];
 const sw=s.f==='url(#hB)'?'repeating-linear-gradient(45deg,var(--blue) 0 3px,#7EA6E4 3px 5px)':s.f==='url(#hN)'?'repeating-linear-gradient(-45deg,var(--green) 0 3px,#6FD9B4 3px 5px)':s.f;
@@ -2299,10 +2300,10 @@ function barChart(){const d=chartData(),T=today();
 const ser=CSER[S.cu].filter(s=>S.cs[s.k]);
 const ul=CU_LBL[S.cu];
 if(!ser.length)return `<div class="cempty">${icon('barChart',24)}<p>Semua keterangan dimatikan.<br>Aktifkan minimal satu keterangan di atas untuk melihat grafik.</p></div>`;
-if(d.every(x=>ser.every(s=>!s.get(x))))return `<div class="cempty">${icon('barChart',24)}<p>Belum ada produksi ${ul} 7 hari terakhir.<br>Grafik terisi setelah laporan disimpan.</p></div>`;
+if(d.every(x=>ser.every(s=>!s.get(x))))return `<div class="cempty">${icon('barChart',24)}<p>Belum ada produksi ${ul} ${S.chartDays||7} hari terakhir.<br>Grafik terisi setelah laporan disimpan.</p></div>`;
 const nice=Math.ceil(Math.max(50,...d.map(x=>Math.max(...ser.map(s=>s.get(x)),0)))/50)*50;
-const W=720,H=250,L=46,R=10,Tp=18,B=30,pw=W-L-R,ph=H-Tp-B,gw=pw/7;
-let s=`<svg viewBox="0 0 ${W} ${H}" class="csvg" role="img" aria-label="Grafik produksi 7 hari (${ul})"><defs><pattern id="hB" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#236FD6"/><rect width="2.2" height="6" fill="rgba(255,255,255,.45)"/></pattern><pattern id="hN" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="#129D72"/><rect width="2.2" height="6" fill="rgba(255,255,255,.5)"/></pattern></defs>`;
+const W=720,H=250,L=46,R=10,Tp=18,B=30,pw=W-L-R,ph=H-Tp-B,gw=pw/(S.chartDays||7);
+let s=`<svg viewBox="0 0 ${W} ${H}" class="csvg" role="img" aria-label="Grafik produksi ${S.chartDays||7} hari (${ul})"><defs><pattern id="hB" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#236FD6"/><rect width="2.2" height="6" fill="rgba(255,255,255,.45)"/></pattern><pattern id="hN" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="#129D72"/><rect width="2.2" height="6" fill="rgba(255,255,255,.5)"/></pattern></defs>`;
 for(let k=0;k<=4;k++){const y=Tp+ph-ph*k/4;s+=`<line class="gl" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text class="gt" x="${L-7}" y="${y+3}" text-anchor="end">${fNum(nice*k/4)}</text>`}
 const bw=Math.max(8,Math.min(20,Math.floor(56/ser.length))),g=4,tot=bw*ser.length+g*(ser.length-1);
 d.forEach((x,i)=>{const cx=L+gw*i+gw/2,t=x.d===T;
@@ -2314,16 +2315,17 @@ bx+=bw+g});
 const dd=new Date(x.d+'T00:00:00');
 s+=`<text class="cl ${t?'today':''}" x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle">${dd.toLocaleDateString('id-ID',{weekday:'short'})} ${dd.getDate()}/${dd.getMonth()+1}</text>`});
 return s+'</svg>'}
-function opChart(){const T=today(),l7=vis().filter(r=>r.date>=addDays(T,-6)),m={};
+function opChart(){const T=today(),N=S.chartDays||7,l7=vis().filter(r=>r.date>=addDays(T,-(N-1))),m={};
+ops().forEach(o=>{m[o.kode]={unit:0,meter:0,pcs:0,c:0}});
 l7.forEach(r=>{const x=m[r.operatorId]||(m[r.operatorId]={unit:0,meter:0,pcs:0,c:0});const f=rFam(r);if(f==='unit')x.unit+=rN(r);else if(f==='meter')x.meter+=rN(r);x.pcs+=rCN(r);x.c++});
-const a=Object.entries(m).map(([id,x])=>({o:prof(id)||dirOf(id)||{nama:id,warna:'#999',mesin:''},id,...x})).sort((x,y)=>Math.max(y.unit,y.meter,y.pcs)-Math.max(x.unit,x.meter,x.pcs)||y.c-x.c).slice(0,6);
-if(!a.length)return `<div class="cempty">${icon('users',24)}<p>Belum ada aktivitas 7 hari terakhir.</p></div>`;
+const a=Object.entries(m).map(([id,x])=>({o:prof(id)||dirOf(id)||{nama:id,warna:'#999',mesin:''},id,...x})).sort((x,y)=>Math.max(y.unit,y.meter,y.pcs)-Math.max(x.unit,x.meter,x.pcs)||y.c-x.c);
+if(!a.length)return `<div class="cempty">${icon('users',24)}<p>Belum ada operator aktif.</p></div>`;
 const mx=Math.max(...a.map(x=>Math.max(x.unit,x.meter,x.pcs)),1);
 return a.map((x,i)=>{const prim=x.unit>0?{v:x.unit,u:'unit'}:x.meter>0?{v:x.meter,u:'m'}:{v:x.pcs,u:'pcs'};
 const subs=[];if(x.meter>0&&prim.u!=='m')subs.push(`panjang ${fNum(x.meter)} m`);if(x.pcs>0&&prim.u!=='pcs')subs.push(`cutting ${fNum(x.pcs)} pcs`);if(x.unit>0&&prim.u!=='unit')subs.push(`unit ${fNum(x.unit)}`);
 const on=S.f.operator===x.id;
 return `<div class="ocr ${on?'on':''}" data-act="opfocus" data-id="${esc(x.id)}" role="button" tabindex="0" title="Klik untuk memfilter riwayat ke operator ini"><span class="ocn">${i+1}</span><span class="av sm" style="--av:${x.o.warna||'#999'}">${ini(x.o.nama)}</span><div class="ocm"><div class="ocnm"><b>${esc(x.o.nama)}</b><small>${esc(x.o.mesin||'')}</small></div><div class="ocb"><span style="width:${Math.max(Math.abs(prim.v)/mx*100,prim.v!==0?3:0).toFixed(1)}%;background:${prim.v<0?'var(--red)':(x.o.warna||'#999')};animation-delay:${i*70}ms"></span></div>${subs.length?`<span class="ocsub">${subs.join(' · ')}</span>`:''}</div><div class="ocv">${fNum(prim.v)}<span class="ocu">${prim.u}</span><small>${x.c} lap.</small></div></div>`}).join('')}
-function renderCharts(){$('#cTabs').innerHTML=chartTabs();$('#cLeg').innerHTML=chartLegend();$('#cuLbl').textContent='satuan: '+CU_LBL[S.cu];$('#barChart').innerHTML=barChart();$('#opChart').innerHTML=opChart()}
+function renderCharts(){$('#cPeriodTabs').innerHTML=chartPeriodTabs();const _pt=$('#prodChartT');if(_pt)_pt.textContent='PRODUKSI '+(S.chartDays||7)+' HARI TERAKHIR';$('#cTabs').innerHTML=chartTabs();$('#cLeg').innerHTML=chartLegend();$('#cuLbl').textContent='satuan: '+CU_LBL[S.cu];$('#barChart').innerHTML=barChart();$('#opChart').innerHTML=opChart()}
 function savedChips(){$('#savedChips').innerHTML=S.views.map(v=>{const on=JSON.stringify(v.f)===JSON.stringify(S.f);
 return `<span class="chip saved ${on?'active':''}" role="button" tabindex="0" data-act="view-apply" data-id="${v.id}">${icon('bookmark',11)} ${esc(v.name)}<button class="chipx" data-act="view-del" data-id="${v.id}" title="Hapus">${icon('x',10)}</button></span>`}).join('')}
 function renderHist(){const all=vis(),rows=filtered(),T=today();
@@ -2942,6 +2944,7 @@ case 'agenda-add':{S.form.agenda.push(bAg());renderAgenda();sumOther();sfx.tick(
 case 'agenda-del':S.form.agenda=S.form.agenda.filter(x=>x.key!==t.dataset.key);if(!S.form.agenda.length)S.form.agenda.push(bAg());renderAgenda();sumOther();sfx.del();break;
 case 'period':S.f.period=t.dataset.period;renderHist();break;
 case 'arch':S.f.arch=!S.f.arch;S.sel.clear();renderHist();sfx.tick();break;
+case 'cperiod':S.chartDays=parseInt(t.dataset.days||'7',10)||7;renderCharts();sfx.tick();break;
 case 'cunit':S.cu=t.dataset.u;renderCharts();sfx.tick();break;
 case 'cseries':{const k=t.dataset.k;S.cs[k]=!S.cs[k];renderCharts();sfx.tick();break}
 case 'opfocus':{const id=t.dataset.id;S.f.operator=S.f.operator===id?'all':id;syncTool();renderHist();sfx.tick();break}
