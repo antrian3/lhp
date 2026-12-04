@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V13 Packing Bisa Login + Pesan Error Tambah Pengguna</title>
+<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V14 Setting Supabase Tambah Pengguna + Cek Packing</title>
 <meta name="description" content="Laporan harian produksi kertas ECG/EKG — Paper Pack, Paper Roll, Cutting Core, kegiatan di luar jobdesk. SN jumbo roll wajib, LOT tinta per warna, LOT pipa cutting. Tiga hak akses, rekap, verifikasi, export Excel, dan Riwayat Login.">
 <meta name="theme-color" content="#D6403C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23D6403C'/%3E%3Cpolyline points='4 12 8 12 10 6 13 18 15 12 20 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -1434,7 +1434,13 @@ drop policy if exists login_read on public.login_events;
 create policy login_read on public.login_events for select to authenticated using (public.auth_role() = 'kepala');
 drop policy if exists login_del on public.login_events;
 create policy login_del on public.login_events for delete to authenticated using (public.auth_role() = 'kepala');`;
-const SQL_POL=`drop policy if exists profiles_insert on public.profiles;
+const SQL_POL=`-- Fungsi pembantu: baca role akun yang sedang login. WAJIB ada, karena policy di bawah memakainya.
+create or replace function public.auth_role() returns text language sql stable security definer as $$ select role from public.profiles where id = auth.uid() limit 1 $$;
+grant execute on function public.auth_role() to authenticated, anon;
+-- Kalau tabel lama masih punya CHECK role lama (hanya kepala/admin/operator), hapus dulu. Cek namanya dengan query di bawah ini bila masih gagal:
+-- select conname, pg_get_constraintdef(oid) from pg_constraint where conrelid = 'public.profiles'::regclass;
+alter table public.profiles drop constraint if exists profiles_role_check;
+drop policy if exists profiles_insert on public.profiles;
 create policy profiles_insert on public.profiles
 for insert to authenticated with check (public.auth_role() = 'kepala');
 drop policy if exists profiles_update on public.profiles;
@@ -1893,6 +1899,7 @@ if(!error){await this.sb.from('profiles').delete().eq('id',id);return{ok:true,re
 if(error.code==='42501')return{ok:false,reason:'42501 — policy profiles_insert belum ada',raw:error.message};
 if(error.code==='23503'||error.code==='23505')return{ok:true,reason:'Policy ada — ditolak FK/unique (sesuai harapan)'};
 return{ok:false,reason:error.message}},
+async probePacking(){const id=uuid();const{error}=await this.sb.from('profiles').insert({id,kode:'__probe_packing__'+Date.now(),nama:'probe packing',role:'packing'});if(!error){await this.sb.from('profiles').delete().eq('id',id);return{ok:true,reason:'Insert Packing diizinkan'}}if(error.code==='23514')return{ok:false,reason:'23514 — CHECK role di tabel profiles menolak packing. Jalankan SQL di Diagnosa untuk hapus CHECK role lama.',raw:error.message};if(error.code==='42501')return{ok:false,reason:'42501 — policy profiles_insert belum ada',raw:error.message};return{ok:false,reason:error.message}},
 async fn(b){const{data,error}=await this.invoke(b);
 if(error){const st=error.context&&error.context.status;const nf=st===404||/not found|404|Failed to send/i.test(error.message||'');throw Object.assign(new Error(nf?'FN_MISS':(error.message||'Gagal')),{nf,raw:error.message})}
 if(data&&data.error)throw Object.assign(new Error(data.error),{raw:data.error});return data},
@@ -2040,7 +2047,10 @@ else{aLast({state:'warn',title:'Edge Function tidak tersedia',detail:esc(f.reaso
 provUI();
 aPush({state:'run',title:'Menguji policy INSERT profiles…'});const i=await DB.probeIns();
 if(i.ok)aLast({state:'ok',title:'Policy insert siap',detail:esc(i.reason)});
-else aLast({state:'bad',title:'Policy insert belum ada',detail:esc(i.reason),fix:'Jalankan di SQL Editor:',sqlId:'pol',sqlLabel:'profiles policies',sql:SQL_POL});
+else aLast({state:'bad',title:'Policy insert belum ada',detail:esc(i.reason),fix:'Jalankan di SQL Editor:',sqlId:'pol',sqlLabel:'profiles policies + auth_role()',sql:SQL_POL});
+aPush({state:'run',title:'Menguji insert peran Packing…'});const pk=await DB.probePacking();
+if(pk.ok)aLast({state:'ok',title:'Insert Packing siap',detail:esc(pk.reason)});
+else aLast({state:'bad',title:'Insert Packing ditolak Supabase',detail:esc(pk.reason),fix:'Jalankan SQL yang sama di SQL Editor, lalu cek constraint role:',sqlId:'pol',sqlLabel:'profiles policies + auth_role()',sql:SQL_POL});
 aPush({state:'ok',title:'Operator untuk formulir',detail:ops().length+' akun Operator aktif.'});
 if(S.rawErr)aPush({state:'bad',title:'Error Supabase terakhir',detail:esc(S.rawErr)});
 aPush({state:'ok',title:'Diagnosa selesai'});sfx.tick()}
