@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V12 Pack Roll Packing + Peran Packing</title>
+<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V13 Packing Bisa Login + Pesan Error Tambah Pengguna</title>
 <meta name="description" content="Laporan harian produksi kertas ECG/EKG — Paper Pack, Paper Roll, Cutting Core, kegiatan di luar jobdesk. SN jumbo roll wajib, LOT tinta per warna, LOT pipa cutting. Tiga hak akses, rekap, verifikasi, export Excel, dan Riwayat Login.">
 <meta name="theme-color" content="#D6403C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23D6403C'/%3E%3Cpolyline points='4 12 8 12 10 6 13 18 15 12 20 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -1964,7 +1964,7 @@ $('#lgKodeF').hidden=S.lmode==='email';
 $('#lgEmailF').hidden=S.lmode!=='email';
 $$('#lgModes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.lmode));
 const list=loginList(),prev=$('#lgKode').value;
-$('#lgKode').innerHTML=[['kepala','Kepala Produksi'],['admin','Admin'],['operator','Operator']].map(([r,l])=>{const a=list.filter(p=>p.role===r);return a.length?`<optgroup label="${l}">${a.map(p=>`<option value="${esc(p.kode)}">${esc(p.nama)}${p.aktif===false?' · nonaktif':''}</option>`).join('')}</optgroup>`:''}).join('');
+$('#lgKode').innerHTML=[['kepala','Kepala Produksi'],['admin','Admin'],['operator','Operator'],['packing','Petugas Packing']].map(([r,l])=>{const a=list.filter(p=>p.role===r);return a.length?`<optgroup label="${l}">${a.map(p=>`<option value="${esc(p.kode)}">${esc(p.nama)}${p.aktif===false?' · nonaktif':''}</option>`).join('')}</optgroup>`:''}).join('');
 $('#lgKode').value=(prev&&list.some(p=>p.kode===prev))?prev:(list.some(p=>p.kode==='kepala')?'kepala':(list[0]?list[0].kode:''));
 const c=rdCfg();
 $('#lgEmail').placeholder='nama@'+((c&&c.domain)||'mhi.local');
@@ -2649,7 +2649,7 @@ toast(`Pengguna <b>${esc(nama)}</b> diperbarui.`,{icon:'checkCircle'})}
 else{const r=await DB.addUser({kode,nama,role:pickRole,mesin,jabatan:jab,warna,password:pass});
 toast(`Akun <b>@${esc(kode)}</b> dibuat sebagai ${ROLES[pickRole].label} · via ${r.via==='function'?'Edge Function':r.via==='direct'?'RLS':'lokal'}.`,{icon:'userPlus',duration:5000})}
 $('#userW').classList.remove('show');await reloadAll();buildSelects();buildTabs();roleUI();renderUsers();refresh();provUI();sfx.ok();pubDir()}
-catch(e){uMsg(esc(e.message),'err',S.rawErr);S.rawErr='';sfx.err()}finally{b.disabled=false;b.textContent='Simpan Pengguna'}}
+catch(e){const m=String(e.message||'');let hint='';if(/23514|check constraint|role/i.test(m))hint='<br><b>Peran ini ditolak tabel profiles di Supabase.</b> Buka tab Diagnosa, salin SQL policy, jalankan di SQL Editor, lalu cek constraint role di tabel profiles.';else if(/sudah terdaftar|already registered|duplicate|23505|Kode akun sudah dipakai/i.test(m))hint='<br><b>Kode ini sudah pernah dibuat.</b> Cek di Daftar Pengguna, atau kalau akunnya tidak muncul di daftar tapi emailnya sudah terdaftar, hapus dulu auth user-nya di Supabase Dashboard → Authentication.';else if(/42501|RLS|policy/i.test(m))hint='<br><b>RLS menolak simpan profil.</b> Jalankan SQL policy di tab Diagnosa.';uMsg(esc(e.message)+hint,'err',S.rawErr);S.rawErr='';sfx.err()}finally{b.disabled=false;b.textContent='Simpan Pengguna'}}
 let passId=null;
 function openPass(id){passId=id;const self=id===S.me.id,u=self?S.me:S.profiles.find(x=>x.id===id);
 $('#pwT').textContent=self?'Ganti Sandi Saya':'Reset Sandi — '+(u?u.nama:'');
