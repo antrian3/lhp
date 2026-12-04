@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V8 Pack Roll Terpisah</title>
-<meta name="description" content="Laporan harian produksi kertas ECG/EKG — Paper Pack, Paper Roll, Cutting Core, kegiatan di luar jobdesk. SN jumbo roll wajib, LOT tinta per warna, LOT pipa cutting. Tiga hak akses, rekap, verifikasi, dan export Excel.">
+<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V9 Pack Roll Terpisah + Riwayat Login</title>
+<meta name="description" content="Laporan harian produksi kertas ECG/EKG — Paper Pack, Paper Roll, Cutting Core, kegiatan di luar jobdesk. SN jumbo roll wajib, LOT tinta per warna, LOT pipa cutting. Tiga hak akses, rekap, verifikasi, export Excel, dan Riwayat Login.">
 <meta name="theme-color" content="#D6403C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23D6403C'/%3E%3Cpolyline points='4 12 8 12 10 6 13 18 15 12 20 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1035,6 +1035,7 @@ html{scroll-behavior:auto}}
 <button class="umi" data-act="xlsx" id="umXlsx"><span data-ic="sheet" data-sz="15"></span> Export Excel</button>
 <button class="umi" data-act="mypass"><span data-ic="key" data-sz="15"></span> Ganti Sandi Saya</button>
 <button class="umi" data-act="setup" id="umSetup"><span data-ic="building" data-sz="15"></span> Koneksi Data</button>
+<button class="umi" data-act="switch-account"><span data-ic="users" data-sz="15"></span> Ganti Akun</button>
 <button class="umi danger" data-act="logout"><span data-ic="logout" data-sz="15"></span> Keluar</button>
 </div>
 </div>
@@ -1308,6 +1309,7 @@ html{scroll-behavior:auto}}
 <button class="chip" data-act="utab" data-tab="akses"><span data-ic="shield" data-sz="11"></span> Matriks Hak Akses</button>
 <button class="chip" data-act="utab" data-tab="diagnosa"><span data-ic="activity" data-sz="11"></span> Diagnosa</button>
 <button class="chip" data-act="utab" data-tab="audit">Audit Log</button>
+<button class="chip" data-act="utab" data-tab="login">Riwayat Login <span class="cnt" id="lgCnt">0</span></button>
 </div>
 <span class="spc"></span>
 <span class="pchip" id="provChip"><span data-ic="info" data-sz="11"></span> <span id="provL">MEMERIKSA…</span></span>
@@ -1323,6 +1325,7 @@ html{scroll-behavior:auto}}
 <div id="uAkses" class="card sect" hidden><header class="ch"><span class="step" style="background:var(--red-deep)"><span data-ic="shield" data-sz="15"></span></span><div><h2>Matriks Hak Akses</h2><p>Ditegakkan di tampilan dan di lapisan data.</p></div></header><div class="cb" id="mxBody"></div></div>
 <div id="uDiag" class="card sect" hidden><header class="ch"><span class="step" style="background:var(--plum)"><span data-ic="activity" data-sz="15"></span></span><div><h2>Diagnosa Sistem Akun</h2><p>Memeriksa direktori login, tabel permintaan sandi, Edge Function, dan policy RLS.</p></div><button class="btn btn-primary btn-sm" data-act="acct-diag" id="acctBtn" style="margin-left:auto"><span data-ic="rotate" data-sz="14"></span> Jalankan Diagnosa</button></header><div class="cb"><div class="diag-b" id="acctB" style="max-height:none;padding:0"></div></div></div>
 <div id="uAudit" class="card sect" hidden><header class="ch"><span class="step" style="background:var(--ink-2)">A</span><div><h2>Audit Log</h2><p>Rekam jejak perubahan — siapa, kapan, dan apa.</p></div></header><div class="cb"><div id="auditB" class="alist"></div></div></div>
+<div id="uLogin" class="card sect" hidden><header class="ch"><span class="step" style="background:var(--red-deep)"><span data-ic="users" data-sz="15"></span></span><div><h2>Riwayat Login</h2><p>Siapa masuk, keluar, dan ganti akun — tercatat di semua perangkat. Hanya kepala produksi yang melihat ini.</p></div><button class="btn btn-ghost btn-sm" data-act="login-refresh" style="margin-left:auto"><span data-ic="rotate" data-sz="13"></span> Muat Ulang</button></header><div class="cb"><div id="loginB" class="alist"></div><div class="dnote2" style="margin-top:14px"><span data-ic="info" data-sz="15"></span><span>Mode cloud: riwayat ini tersimpan di tabel <code>login_events</code> di Supabase. Jika tabel belum ada, jalankan SQL <b>login_events.sql</b> di tab <b>Diagnosa</b> agar ganti akun di HP operator lain ikut tercatat. Mode lokal: riwayat hanya tersimpan di perangkat ini.</span></div></div></div>
 </section>
 <p class="foot">Design By Rajiv</p>
 </main>
@@ -1410,6 +1413,22 @@ drop policy if exists pr_resolve on public.password_requests;
 create policy pr_resolve on public.password_requests for update to authenticated using (public.auth_role() = 'kepala');
 drop policy if exists pr_del on public.password_requests;
 create policy pr_del on public.password_requests for delete to authenticated using (public.auth_role() = 'kepala');`;
+const SQL_LOGIN=`-- Tabel riwayat login (V9) — kepala produksi melihat siapa ganti akun, kapan, dari akun mana ke akun mana.
+create table if not exists public.login_events(
+ id uuid primary key default gen_random_uuid(),
+ actor_id uuid,
+ kode text not null,
+ aksi text not null,
+ detail text,
+ at timestamptz not null default now()
+);
+alter table public.login_events enable row level security;
+drop policy if exists login_insert on public.login_events;
+create policy login_insert on public.login_events for insert to authenticated with check (true);
+drop policy if exists login_read on public.login_events;
+create policy login_read on public.login_events for select to authenticated using (public.auth_role() = 'kepala');
+drop policy if exists login_del on public.login_events;
+create policy login_del on public.login_events for delete to authenticated using (public.auth_role() = 'kepala');`;
 const SQL_POL=`drop policy if exists profiles_insert on public.profiles;
 create policy profiles_insert on public.profiles
 for insert to authenticated with check (public.auth_role() = 'kepala');
@@ -1558,7 +1577,7 @@ const bCut=()=>({key:uid(),nama:'',ukuran:'',lotPipa:'',prep:'',setting:'',ops:'
 const bAg=()=>({key:uid(),kategori:'',deskripsi:'',waktu:''});
 const bEx=()=>({key:uid(),waktu:'',ket:''});
 const bForm=()=>({mode:'create',editId:null,operatorId:(S.me&&S.me.role==='operator')?S.me.kode:'',date:today(),shift:autoShift(),jenis:'pack',multi:false,items:[bItem()],hasCut:'tidak',cut:[bCut()],hasAgenda:'ya',agenda:[bAg()],hasExtra:'tidak',extra:[bEx()]});
-let S={mode:'local',me:null,view:'login',profiles:[],products:[],reports:[],audit:[],views:[],sound:true,uq:'',dir:[],dirSrc:'seed',lastRole:'',
+let S={mode:'local',me:null,view:'login',profiles:[],products:[],reports:[],audit:[],loginEvents:[],views:[],sound:true,uq:'',dir:[],dirSrc:'seed',lastRole:'',
 lmode:'kode',lemail:'',acct:[],acctRun:false,prov:'unknown',rawErr:'',
 cu:'unit',chartDays:7,cs:{pack:true,roll:true,hasil:true,bersih:true,reject:true},
 f:{q:'',operator:'all',jenis:'all',status:'all',period:'all',sort:'dateDesc',arch:false},
@@ -1646,6 +1665,63 @@ async function prDel(ids){
 PR.list=PR.list.filter(r=>!ids.includes(r.id));prSave();
 if(S.mode==='cloud'&&DB.sb){try{await DB.sb.from('password_requests').delete().in('id',ids)}catch(e){}}
 }
+let loginPoll=null;
+async function pushLoginEvent(aksi,detail,who){
+ const p=who||S.me;if(!p||!p.kode)return;
+ if(aksi==='AUTO_LOGIN'){
+   const last=S.loginEvents.find(e=>e.actor===p.kode&&e.aksi==='AUTO_LOGIN');
+   if(last&&Date.now()-last.at<5*60*1000)return;
+ }
+ const ev={id:uid(),actor:p.kode,aksi,detail:detail||'',at:Date.now()};
+ S.loginEvents.unshift(ev);S.loginEvents=S.loginEvents.slice(0,200);
+ const c=$('#lgCnt');if(c)c.textContent=String(S.loginEvents.length);
+ try{
+   if(S.mode==='cloud'&&DB.sb){
+     const{error}=await DB.sb.from('login_events').insert({actor_id:p.id||null,kode:p.kode,aksi,detail:detail||'',at:new Date(ev.at).toISOString()});
+     if(error)S.loginWarn=true;
+   }else if(S.mode==='local'&&Local.d){
+     Local.d.audit.unshift(ev);Local.d.audit=Local.d.audit.slice(0,400);Local.save();
+   }
+ }catch(e){if(S.mode==='cloud')S.loginWarn=true}
+}
+function lastLoginFor(kode){
+ const e=S.loginEvents.find(x=>x.actor===kode&&['LOGIN','SWITCH','AUTO_LOGIN'].includes(x.aksi));
+ return e?fTS(e.at):'Belum tercatat';
+}
+function renderLoginEvents(){
+ const b=$('#loginB');if(!b)return;
+ const c=$('#lgCnt');if(c)c.textContent=String(S.loginEvents.length);
+ if(!S.loginEvents.length){
+   b.innerHTML=S.mode==='cloud'
+     ?'<p class="muted sm">Belum ada riwayat login. Jika tabel <code>login_events</code> belum dibuat, jalankan SQL di tab <b>Diagnosa</b>, lalu minta operator login ulang.</p>'
+     :'<p class="muted sm">Belum ada riwayat login di perangkat ini. Mode lokal hanya mencatat login di perangkat yang sama.</p>';
+   return;
+ }
+ b.innerHTML=S.loginEvents.slice(0,150).map(ev=>{
+   const w=prof(ev.actor)||dirOf(ev.actor)||{nama:ev.actor};
+   const lbl={LOGIN:'MASUK',LOGOUT:'KELUAR',SWITCH:'GANTI AKUN',AUTO_LOGIN:'MASUK OTOMATIS'}[ev.aksi]||ev.aksi;
+   const cl=ev.aksi==='SWITCH'?'del':ev.aksi==='LOGOUT'?'upd':'ins';
+   const ic=ev.aksi==='SWITCH'?'users':ev.aksi==='LOGOUT'?'logout':'userPlus';
+   return `<div class="ar"><span class="ari ${cl}">${icon(ic,14)}</span><span class="art"><b>${esc(lbl)} — ${esc(w.nama)} (@${esc(ev.actor)})</b><small>${esc(ev.detail||'')}</small></span><span class="artm">${fTS(ev.at)}</span></div>`;
+ }).join('');
+}
+function startLoginPoll(){
+ if(loginPoll)clearInterval(loginPoll);loginPoll=null;
+ if(!isK())return;
+ loginPoll=setInterval(async()=>{
+   try{
+     if(!S.me||!isK())return;
+     const fresh=await DB.loginEvents();if(!Array.isArray(fresh))return;
+     if(fresh.length>S.loginEvents.length){
+       const baru=fresh.slice(0,fresh.length-S.loginEvents.length);
+       S.loginEvents=fresh;
+       const c=$('#lgCnt');if(c)c.textContent=String(fresh.length);
+       if(S.view==='users'&&S.utab==='login')renderLoginEvents();
+       baru.forEach(ev=>{if(ev.aksi==='SWITCH')toast(`<b>@${esc(ev.actor)}</b> ganti akun — ${esc(ev.detail||'')}`,{type:'warn',icon:'users',duration:6000});else if(ev.aksi==='LOGIN'||ev.aksi==='AUTO_LOGIN')toast(`<b>@${esc(ev.actor)}</b> masuk — ${esc(ev.detail||'')}`,{type:'info',icon:'users',duration:5000})});
+     }else if(fresh.length!==S.loginEvents.length){S.loginEvents=fresh;if(S.view==='users'&&S.utab==='login')renderLoginEvents()}
+   }catch(e){}
+ },30000);
+}
 const Local={d:null,
 load(){try{const r=localStorage.getItem(K.db);if(r){this.d=JSON.parse(r);if(this.d&&this.d.profiles&&this.d.profiles.length){
 let ch=false;
@@ -1700,6 +1776,7 @@ async profiles(){return this.d.profiles.map(p=>({...p}))},
 async products(){return this.d.products.map(p=>({...p}))},
 async reports(){return this.d.reports.map(r=>({...r}))},
 async audit(){return this.d.audit.map(a=>({...a}))},
+async loginEvents(){return this.d.audit.filter(a=>['LOGIN','LOGOUT','SWITCH','AUTO_LOGIN'].includes(a.aksi)).map(a=>({...a})).slice(0,200)},
 async saveReport(p,id){if(id){const r=this.d.reports.find(x=>x.id===id);if(!r)throw new Error('Laporan tidak ditemukan.');Object.assign(r,p,{updatedAt:Date.now()});this.log('UPDATE',`Laporan ${r.code} diperbarui`);this.save();return{...r}}
 const r={...p,id:uid(),code:this.code(p.date),status:'submit',catatan:'',verifiedBy:null,verifiedAt:null,deletedAt:null,createdBy:S.me.kode,createdAt:Date.now(),updatedAt:Date.now()};
 this.d.reports.push(r);this.log('INSERT',`Laporan ${r.code} dibuat`);this.save();return{...r}},
@@ -1764,6 +1841,7 @@ rT(p){return{tanggal:p.date,shift:p.shift,operator_id:this.map[p.operatorId],jen
 async reports(){const{data,error}=await this.sb.from('reports').select('*').order('tanggal',{ascending:false}).limit(3000);if(error)throw new Error(error.message);return data.map(d=>this.rF(d))},
 async audit(){const{data,error}=await this.sb.from('audit_log').select('*').order('at',{ascending:false}).limit(200);if(error)return[];
 return data.map(d=>{const r=d.after||d.before||{};let t=r.code?`Laporan ${r.code}`:'Perubahan data';t+=d.aksi==='INSERT'?' dibuat':d.aksi==='DELETE'?' dihapus':' diperbarui';return{id:String(d.id),actor:this.rmap[d.actor_id]||'sistem',aksi:d.aksi,detail:t,at:new Date(d.at).getTime()}})},
+async loginEvents(){try{const{data,error}=await this.sb.from('login_events').select('*').order('at',{ascending:false}).limit(200);if(error||!Array.isArray(data))return[];return data.map(d=>({id:String(d.id),actor:d.kode||this.rmap[d.actor_id]||'sistem',aksi:d.aksi||'LOGIN',detail:d.detail||'',at:new Date(d.at).getTime()}))}catch(e){return[]}},
 async saveReport(p,id){const b=this.rT(p);if(!b.operator_id)throw new Error('Operator tidak dikenali sistem.');
 const q=id?this.sb.from('reports').update(b).eq('id',id).select().single():this.sb.from('reports').insert(b).select().single();
 const{data,error}=await q;if(error)throw new Error(error.message);return this.rF(data)},
@@ -1857,7 +1935,7 @@ $('#lgKode').innerHTML=[['kepala','Kepala Produksi'],['admin','Admin'],['operato
 $('#lgKode').value=(prev&&list.some(p=>p.kode===prev))?prev:(list.some(p=>p.kode==='kepala')?'kepala':(list[0]?list[0].kode:''));
 const c=rdCfg();
 $('#lgEmail').placeholder='nama@'+((c&&c.domain)||'mhi.local');
-$('#lgPass').placeholder=cloud?'••••••••':'Sandi demo: '+CFG.PASS;
+$('#lgPass').placeholder='••••••••';
 if(S.lmode==='email')$('#lgEmail').value=S.lemail||'';
 renderResetStat();
 }
@@ -1889,18 +1967,19 @@ function clearLogin(){const p=$('#lgPass'),e=$('#lgEmail');const w=()=>{if(p){p.
 w();try{$('#loginForm').reset()}catch(x){}w();$('#lgEye').innerHTML=icon('eye',16);
 $('#lgErr').hidden=true;setTimeout(w,60);setTimeout(w,300);setTimeout(w,700)}
 async function doLogin(k,p){const b=$('#lgSubmit');b.disabled=true;b.innerHTML='Memeriksa…';$('#lgErr').hidden=true;
-try{const me=await DB.signIn(k,p);S.me=me;S.lastRole=me.role;wrRole(me.role);await boot();sfx.ok();toast(`Masuk sebagai <b>${esc(me.nama)}</b> — ${ROLES[me.role].label}.`,{icon:ROLES[me.role].icon,duration:4200})}
+const prev=S.me?{...S.me}:null;
+try{const me=await DB.signIn(k,p);const aksi=(prev&&prev.kode&&prev.kode!==me.kode)?'SWITCH':'LOGIN';const detail=aksi==='SWITCH'?`@${prev.kode} → @${me.kode}`:`Masuk sebagai @${me.kode} (${ROLES[me.role].label})`;S.me=me;S.lastRole=me.role;wrRole(me.role);await boot();await pushLoginEvent(aksi,detail,me);sfx.ok();toast(`Masuk sebagai <b>${esc(me.nama)}</b> — ${ROLES[me.role].label}.`,{icon:ROLES[me.role].icon,duration:4200})}
 catch(e){loginErr(e)}finally{b.disabled=false;b.innerHTML='Masuk '+icon('arrowRight',15)}}
-async function doLogout(){const role=S.me?S.me.role:'';try{await DB.signOut()}catch(e){}
+async function doLogout(reason){const who=S.me?{...S.me}:null;if(who)await pushLoginEvent('LOGOUT',reason==='switch'?'Keluar untuk ganti akun':`Keluar dari @${who.kode}`,who);if(loginPoll)clearInterval(loginPoll);loginPoll=null;const role=S.me?S.me.role:'';try{await DB.signOut()}catch(e){}
 S.me=null;S.reports=[];S.profiles=[];S.sel.clear();S.vsel.clear();S.uq='';S.prov='unknown';S.lastRole=role;wrRole(role);
 closeDrawer();$('#topbar').hidden=true;$('#main').hidden=true;$('#uMenu').hidden=true;
 document.body.dataset.view='login';S.view='login';try{history.replaceState(null,'',location.pathname)}catch(e){}
 renderLogin();clearLogin();pubDir();prLoad().then(renderResetStat);
-toast('Anda telah keluar — kolom sandi dikosongkan.',{type:'info',icon:'logout',duration:3200})}
+toast(reason==='switch'?'Keluar tercatat — pilih akun lain untuk masuk.':'Anda telah keluar — kolom sandi dikosongkan.',{type:'info',icon:'logout',duration:3200})}
 async function useLocal(){if(!connOK()){toast('Perubahan mode hanya untuk kepala produksi.',{type:'warn',icon:'alert'});return}
-wrCfg(null);DB=Local;S.mode='local';S.lmode='kode';S.prov='unknown';S.dirSrc='seed';Local.load();await prLoad();renderLogin();clearLogin();$('#lgPass').value=CFG.PASS;
+wrCfg(null);DB=Local;S.mode='local';S.lmode='kode';S.prov='unknown';S.dirSrc='seed';Local.load();await prLoad();renderLogin();clearLogin();$('#lgPass').value='';
 toast('Beralih ke <b>Mode Lokal</b> — 10 akun demo siap dipakai.',{icon:'undo',duration:4200});
-const me=await Local.session();if(me){S.me=me;S.lastRole=me.role;wrRole(me.role);await boot()}}
+const me=await Local.session();if(me){S.me=me;S.lastRole=me.role;wrRole(me.role);await boot();await pushLoginEvent('AUTO_LOGIN',`Sesi tersimpan — masuk otomatis sebagai @${me.kode}`,me)}}
 const sqlBox=(id,l,c)=>`<div class="sqlb"><div class="h">${icon('database',11)} ${esc(l)}<button type="button" data-act="copy-sql" data-sql="${id}">Salin</button></div><pre>${esc(c)}</pre></div>`;
 function diagInto(sel,arr){const b=$(sel);if(!b)return;b.innerHTML=arr.map(d=>{const i=d.state==='ok'?'check':d.state==='bad'?'x':d.state==='warn'?'alert':'rotate';
 return `<div class="dg ${d.state}"><span class="i">${icon(i,12)}</span><div class="t"><b>${esc(d.title)}</b>${d.detail?`<small>${d.detail}</small>`:''}${d.fix?`<span class="fix">${d.fix}</span>`:''}${d.sql?sqlBox(d.sqlId,d.sqlLabel,d.sql):''}</div></div>`}).join('')}
@@ -1919,6 +1998,9 @@ else{mergeDir(dd,{complete:true,src:'live'});aLast({state:'ok',title:'Direktori 
 aPush({state:'run',title:'Memeriksa tabel permintaan sandi…'});const{error:pe}=await anon(c).from('password_requests').select('id').limit(1);
 if(pe)aLast({state:'warn',title:'Tabel permintaan sandi belum ada',detail:esc(pe.message),fix:'Agar permintaan lupa sandi dari semua perangkat masuk ke satu antrean kepala produksi, jalankan:',sqlId:'pr',sqlLabel:'password_requests.sql',sql:SQL_PR});
 else{await prLoad();aLast({state:'ok',title:'Antrean permintaan sandi tersinkron',detail:PR.list.length+' permintaan · '+prPending()+' menunggu'})}
+aPush({state:'run',title:'Memeriksa tabel riwayat login…'});const{error:le}=await DB.sb.from('login_events').select('id').limit(1);
+if(le)aLast({state:'warn',title:'Tabel riwayat login belum ada',detail:'Ganti akun di perangkat lain belum tersinkron ke kepala.',fix:'Jalankan di SQL Editor agar ganti akun tercatat di semua perangkat:',sqlId:'login',sqlLabel:'login_events.sql',sql:SQL_LOGIN});
+else{try{S.loginEvents=await DB.loginEvents()}catch(e){}aLast({state:'ok',title:'Riwayat login tersinkron',detail:S.loginEvents.length+' peristiwa login tercatat'})}
 aPush({state:'run',title:'Memeriksa Edge Function…'});const f=await DB.probeFn();
 if(f.ok){aLast({state:'ok',title:'Edge Function tersedia',detail:esc(f.reason)});S.prov='fn'}
 else{aLast({state:'warn',title:'Edge Function tidak tersedia',detail:esc(f.reason),fix:'Tanpa fungsi ini, menyetujui reset sandi orang lain memerlukan sandi lama akun tersebut. Deploy:',sqlId:'fn',sqlLabel:'manage-user/index.ts',sql:SQL_FN});S.prov='direct'}
@@ -1931,7 +2013,7 @@ if(S.rawErr)aPush({state:'bad',title:'Error Supabase terakhir',detail:esc(S.rawE
 aPush({state:'ok',title:'Diagnosa selesai'});sfx.tick()}
 catch(e){aPush({state:'bad',title:'Terhenti',detail:esc(e.message)})}
 finally{S.acctRun=false;if(b){b.disabled=false;b.innerHTML=icon('rotate',14)+' Jalankan Diagnosa'}}}
-async function reloadAll(){S.profiles=await DB.profiles();S.products=await DB.products();S.reports=await DB.reports();S.audit=isK()?await DB.audit():[];S.sync=Date.now();
+async function reloadAll(){S.profiles=await DB.profiles();S.products=await DB.products();S.reports=await DB.reports();S.audit=isK()?await DB.audit():[];S.loginEvents=isK()?await DB.loginEvents():[];S.sync=Date.now();
 if(S.profiles.length)mergeDir(S.profiles,{complete:!!S.me&&S.me.role!=='operator',src:S.me&&S.me.role!=='operator'?'cache':S.dirSrc})}
 async function boot(){await reloadAll();await prLoad();
 if(S.me.role==='operator'){S.f.operator=S.me.kode;S.f.arch=false}
@@ -1939,7 +2021,7 @@ S.form=bForm();$('#topbar').hidden=false;$('#main').hidden=false;
 buildTabs();buildSelects();roleUI();syncIdent();syncTool();syncUI();provUI();renderForm();renderOther();
 const hv=Object.keys(RT).find(k=>RT[k]===location.hash);
 setView(hv&&ACC[hv].includes(S.me.role)?hv:'history',true);
-if(isK())detectProv();pubDir()}
+if(isK())detectProv();pubDir();startLoginPoll()}
 function buildTabs(){const pend=S.reports.filter(r=>r.status==='submit'&&!r.deletedAt).length;
 const t=[{v:'form',ic:'fileText',l:'Laporan Baru',n:'1'},{v:'detail',ic:'package',l:'Detail Produksi',n:'2'},
 {v:'history',ic:'barChart',l:S.me.role==='operator'?'Riwayat Saya':'Riwayat & Rekap',b:vis().length},
@@ -2445,7 +2527,7 @@ stat('st-amber','key','PERMINTAAN SANDI',pn,pn?'menunggu persetujuan Anda':'tida
 $$('#uStats [data-count]').forEach(e=>countUp(e,Number(e.dataset.count)));
 $$('#uTabs .chip').forEach(b=>b.classList.toggle('active',b.dataset.tab===S.utab));
 $('#uPane').hidden=S.utab!=='pengguna';$('#uEmpty').hidden=true;$('#uSandi').hidden=S.utab!=='sandi';
-$('#uAkses').hidden=S.utab!=='akses';$('#uDiag').hidden=S.utab!=='diagnosa';$('#uAudit').hidden=S.utab!=='audit';
+$('#uAkses').hidden=S.utab!=='akses';$('#uDiag').hidden=S.utab!=='diagnosa';$('#uAudit').hidden=S.utab!=='audit';$('#uLogin').hidden=S.utab!=='login';const _lc=$('#lgCnt');if(_lc)_lc.textContent=String(S.loginEvents.length);
 $('#uSearchW').hidden=S.utab!=='pengguna';$('#uAdd').hidden=S.utab!=='pengguna';provUI();
 if(S.utab==='pengguna'){const q=S.uq.toLowerCase();
 const l=all.filter(u=>!q||[u.nama,u.kode,u.mesin,u.jabatan,ROLES[u.role].label].join(' ').toLowerCase().includes(q));
@@ -2456,6 +2538,7 @@ $('#uEmpty').innerHTML=`<svg class="flat" viewBox="0 0 320 44"><path d="M0 22 L3
 else if(S.utab==='sandi')renderPR();
 else if(S.utab==='akses')renderMx();
 else if(S.utab==='diagnosa'){if(!S.acct.length)runAcct();else acctUI()}
+else if(S.utab==='login')renderLoginEvents()
 else $('#auditB').innerHTML=S.audit.length?S.audit.slice(0,150).map(a=>{const w=prof(a.actor)||dirOf(a.actor)||{nama:a.actor},cl=a.aksi==='INSERT'?'ins':a.aksi==='DELETE'?'del':'upd';
 return `<div class="ar"><span class="ari ${cl}">${icon(a.aksi==='INSERT'?'plus':a.aksi==='DELETE'?'trash':'pencil',14)}</span><span class="art"><b>${esc(a.detail)}</b><small>oleh ${esc(w.nama)}</small></span><span class="artm">${fTS(a.at)}</span></div>`}).join(''):'<p class="muted sm">Belum ada aktivitas tercatat.</p>'}
 function renderPR(){
@@ -2485,7 +2568,7 @@ const ch=(PERM[u.role]||[]).map(([l,on])=>`<span class="${on?'on':'off'}">${esc(
 const pr=prFor(u.kode);
 return `<article class="uc r-${u.role} ${u.aktif?'':'off'} ${me?'me':''}">
 <div class="utop"><span class="av lg" style="--av:${u.warna}">${ini(u.nama)}</span><div class="ut"><b>${esc(u.nama)}</b><small>@${esc(u.kode)}</small></div>${me?'<span class="ume">ANDA</span>':rB(u.role)}</div>
-<div class="umeta"><div class="umc"><label>JABATAN</label><b>${esc(u.jabatan||'—')}</b></div><div class="umc"><label>MESIN / AREA</label><b>${esc(u.mesin||'—')}</b></div><div class="umc"><label>LAPORAN</label><b>${my.length} laporan</b></div><div class="umc"><label>HASIL BERSIH</label><b style="color:var(--green)">${fNum(my.reduce((a,r)=>a+rN(r),0))} unit</b></div></div>
+<div class="umeta"><div class="umc"><label>JABATAN</label><b>${esc(u.jabatan||'—')}</b></div><div class="umc"><label>MESIN / AREA</label><b>${esc(u.mesin||'—')}</b></div><div class="umc"><label>LAPORAN</label><b>${my.length} laporan</b></div><div class="umc"><label>TERAKHIR MASUK</label><b>${lastLoginFor(u.kode)}</b></div><div class="umc"><label>HASIL BERSIH</label><b style="color:var(--green)">${fNum(my.reduce((a,r)=>a+rN(r),0))} unit</b></div></div>
 <div class="uperm">${ch}</div>
 ${pr&&pr.status==='pending'?`<div class="prnote" style="background:var(--amber-soft);border-color:#EFD3A0;color:#8A5A08">${icon('key',12)} Mengajukan reset sandi · ${fTS(pr.at)}</div>`:''}
 <div class="usw"><span>${u.role==='operator'?'Muncul di pilihan Nama Operator':'Tidak muncul di pilihan Operator'}</span><button class="sw3 ${u.aktif?'on':''}" data-act="u-toggle" data-id="${u.id}" ${me?'disabled':''} aria-label="Aktifkan atau nonaktifkan"></button></div>
@@ -2873,7 +2956,7 @@ async function act(t,e){const a=t.dataset.act;
 switch(a){
 case 'lmode':S.lmode=t.dataset.mode;$('#lgErr').hidden=true;renderLogin();sfx.tick();
 setTimeout(()=>{const f=S.lmode==='email'?$('#lgEmail'):$('#lgKode');if(f)try{f.focus({preventScroll:true})}catch(x){}},30);break;
-case 'copy-sql':{const m={dir:SQL_DIR,pol:SQL_POL,fn:SQL_FN,pr:SQL_PR}[t.dataset.sql]||'';try{await navigator.clipboard.writeText(m);toast('Disalin — tempel di Supabase SQL Editor.',{icon:'copy',duration:3200})}catch(x){toast('Clipboard diblokir. Blok teks lalu salin manual.',{type:'info',icon:'info'})}break}
+case 'copy-sql':{const m={dir:SQL_DIR,pol:SQL_POL,fn:SQL_FN,pr:SQL_PR,login:SQL_LOGIN}[t.dataset.sql]||'';try{await navigator.clipboard.writeText(m);toast('Disalin — tempel di Supabase SQL Editor.',{icon:'copy',duration:3200})}catch(x){toast('Clipboard diblokir. Blok teks lalu salin manual.',{type:'info',icon:'info'})}break}
 case 'forgot':openForgot();break;
 case 'forgot-cancel':$('#forgotW').classList.remove('show');break;
 case 'forgot-send':await sendForgot();break;
@@ -2904,6 +2987,8 @@ case 'setup-close':$('#setupW').classList.remove('show');break;
 case 'setup-save':await saveSetup();break;
 case 'setup-local':$('#setupW').classList.remove('show');await useLocal();break;
 case 'logout':await doLogout();break;
+case 'switch-account':$('#uMenu').hidden=true;await doLogout('switch');break;
+case 'login-refresh':{if(!isK())break;try{S.loginEvents=await DB.loginEvents()}catch(e){}renderLoginEvents();toast('Riwayat login dimuat ulang.',{type:'info',icon:'rotate',duration:2200});break}
 case 'mypass':$('#uMenu').hidden=true;openPass(S.me.id);break;
 case 'pass-cancel':$('#passW').classList.remove('show');break;
 case 'pass-save':await savePass();break;
@@ -3002,7 +3087,7 @@ if(n&&n.length>=3){try{await DB.updProduct(p.id,{nama:n});p.nama=n;buildSelects(
 case 'p-del':{const p=S.products.find(x=>x.id===t.dataset.id);if(!p)break;
 const ok=await confirmBox({title:'Hapus produk ini?',msg:`<b>${esc(p.nama)}</b> tidak lagi muncul sebagai saran. Laporan lama tetap utuh.`,ok:'Hapus'});
 if(ok){try{await DB.delProduct(p.id);S.products=S.products.filter(x=>x.id!==p.id);buildSelects();renderMas();sfx.del();toast('Produk dihapus.',{type:'warn',icon:'trash'})}catch(x){toast(esc(x.message),{type:'error',icon:'alert'})}}break}
-case 'utab':S.utab=t.dataset.tab;if(S.utab==='audit'&&isK()){try{S.audit=await DB.audit()}catch(x){}}if(S.utab==='sandi')await prLoad();renderUsers();sfx.tick();break;
+case 'utab':S.utab=t.dataset.tab;if(S.utab==='audit'&&isK()){try{S.audit=await DB.audit()}catch(x){}}if(S.utab==='login'&&isK()){try{S.loginEvents=await DB.loginEvents()}catch(x){}}if(S.utab==='sandi')await prLoad();renderUsers();sfx.tick();break;
 case 'u-clear':S.uq='';$('#u-q').value='';renderUsers();break;
 case 'pick':setRole(t.dataset.role);sfx.tick();break;
 case 'user-add':openUser(null);break;
@@ -3038,11 +3123,11 @@ const a=autoShift();if(shMode(a)==='LONG')lastLong=a;
 sndUI();bind();clockTick();setInterval(clockTick,1000);Local.load();
 const c=rdCfg();
 if(c){try{await Cloud.init(c);DB=Cloud;S.mode='cloud';const me=await Cloud.session();await pubDir();await prLoad();renderLogin();clearLogin();
-if(me){S.me=me;S.lastRole=me.role;wrRole(me.role);await boot();return}}
+if(me){S.me=me;S.lastRole=me.role;wrRole(me.role);await boot();await pushLoginEvent('AUTO_LOGIN',`Sesi tersimpan — masuk otomatis sebagai @${me.kode}`,me);return}}
 catch(e){DB=Local;S.mode='local';toast('Supabase tidak dapat dijangkau — memakai mode lokal.',{type:'warn',icon:'alert',duration:6000})}}
 else{DB=Local;S.mode='local'}
 await prLoad();renderLogin();
-if(S.mode==='local'){const me=await Local.session();if(me){S.me=me;S.lastRole=me.role;wrRole(me.role);await boot()}else $('#lgPass').value=CFG.PASS}
+if(S.mode==='local'){const me=await Local.session();if(me){S.me=me;S.lastRole=me.role;wrRole(me.role);await boot();await pushLoginEvent('AUTO_LOGIN',`Sesi tersimpan — masuk otomatis sebagai @${me.kode}`,me)}else $('#lgPass').value=''}
 else clearLogin()}
 init().catch(e=>{console.error(e);document.body.dataset.view='login';const b=$('#lgErr');if(b){b.hidden=false;b.classList.add('simple');$('#lgErrT').textContent='Gagal memuat aplikasi';$('#lgErrM').hidden=true}});
 </script>
