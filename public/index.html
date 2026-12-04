@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V9 Pack Roll Terpisah + Riwayat Login</title>
+<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V10 Pack Roll Terpisah + Riwayat Login & Ganti Sandi</title>
 <meta name="description" content="Laporan harian produksi kertas ECG/EKG — Paper Pack, Paper Roll, Cutting Core, kegiatan di luar jobdesk. SN jumbo roll wajib, LOT tinta per warna, LOT pipa cutting. Tiga hak akses, rekap, verifikasi, export Excel, dan Riwayat Login.">
 <meta name="theme-color" content="#D6403C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23D6403C'/%3E%3Cpolyline points='4 12 8 12 10 6 13 18 15 12 20 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -1325,7 +1325,7 @@ html{scroll-behavior:auto}}
 <div id="uAkses" class="card sect" hidden><header class="ch"><span class="step" style="background:var(--red-deep)"><span data-ic="shield" data-sz="15"></span></span><div><h2>Matriks Hak Akses</h2><p>Ditegakkan di tampilan dan di lapisan data.</p></div></header><div class="cb" id="mxBody"></div></div>
 <div id="uDiag" class="card sect" hidden><header class="ch"><span class="step" style="background:var(--plum)"><span data-ic="activity" data-sz="15"></span></span><div><h2>Diagnosa Sistem Akun</h2><p>Memeriksa direktori login, tabel permintaan sandi, Edge Function, dan policy RLS.</p></div><button class="btn btn-primary btn-sm" data-act="acct-diag" id="acctBtn" style="margin-left:auto"><span data-ic="rotate" data-sz="14"></span> Jalankan Diagnosa</button></header><div class="cb"><div class="diag-b" id="acctB" style="max-height:none;padding:0"></div></div></div>
 <div id="uAudit" class="card sect" hidden><header class="ch"><span class="step" style="background:var(--ink-2)">A</span><div><h2>Audit Log</h2><p>Rekam jejak perubahan — siapa, kapan, dan apa.</p></div></header><div class="cb"><div id="auditB" class="alist"></div></div></div>
-<div id="uLogin" class="card sect" hidden><header class="ch"><span class="step" style="background:var(--red-deep)"><span data-ic="users" data-sz="15"></span></span><div><h2>Riwayat Login</h2><p>Siapa masuk, keluar, dan ganti akun — tercatat di semua perangkat. Hanya kepala produksi yang melihat ini.</p></div><button class="btn btn-ghost btn-sm" data-act="login-refresh" style="margin-left:auto"><span data-ic="rotate" data-sz="13"></span> Muat Ulang</button></header><div class="cb"><div id="loginB" class="alist"></div><div class="dnote2" style="margin-top:14px"><span data-ic="info" data-sz="15"></span><span>Mode cloud: riwayat ini tersimpan di tabel <code>login_events</code> di Supabase. Jika tabel belum ada, jalankan SQL <b>login_events.sql</b> di tab <b>Diagnosa</b> agar ganti akun di HP operator lain ikut tercatat. Mode lokal: riwayat hanya tersimpan di perangkat ini.</span></div></div></div>
+<div id="uLogin" class="card sect" hidden><header class="ch"><span class="step" style="background:var(--red-deep)"><span data-ic="users" data-sz="15"></span></span><div><h2>Riwayat Login</h2><p>Siapa masuk, keluar, ganti akun, dan ganti sandi — tercatat di semua perangkat. Hanya kepala produksi yang melihat ini. Isi sandi tidak pernah disimpan atau ditampilkan.</p></div><button class="btn btn-ghost btn-sm" data-act="login-refresh" style="margin-left:auto"><span data-ic="rotate" data-sz="13"></span> Muat Ulang</button></header><div class="cb"><div id="loginB" class="alist"></div><div class="dnote2" style="margin-top:14px"><span data-ic="info" data-sz="15"></span><span>Mode cloud: riwayat ini tersimpan di tabel <code>login_events</code> di Supabase. Jika tabel belum ada, jalankan SQL <b>login_events.sql</b> di tab <b>Diagnosa</b> agar ganti akun di HP operator lain ikut tercatat. Mode lokal: riwayat hanya tersimpan di perangkat ini.</span></div></div></div>
 </section>
 <p class="foot">Design By Rajiv</p>
 </main>
@@ -1413,7 +1413,7 @@ drop policy if exists pr_resolve on public.password_requests;
 create policy pr_resolve on public.password_requests for update to authenticated using (public.auth_role() = 'kepala');
 drop policy if exists pr_del on public.password_requests;
 create policy pr_del on public.password_requests for delete to authenticated using (public.auth_role() = 'kepala');`;
-const SQL_LOGIN=`-- Tabel riwayat login (V9) — kepala produksi melihat siapa ganti akun, kapan, dari akun mana ke akun mana.
+const SQL_LOGIN=`-- Tabel riwayat login & ganti sandi (V10) — kepala produksi melihat siapa ganti akun / ganti sandi, kapan, dari akun mana ke akun mana. Isi sandi TIDAK pernah disimpan di sini.
 create table if not exists public.login_events(
  id uuid primary key default gen_random_uuid(),
  actor_id uuid,
@@ -1684,6 +1684,22 @@ async function pushLoginEvent(aksi,detail,who){
    }
  }catch(e){if(S.mode==='cloud')S.loginWarn=true}
 }
+async function logPasswordChange(target,detail){
+ if(!target||!target.kode)return;
+ await pushLoginEvent('GANTI_SANDI',detail,target);
+ const ev=S.loginEvents[0];
+ if(ev&&ev.aksi==='GANTI_SANDI'&&!S.audit.some(a=>a.id===ev.id)){S.audit.unshift({id:ev.id,actor:ev.actor,aksi:'GANTI_SANDI',detail:ev.detail,at:ev.at});S.audit=S.audit.slice(0,200)}
+}
+function auditCombined(){
+ const map=new Map();
+ S.audit.forEach(a=>{if(a&&a.id)map.set(a.id,a)});
+ S.loginEvents.filter(e=>e.aksi==='GANTI_SANDI').forEach(e=>{if(!map.has(e.id))map.set(e.id,{id:e.id,actor:e.actor,aksi:'GANTI_SANDI',detail:e.detail,at:e.at})});
+ return [...map.values()].sort((a,b)=>b.at-a.at);
+}
+function lastPasswordChangeFor(kode){
+ const e=S.loginEvents.find(x=>x.actor===kode&&x.aksi==='GANTI_SANDI');
+ return e?fTS(e.at):'Belum pernah';
+}
 function lastLoginFor(kode){
  const e=S.loginEvents.find(x=>x.actor===kode&&['LOGIN','SWITCH','AUTO_LOGIN'].includes(x.aksi));
  return e?fTS(e.at):'Belum tercatat';
@@ -1699,9 +1715,9 @@ function renderLoginEvents(){
  }
  b.innerHTML=S.loginEvents.slice(0,150).map(ev=>{
    const w=prof(ev.actor)||dirOf(ev.actor)||{nama:ev.actor};
-   const lbl={LOGIN:'MASUK',LOGOUT:'KELUAR',SWITCH:'GANTI AKUN',AUTO_LOGIN:'MASUK OTOMATIS'}[ev.aksi]||ev.aksi;
-   const cl=ev.aksi==='SWITCH'?'del':ev.aksi==='LOGOUT'?'upd':'ins';
-   const ic=ev.aksi==='SWITCH'?'users':ev.aksi==='LOGOUT'?'logout':'userPlus';
+   const lbl={LOGIN:'MASUK',LOGOUT:'KELUAR',SWITCH:'GANTI AKUN',AUTO_LOGIN:'MASUK OTOMATIS',GANTI_SANDI:'GANTI SANDI'}[ev.aksi]||ev.aksi;
+   const cl=ev.aksi==='SWITCH'?'del':(ev.aksi==='LOGOUT'||ev.aksi==='GANTI_SANDI')?'upd':'ins';
+   const ic=ev.aksi==='SWITCH'?'users':ev.aksi==='LOGOUT'?'logout':ev.aksi==='GANTI_SANDI'?'key':'userPlus';
    return `<div class="ar"><span class="ari ${cl}">${icon(ic,14)}</span><span class="art"><b>${esc(lbl)} — ${esc(w.nama)} (@${esc(ev.actor)})</b><small>${esc(ev.detail||'')}</small></span><span class="artm">${fTS(ev.at)}</span></div>`;
  }).join('');
 }
@@ -1716,9 +1732,9 @@ function startLoginPoll(){
        const baru=fresh.slice(0,fresh.length-S.loginEvents.length);
        S.loginEvents=fresh;
        const c=$('#lgCnt');if(c)c.textContent=String(fresh.length);
-       if(S.view==='users'&&S.utab==='login')renderLoginEvents();
-       baru.forEach(ev=>{if(ev.aksi==='SWITCH')toast(`<b>@${esc(ev.actor)}</b> ganti akun — ${esc(ev.detail||'')}`,{type:'warn',icon:'users',duration:6000});else if(ev.aksi==='LOGIN'||ev.aksi==='AUTO_LOGIN')toast(`<b>@${esc(ev.actor)}</b> masuk — ${esc(ev.detail||'')}`,{type:'info',icon:'users',duration:5000})});
-     }else if(fresh.length!==S.loginEvents.length){S.loginEvents=fresh;if(S.view==='users'&&S.utab==='login')renderLoginEvents()}
+       if(S.view==='users'&&(S.utab==='login'||S.utab==='audit'))renderUsers();
+       baru.forEach(ev=>{if(ev.aksi==='SWITCH')toast(`<b>@${esc(ev.actor)}</b> ganti akun — ${esc(ev.detail||'')}`,{type:'warn',icon:'users',duration:6000});else if(ev.aksi==='GANTI_SANDI')toast(`<b>@${esc(ev.actor)}</b> baru saja ganti sandi — ${esc(ev.detail||'')} (isi sandi tidak ditampilkan)`,{type:'warn',icon:'key',duration:6000});else if(ev.aksi==='LOGIN'||ev.aksi==='AUTO_LOGIN')toast(`<b>@${esc(ev.actor)}</b> masuk — ${esc(ev.detail||'')}`,{type:'info',icon:'users',duration:5000})});
+     }else if(fresh.length!==S.loginEvents.length){S.loginEvents=fresh;if(S.view==='users'&&(S.utab==='login'||S.utab==='audit'))renderUsers()}
    }catch(e){}
  },30000);
 }
@@ -1776,7 +1792,7 @@ async profiles(){return this.d.profiles.map(p=>({...p}))},
 async products(){return this.d.products.map(p=>({...p}))},
 async reports(){return this.d.reports.map(r=>({...r}))},
 async audit(){return this.d.audit.map(a=>({...a}))},
-async loginEvents(){return this.d.audit.filter(a=>['LOGIN','LOGOUT','SWITCH','AUTO_LOGIN'].includes(a.aksi)).map(a=>({...a})).slice(0,200)},
+async loginEvents(){return this.d.audit.filter(a=>['LOGIN','LOGOUT','SWITCH','AUTO_LOGIN','GANTI_SANDI'].includes(a.aksi)).map(a=>({...a})).slice(0,200)},
 async saveReport(p,id){if(id){const r=this.d.reports.find(x=>x.id===id);if(!r)throw new Error('Laporan tidak ditemukan.');Object.assign(r,p,{updatedAt:Date.now()});this.log('UPDATE',`Laporan ${r.code} diperbarui`);this.save();return{...r}}
 const r={...p,id:uid(),code:this.code(p.date),status:'submit',catatan:'',verifiedBy:null,verifiedAt:null,deletedAt:null,createdBy:S.me.kode,createdAt:Date.now(),updatedAt:Date.now()};
 this.d.reports.push(r);this.log('INSERT',`Laporan ${r.code} dibuat`);this.save();return{...r}},
@@ -1791,7 +1807,7 @@ async updUser(id,pa){this.guard();const p=this.d.profiles.find(x=>x.id===id);if(
 if(id===S.me.id&&((pa.role&&pa.role!==p.role)||(pa.aktif!==undefined&&pa.aktif!==p.aktif)))throw new Error('Tidak dapat mengubah peran/status akun sendiri.');
 if(p.role==='kepala'&&((pa.role&&pa.role!=='kepala')||pa.aktif===false)&&this.d.profiles.filter(x=>x.role==='kepala'&&x.aktif).length<=1)throw new Error('Minimal satu kepala produksi aktif.');
 Object.assign(p,pa);this.log('UPDATE',`Akun @${p.kode} diperbarui`);this.save()},
-async resetPass(id,p){this.guard();const x=this.d.profiles.find(v=>v.id===id);if(!x)throw new Error('Akun tidak ditemukan.');x.password=p;this.log('UPDATE',`Sandi @${x.kode} direset`);this.save();return{via:'local'}},
+async resetPass(id,p){this.guard();const x=this.d.profiles.find(v=>v.id===id);if(!x)throw new Error('Akun tidak ditemukan.');x.password=p;const self=S.me&&S.me.id===id;const detail=self?'Ganti sandi sendiri':`Direset oleh @${S.me?S.me.kode:'sistem'}`;this.d.audit.unshift({id:uid(),actor:x.kode,aksi:'GANTI_SANDI',detail,at:Date.now()});this.d.audit=this.d.audit.slice(0,400);this.save();return{via:'local'}},
 async delUser(id){this.guard();const p=this.d.profiles.find(x=>x.id===id);if(!p)throw new Error('Akun tidak ditemukan.');
 if(id===S.me.id)throw new Error('Tidak dapat menghapus akun sendiri.');
 if(this.d.reports.some(r=>r.operatorId===p.kode))throw new Error('Akun punya laporan — nonaktifkan saja.');
@@ -2539,8 +2555,8 @@ else if(S.utab==='sandi')renderPR();
 else if(S.utab==='akses')renderMx();
 else if(S.utab==='diagnosa'){if(!S.acct.length)runAcct();else acctUI()}
 else if(S.utab==='login')renderLoginEvents()
-else $('#auditB').innerHTML=S.audit.length?S.audit.slice(0,150).map(a=>{const w=prof(a.actor)||dirOf(a.actor)||{nama:a.actor},cl=a.aksi==='INSERT'?'ins':a.aksi==='DELETE'?'del':'upd';
-return `<div class="ar"><span class="ari ${cl}">${icon(a.aksi==='INSERT'?'plus':a.aksi==='DELETE'?'trash':'pencil',14)}</span><span class="art"><b>${esc(a.detail)}</b><small>oleh ${esc(w.nama)}</small></span><span class="artm">${fTS(a.at)}</span></div>`}).join(''):'<p class="muted sm">Belum ada aktivitas tercatat.</p>'}
+else{const _au=auditCombined();$('#auditB').innerHTML=_au.length?_au.slice(0,150).map(a=>{const w=prof(a.actor)||dirOf(a.actor)||{nama:a.actor},cl=a.aksi==='INSERT'?'ins':a.aksi==='DELETE'?'del':'upd';
+const _lbl=a.aksi==='GANTI_SANDI'?'GANTI SANDI — ':'';return `<div class="ar"><span class="ari ${cl}">${icon(a.aksi==='INSERT'?'plus':a.aksi==='DELETE'?'trash':a.aksi==='GANTI_SANDI'?'key':'pencil',14)}</span><span class="art"><b>${_lbl}${esc(a.detail)}</b><small>oleh ${esc(w.nama)}</small></span><span class="artm">${fTS(a.at)}</span></div>`}).join(''):'<p class="muted sm">Belum ada aktivitas tercatat.</p>'}}
 function renderPR(){
 const l=PR.list.slice().sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||b.at-a.at);
 $('#prList').innerHTML=l.map(prCard).join('');
@@ -2568,7 +2584,7 @@ const ch=(PERM[u.role]||[]).map(([l,on])=>`<span class="${on?'on':'off'}">${esc(
 const pr=prFor(u.kode);
 return `<article class="uc r-${u.role} ${u.aktif?'':'off'} ${me?'me':''}">
 <div class="utop"><span class="av lg" style="--av:${u.warna}">${ini(u.nama)}</span><div class="ut"><b>${esc(u.nama)}</b><small>@${esc(u.kode)}</small></div>${me?'<span class="ume">ANDA</span>':rB(u.role)}</div>
-<div class="umeta"><div class="umc"><label>JABATAN</label><b>${esc(u.jabatan||'—')}</b></div><div class="umc"><label>MESIN / AREA</label><b>${esc(u.mesin||'—')}</b></div><div class="umc"><label>LAPORAN</label><b>${my.length} laporan</b></div><div class="umc"><label>TERAKHIR MASUK</label><b>${lastLoginFor(u.kode)}</b></div><div class="umc"><label>HASIL BERSIH</label><b style="color:var(--green)">${fNum(my.reduce((a,r)=>a+rN(r),0))} unit</b></div></div>
+<div class="umeta"><div class="umc"><label>JABATAN</label><b>${esc(u.jabatan||'—')}</b></div><div class="umc"><label>MESIN / AREA</label><b>${esc(u.mesin||'—')}</b></div><div class="umc"><label>LAPORAN</label><b>${my.length} laporan</b></div><div class="umc"><label>TERAKHIR MASUK</label><b>${lastLoginFor(u.kode)}</b></div><div class="umc"><label>TERAKHIR GANTI SANDI</label><b>${lastPasswordChangeFor(u.kode)}</b></div><div class="umc"><label>HASIL BERSIH</label><b style="color:var(--green)">${fNum(my.reduce((a,r)=>a+rN(r),0))} unit</b></div></div>
 <div class="uperm">${ch}</div>
 ${pr&&pr.status==='pending'?`<div class="prnote" style="background:var(--amber-soft);border-color:#EFD3A0;color:#8A5A08">${icon('key',12)} Mengajukan reset sandi · ${fTS(pr.at)}</div>`:''}
 <div class="usw"><span>${u.role==='operator'?'Muncul di pilihan Nama Operator':'Tidak muncul di pilihan Operator'}</span><button class="sw3 ${u.aktif?'on':''}" data-act="u-toggle" data-id="${u.id}" ${me?'disabled':''} aria-label="Aktifkan atau nonaktifkan"></button></div>
@@ -2602,7 +2618,7 @@ if(!editU&&pass.length<6)return uMsg('Kata sandi minimal 6 karakter.','err');
 if(editU&&pass&&pass.length<6)return uMsg('Kata sandi baru minimal 6 karakter.','err');
 const b=$('#uuSave');b.disabled=true;b.textContent='Menyimpan…';
 try{if(editU){await DB.updUser(editU,{nama,role:pickRole,mesin,jabatan:jab,warna});
-if(pass){if(S.mode==='cloud'&&editU!==S.me.id){openPass(editU);toast('Profil diperbarui. Lengkapi dialog sandi.',{type:'info',icon:'key'})}else if(S.mode==='cloud')await DB.myPass(pass);else await DB.resetPass(editU,pass)}
+if(pass){if(S.mode==='cloud'&&editU!==S.me.id){openPass(editU);toast('Profil diperbarui. Lengkapi dialog sandi.',{type:'info',icon:'key'})}else if(S.mode==='cloud'){await DB.myPass(pass);await logPasswordChange(S.profiles.find(x=>x.id===editU)||S.me,'Ganti sandi sendiri via Ubah Pengguna')}else await DB.resetPass(editU,pass)}
 toast(`Pengguna <b>${esc(nama)}</b> diperbarui.`,{icon:'checkCircle'})}
 else{const r=await DB.addUser({kode,nama,role:pickRole,mesin,jabatan:jab,warna,password:pass});
 toast(`Akun <b>@${esc(kode)}</b> dibuat sebagai ${ROLES[pickRole].label} · via ${r.via==='function'?'Edge Function':r.via==='direct'?'RLS':'lokal'}.`,{icon:'userPlus',duration:5000})}
@@ -2618,7 +2634,7 @@ function pMsg(m,c,raw){const e=$('#pwMsg');e.className='smsg'+(c?' '+c:'');e.inn
 async function savePass(){const np=$('#pwNew').value,op=$('#pwOld').value;
 if(np.length<6)return pMsg('Minimal 6 karakter.','err');
 const b=$('#pwSave');b.disabled=true;b.textContent='Menyimpan…';
-try{if(passId===S.me.id){if(S.mode==='cloud')await DB.myPass(np);else await DB.resetPass(passId,np)}else await DB.resetPass(passId,np,op);
+try{const _t=passId===S.me.id?S.me:S.profiles.find(x=>x.id===passId);if(passId===S.me.id){if(S.mode==='cloud')await DB.myPass(np);else await DB.resetPass(passId,np)}else await DB.resetPass(passId,np,op);if(S.mode==='cloud')await logPasswordChange(_t,passId===S.me.id?'Ganti sandi sendiri':`Direset oleh @${S.me.kode}`);else{try{S.loginEvents=await DB.loginEvents();S.audit=await DB.audit()}catch(e){}}
 $('#passW').classList.remove('show');toast('Kata sandi diperbarui.',{icon:'key'});sfx.ok();if(S.view==='users')renderUsers()}
 catch(e){pMsg(esc(e.message),'err',S.rawErr);S.rawErr='';sfx.err()}finally{b.disabled=false;b.textContent='Simpan Sandi'}}
 function openForgot(){
@@ -2665,6 +2681,7 @@ if(np.length<6)return apMsg('Kata sandi baru minimal 6 karakter.','err');
 const b=$('#apSave');b.disabled=true;b.textContent='Menerapkan…';
 try{
 await DB.resetPass(p.id,np,op);
+if(S.mode==='cloud')await logPasswordChange(p,`Direset oleh @${S.me.kode} via persetujuan permintaan sandi`);else{try{S.loginEvents=await DB.loginEvents();S.audit=await DB.audit()}catch(e){}}
 if(apId)await prUpd(apId,{status:'approved',resolvedAt:Date.now(),by:S.me.kode});
 $('#apPass').textContent=np;$('#apReveal').hidden=false;$('#apSave').hidden=true;
 $('#apCancel').textContent='Selesai';$('#apMsg').hidden=true;
