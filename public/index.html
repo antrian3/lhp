@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V14 Setting Supabase Tambah Pengguna + Cek Packing</title>
+<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V15 Perbaiki Cek Packing FK</title>
 <meta name="description" content="Laporan harian produksi kertas ECG/EKG — Paper Pack, Paper Roll, Cutting Core, kegiatan di luar jobdesk. SN jumbo roll wajib, LOT tinta per warna, LOT pipa cutting. Tiga hak akses, rekap, verifikasi, export Excel, dan Riwayat Login.">
 <meta name="theme-color" content="#D6403C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23D6403C'/%3E%3Cpolyline points='4 12 8 12 10 6 13 18 15 12 20 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -1899,7 +1899,7 @@ if(!error){await this.sb.from('profiles').delete().eq('id',id);return{ok:true,re
 if(error.code==='42501')return{ok:false,reason:'42501 — policy profiles_insert belum ada',raw:error.message};
 if(error.code==='23503'||error.code==='23505')return{ok:true,reason:'Policy ada — ditolak FK/unique (sesuai harapan)'};
 return{ok:false,reason:error.message}},
-async probePacking(){const id=uuid();const{error}=await this.sb.from('profiles').insert({id,kode:'__probe_packing__'+Date.now(),nama:'probe packing',role:'packing'});if(!error){await this.sb.from('profiles').delete().eq('id',id);return{ok:true,reason:'Insert Packing diizinkan'}}if(error.code==='23514')return{ok:false,reason:'23514 — CHECK role di tabel profiles menolak packing. Jalankan SQL di Diagnosa untuk hapus CHECK role lama.',raw:error.message};if(error.code==='42501')return{ok:false,reason:'42501 — policy profiles_insert belum ada',raw:error.message};return{ok:false,reason:error.message}},
+async probePacking(){const id=uuid();const{error}=await this.sb.from('profiles').insert({id,kode:'__probe_packing__'+Date.now(),nama:'probe packing',role:'packing'});if(!error){await this.sb.from('profiles').delete().eq('id',id);return{ok:true,reason:'Insert Packing diizinkan'}}if(error.code==='23503'||error.code==='23505')return{ok:true,reason:'Policy ada — ditolak FK/unique (sesuai harapan). Peran Packing diizinkan, ID probe acak yang ditolak FK.'};if(error.code==='23514')return{ok:false,reason:'23514 — CHECK role di tabel profiles menolak packing. Jalankan SQL di Diagnosa untuk hapus CHECK role lama.',raw:error.message};if(error.code==='42501')return{ok:false,reason:'42501 — policy profiles_insert belum ada',raw:error.message};return{ok:false,reason:error.message}},
 async fn(b){const{data,error}=await this.invoke(b);
 if(error){const st=error.context&&error.context.status;const nf=st===404||/not found|404|Failed to send/i.test(error.message||'');throw Object.assign(new Error(nf?'FN_MISS':(error.message||'Gagal')),{nf,raw:error.message})}
 if(data&&data.error)throw Object.assign(new Error(data.error),{raw:data.error});return data},
