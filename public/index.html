@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V11 Pack Roll Terpisah + Riwayat Login & Kotak Ganti Sandi</title>
+<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V12 Pack Roll Packing + Peran Packing</title>
 <meta name="description" content="Laporan harian produksi kertas ECG/EKG — Paper Pack, Paper Roll, Cutting Core, kegiatan di luar jobdesk. SN jumbo roll wajib, LOT tinta per warna, LOT pipa cutting. Tiga hak akses, rekap, verifikasi, export Excel, dan Riwayat Login.">
 <meta name="theme-color" content="#D6403C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23D6403C'/%3E%3Cpolyline points='4 12 8 12 10 6 13 18 15 12 20 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -240,7 +240,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:point
 .ink.ih .inp:focus,.ink.ih .inp.has{border-style:solid;border-color:var(--ink-2);background:#F6F7F9}
 .ink.ig .inp:focus,.ink.ig .inp.has{border-style:solid;border-color:var(--green);background:#F5FBF8}
 .lot-group>.help{margin-top:8px}
-.jenis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.jenis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .jc{position:relative;text-align:left;border:1.5px solid var(--line-strong);border-radius:12px;padding:14px;background:#fff;transition:.18s;display:flex;flex-direction:column;gap:8px}
 .jc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(80,55,25,.12);border-color:var(--jc)}
 .jc .ji{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--jc);background:var(--js)}
@@ -250,7 +250,8 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:point
 .jc.active{border-color:var(--jc);background:linear-gradient(180deg,#fff,var(--js));box-shadow:0 0 0 3px var(--js)}
 .jck{position:absolute;top:10px;right:10px;width:21px;height:21px;border-radius:50%;background:var(--jc);color:#fff;display:none;place-items:center}
 .jc.active .jck{display:grid;animation:pop .2s ease}
-.j-pack{--jc:var(--red);--js:var(--red-soft)}.j-roll{--jc:var(--blue);--js:var(--blue-soft)}.j-lain{--jc:var(--plum);--js:var(--plum-soft)}
+.j-pack{--jc:var(--red);--js:var(--red-soft)}
+.j-packing{--jc:#B26F05;--js:#FFF3D6}.j-roll{--jc:var(--blue);--js:var(--blue-soft)}.j-lain{--jc:var(--plum);--js:var(--plum-soft)}
 .opv{margin-bottom:14px}
 .ope{border:1.5px dashed var(--line-strong);border-radius:10px;padding:13px 15px;color:var(--ink-3);font-size:12.5px;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.5)}
 .opc{position:relative;display:flex;align-items:center;gap:13px;padding:14px 15px;border:1.5px solid var(--line-strong);border-radius:10px;background:linear-gradient(135deg,#fff,var(--surface-2))}
@@ -445,6 +446,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:point
 .dnote2.teal{background:var(--teal-soft);border-color:#B9E4E4;color:#0A7373}
 .badge{display:inline-flex;align-items:center;gap:5px;font:600 10.5px var(--fb);padding:3px 9px;border-radius:99px;white-space:nowrap}
 .b-pack{background:var(--red-soft);color:var(--red-deep);border:1px solid #F0C9C5}
+.b-packing{background:#FFF3D6;color:#8A5A08;border:1px solid #F0D9A0}
 .b-roll{background:var(--blue-soft);color:#1D539E;border:1px solid #C6DAF4}
 .b-lainnya{background:var(--plum-soft);color:#5E379C;border:1px solid #DECDF2}
 .b-submit{background:var(--amber-soft);color:#B26F05;border:1px solid #EFD3A0}
@@ -614,7 +616,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:point
 .uc:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(80,55,25,.13)}
 .uc.off{opacity:.62;background:var(--surface-2)}
 .uc.me{box-shadow:0 0 0 3px rgba(214,64,60,.13),var(--sh)}
-.uc.r-kepala{--uc:var(--red)}.uc.r-admin{--uc:var(--blue)}.uc.r-operator{--uc:var(--teal)}
+.uc.r-kepala{--uc:var(--red)}.uc.r-admin{--uc:var(--blue)}.uc.r-operator{--uc:var(--teal)}.uc.r-packing{--uc:#B26F05}
 .utop{display:flex;align-items:center;gap:11px}
 .ut{flex:1;min-width:0}.ut b{font-size:14.5px;display:block;line-height:1.2}
 .ut small{font:500 10px var(--fm);color:var(--ink-3)}
@@ -813,7 +815,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:point
 .smsg.err{background:var(--red-soft);border-color:#F0C9C5;color:var(--red-deep)}
 .smsg.ok{background:var(--green-soft);border-color:#BFE6D6;color:#0B6E50}
 .smsg .raw{display:block;margin-top:7px;font:500 10.5px var(--fm);background:rgba(35,39,51,.06);border-radius:6px;padding:6px 8px;word-break:break-word;color:var(--ink-2)}
-.rpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.rpick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
 .rpick button{border:1.5px solid var(--line-strong);background:#fff;border-radius:10px;padding:10px 8px;text-align:center;transition:.15s}
 .rpick button:hover{border-color:var(--rp)}
 .rpick button.on{border-color:var(--rp);background:var(--rps);box-shadow:0 0 0 3px var(--rps)}
@@ -823,6 +825,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:point
 .rpick .k{--rp:var(--red-deep);--rps:var(--red-soft)}
 .rpick .a{--rp:#1D539E;--rps:var(--blue-soft)}
 .rpick .o{--rp:#0A7373;--rps:var(--teal-soft)}
+.rpick .p{--rp:#B26F05;--rps:#FFF3D6}
 .foot{margin-top:44px;text-align:center;font:500 9.5px var(--fm);letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
 #printArea{display:none}
 @media print{
@@ -1081,6 +1084,7 @@ html{scroll-behavior:auto}}
 <div class="jenis" role="radiogroup">
 <button type="button" class="jc j-pack active" data-act="jenis" data-jenis="pack" role="radio" aria-checked="true"><span class="ji"><span data-ic="package" data-sz="20"></span></span><div><b>Produksi Paper Pack</b><small>Kertas ECG lipat dalam kemasan pack siap pakai.</small></div><span class="jck"><span data-ic="check" data-sz="12"></span></span></button>
 <button type="button" class="jc j-roll" data-act="jenis" data-jenis="roll" role="radio" aria-checked="false"><span class="ji"><span data-ic="roll" data-sz="20"></span></span><div><b>Produksi Paper Roll</b><small>Kertas ECG gulung untuk monitor &amp; thermal printer.</small></div><span class="jck"><span data-ic="check" data-sz="12"></span></span></button>
+<button type="button" class="jc j-packing" data-act="jenis" data-jenis="packing" role="radio" aria-checked="false"><span class="ji"><span data-ic="package" data-sz="20"></span></span><div><b>Produksi Packing</b><small>Hitung, QC, tata &amp; kemas — Pack, Roll, atau Roll dan Pack.</small></div><span class="jck"><span data-ic="check" data-sz="12"></span></span></button>
 <button type="button" class="jc j-lain" data-act="jenis" data-jenis="lainnya" role="radio" aria-checked="false"><span class="ji"><span data-ic="users" data-sz="20"></span></span><div><b>Kegiatan Lainnya</b><small>Agenda di luar jobdesk — bantu teknisi, operator, lintas divisi.</small><span class="jgo">→ Halaman terpisah</span></div><span class="jck"><span data-ic="check" data-sz="12"></span></span></button>
 </div>
 </div>
@@ -1172,7 +1176,7 @@ html{scroll-behavior:auto}}
 </div>
 <div class="mbar" id="mbD"><div class="mbs" id="mbsD"></div><button class="btn btn-primary" type="submit" form="formDetail" id="saveDM">Simpan</button></div>
 </section>
-<datalist id="dl-pack"></datalist><datalist id="dl-roll"></datalist><datalist id="dl-sn"></datalist><datalist id="dl-lot"></datalist><datalist id="dl-core"></datalist>
+<datalist id="dl-pack"></datalist><datalist id="dl-roll"></datalist><datalist id="dl-packing"></datalist><datalist id="dl-sn"></datalist><datalist id="dl-lot"></datalist><datalist id="dl-core"></datalist>
 <section id="view-other" class="view" aria-label="Kegiatan lainnya">
 <div class="hero hero-plum">
 <button type="button" class="btn btn-ghost btn-sm" data-act="back-form" style="margin-bottom:14px"><span data-ic="arrowLeft" data-sz="14"></span> Kembali ke Laporan Produksi</button>
@@ -1240,7 +1244,7 @@ html{scroll-behavior:auto}}
 <div class="tbr">
 <div class="sw2"><span data-ic="search" data-sz="15"></span><input id="fl-q" class="inp" type="search" placeholder="Cari produk, PO, SPK, SN jumbo roll, LOT tinta, LOT pipa cutting, operator…  ( / )" aria-label="Cari laporan"></div>
 <select id="fl-op" class="inp tsel" aria-label="Filter operator"></select>
-<select id="fl-jenis" class="inp tsel" aria-label="Filter jenis"><option value="all">Semua Jenis</option><option value="pack">Paper Pack</option><option value="roll">Paper Roll</option><option value="lainnya">Kegiatan Lainnya</option></select>
+<select id="fl-jenis" class="inp tsel" aria-label="Filter jenis"><option value="all">Semua Jenis</option><option value="pack">Paper Pack</option><option value="roll">Paper Roll</option><option value="packing">Produksi Packing</option><option value="lainnya">Kegiatan Lainnya</option></select>
 <select id="fl-status" class="inp tsel" aria-label="Filter status"><option value="all">Semua Status</option><option value="submit">Menunggu Verifikasi</option><option value="revisi">Perlu Revisi</option><option value="verified">Terverifikasi</option></select>
 <select id="fl-sort" class="inp tsel" aria-label="Urutkan"><option value="dateDesc">Terbaru</option><option value="dateAsc">Terlama</option><option value="netDesc">Bersih terbanyak</option><option value="netAsc">Bersih tersedikit</option><option value="hasilDesc">Hasil terbanyak</option><option value="hasilAsc">Hasil tersedikit</option><option value="rejectDesc">Reject terbanyak</option><option value="rejectAsc">Reject tersedikit</option><option value="waktuDesc">Waktu terlama</option><option value="waktuAsc">Waktu tersingkat</option><option value="operatorAsc">Operator A–Z</option></select>
 </div>
@@ -1370,6 +1374,7 @@ html{scroll-behavior:auto}}
 <div class="mi"><label>Hak Akses <b class="req">*</b></label>
 <div class="rpick" id="uuPick">
 <button type="button" class="o on" data-act="pick" data-role="operator"><span class="ri"><span data-ic="package" data-sz="14"></span></span><b>Operator</b><small>LAPORAN SENDIRI</small></button>
+<button type="button" class="p" data-act="pick" data-role="packing"><span class="ri"><span data-ic="package" data-sz="14"></span></span><b>Packing</b><small>PRODUKSI PACKING</small></button>
 <button type="button" class="a" data-act="pick" data-role="admin"><span class="ri"><span data-ic="checkCircle" data-sz="14"></span></span><b>Admin</b><small>VERIFIKASI &amp; MASTER</small></button>
 <button type="button" class="k" data-act="pick" data-role="kepala"><span class="ri"><span data-ic="shield" data-sz="14"></span></span><b>Kepala</b><small>AKSES PENUH</small></button>
 </div><div class="help" id="uuHint" style="margin-top:7px"></div>
@@ -1531,6 +1536,7 @@ const clip=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s};
 const genPass=()=>'MHI'+Math.random().toString(36).slice(2,6).toUpperCase()+pad(Math.floor(Math.random()*90+10));
 const JENIS={pack:{label:'Produksi Paper Pack',short:'Paper Pack',unit:'pack',icon:'package',cls:'pack',ex:'ENDO Paper Pack 210 x 140/180_EIECG12CH'},
 roll:{label:'Produksi Paper Roll',short:'Paper Roll',unit:'roll',icon:'roll',cls:'roll',ex:'ENDO Paper Roll 210 x 25m_Var 12 Ch'},
+packing:{label:'Produksi Packing',short:'Packing',unit:'pack',icon:'package',cls:'packing',ex:'ENDO Paper Pack 210 x 140/180_EIECG12CH'},
 lainnya:{label:'Kegiatan Lainnya',short:'Lainnya',unit:'',icon:'users',cls:'lainnya',ex:''}};
 const KAT=['Membantu Teknisi','Membantu Sesama Operator','Pekerjaan Lintas Divisi','Lainnya'];
 const SH={N1:'Shift 1 · 08.00–17.00',L1:'Long Shift · Shift 1 · 08.00–20.00',L2:'Long Shift · Shift 2 · 20.00–08.00'};
@@ -1540,9 +1546,14 @@ const shNorm=s=>({'1':'N1','2':'L2','3':'L2'}[s]||(SH[s]?s:'N1'));
 const shLabel=s=>SH[s]||SH.N1,shShort=s=>SHS[s]||'S1';
 const ROLES={kepala:{label:'Kepala Produksi',short:'KEPALA',cls:'b-kepala',icon:'shield',color:'#B22F2C',hint:'Akses penuh: semua laporan, verifikasi, hapus permanen, master, sistem, audit, export Excel, manajemen pengguna, dan persetujuan reset sandi.'},
 admin:{label:'Admin Produksi',short:'ADMIN',cls:'b-admin',icon:'checkCircle',color:'#236FD6',hint:'Semua laporan, verifikasi & revisi, arsip, master produk, export Excel & cetak. Tidak dapat melihat atau menambah pengguna.'},
-operator:{label:'Operator',short:'OPERATOR',cls:'b-operator',icon:'package',color:'#0FA3A3',hint:'Hanya laporan miliknya. Mengisi dan mengedit selama belum diverifikasi.'}};
+operator:{label:'Operator',short:'OPERATOR',cls:'b-operator',icon:'package',color:'#0FA3A3',hint:'Hanya laporan miliknya. Mengisi dan mengedit selama belum diverifikasi.'},
+packing:{label:'Petugas Packing',short:'PACKING',cls:'b-packing',icon:'package',color:'#B26F05',hint:'Hanya laporan packing miliknya. Mengisi Produksi Packing: pengerjaan Pack, Roll, atau Roll dan Pack. Mengisi dan mengedit selama belum diverifikasi.'}};
+const PKMOD={pack:{label:'Pengerjaan Pack',short:'PACK',unit:'pack'},roll:{label:'Pengerjaan Roll',short:'ROLL',unit:'roll'},both:{label:'Pengerjaan Roll dan Pack',short:'ROLL+PACK',unit:'pack+roll'}};
+const pMode=it=>PKMOD[(it&&it.pengerjaan)||'pack']||PKMOD.pack;
+const pUnit=it=>pMode(it).unit;
+const packingUnit=r=>{const ms=[...new Set((r.items||[]).map(i=>i.pengerjaan||'pack'))];if(ms.length===1)return pMode({pengerjaan:ms[0]}).unit;return 'pack+roll'};
 const ST={submit:{label:'Menunggu Verifikasi',short:'MENUNGGU',cls:'b-submit',icon:'clock'},revisi:{label:'Perlu Revisi',short:'REVISI',cls:'b-revisi',icon:'alert'},verified:{label:'Terverifikasi',short:'VERIFIED',cls:'b-verified',icon:'checkCircle'}};
-const ACC={form:['kepala','admin','operator'],detail:['kepala','admin','operator'],other:['kepala','admin','operator'],history:['kepala','admin','operator'],verify:['kepala','admin'],master:['kepala','admin'],users:['kepala']};
+const ACC={form:['kepala','admin','operator','packing'],detail:['kepala','admin','operator','packing'],other:['kepala','admin','operator','packing'],history:['kepala','admin','operator','packing'],verify:['kepala','admin'],master:['kepala','admin'],users:['kepala']};
 const RT={form:'#/laporan',detail:'#/detail-produksi',other:'#/kegiatan-lain',history:'#/riwayat',verify:'#/verifikasi',master:'#/master-produk',users:'#/pengguna'};
 const MX=[{g:'LAPORAN HARIAN',rows:[['Buat laporan untuk diri sendiri',1,1,1],['Lihat laporan seluruh divisi',1,1,'own'],['Edit laporan sendiri · belum diverifikasi',1,1,1],['Edit laporan operator lain',1,1,0],['Verifikasi & minta revisi',1,1,0],['Arsipkan & pulihkan',1,1,0],['Hapus permanen',1,0,0],['Muat ulang / Export Excel / CSV / Cetak',1,1,0]]},
 {g:'AKUN & SANDI',rows:[['Melihat pesan error teknis saat login',1,0,0],['Kirim permintaan lupa sandi',1,1,1],['Menyetujui reset sandi pengguna',1,0,0],['Melihat & mengubah koneksi cloud',1,0,0]]},
@@ -1572,14 +1583,14 @@ const clean=l=>l.filter(p=>p&&p.kode).map(p=>({kode:String(p.kode),nama:String(p
 function mergeDir(l,{complete=false,src='cache'}={}){const inc=clean(l);let out;if(complete)out=inc;else{const m=new Map(rdDir().map(p=>[p.kode,p]));inc.forEach(p=>m.set(p.kode,p));out=[...m.values()]}if(!out.length)return S.dir;try{localStorage.setItem(K.dir,JSON.stringify(out))}catch(e){}S.dir=out;S.dirSrc=src;return out}
 const rdRole=()=>{try{return localStorage.getItem(K.role)||''}catch(e){return''}};
 const wrRole=r=>{try{r?localStorage.setItem(K.role,r):localStorage.removeItem(K.role)}catch(e){}};
-const bItem=()=>({key:uid(),nama:'',po:'',spk:'',sn:'',lot:'',lotMerah:'',lotHitam:'',lotHijau:'',prep:'',setting:'',ops:'',hasil:'',reject:'',ket:''});
+const bItem=()=>({key:uid(),pengerjaan:'pack',nama:'',po:'',spk:'',sn:'',lot:'',lotMerah:'',lotHitam:'',lotHijau:'',prep:'',setting:'',ops:'',hasil:'',reject:'',ket:''});
 const bCut=()=>({key:uid(),nama:'',ukuran:'',lotPipa:'',prep:'',setting:'',ops:'',hasil:'',reject:'',ket:''});
 const bAg=()=>({key:uid(),kategori:'',deskripsi:'',waktu:''});
 const bEx=()=>({key:uid(),waktu:'',ket:''});
-const bForm=()=>({mode:'create',editId:null,operatorId:(S.me&&S.me.role==='operator')?S.me.kode:'',date:today(),shift:autoShift(),jenis:'pack',multi:false,items:[bItem()],hasCut:'tidak',cut:[bCut()],hasAgenda:'ya',agenda:[bAg()],hasExtra:'tidak',extra:[bEx()]});
+const bForm=()=>({mode:'create',editId:null,operatorId:(S.me&&['operator','packing'].includes(S.me.role))?S.me.kode:'',date:today(),shift:autoShift(),jenis:(S.me&&S.me.role==='packing')?'packing':'pack',multi:false,items:[bItem()],hasCut:'tidak',cut:[bCut()],hasAgenda:'ya',agenda:[bAg()],hasExtra:'tidak',extra:[bEx()]});
 let S={mode:'local',me:null,view:'login',profiles:[],products:[],reports:[],audit:[],loginEvents:[],loginFilter:'all',views:[],sound:true,uq:'',dir:[],dirSrc:'seed',lastRole:'',
 lmode:'kode',lemail:'',acct:[],acctRun:false,prov:'unknown',rawErr:'',
-cu:'unit',chartDays:7,cs:{pack:true,roll:true,hasil:true,bersih:true,reject:true},
+cu:'unit',chartDays:7,cs:{pack:true,roll:true,packing:true,hasil:true,bersih:true,reject:true},
 f:{q:'',operator:'all',jenis:'all',status:'all',period:'all',sort:'dateDesc',arch:false},
 sel:new Set(),vsel:new Set(),vtab:'submit',utab:'pengguna',drawer:null,hl:null,form:null,sync:null};
 S.form=bForm();
@@ -1588,16 +1599,16 @@ const prof=k=>S.profiles.find(p=>p.kode===k);
 const dirOf=k=>S.dir.find(p=>p.kode===k);
 const opOf=r=>prof(r.operatorId)||dirOf(r.operatorId)||{nama:r.operatorId||'—',jabatan:'',mesin:'',warna:'#999',kode:r.operatorId};
 const isK=()=>!!S.me&&S.me.role==='kepala';
-const canV=()=>!!S.me&&S.me.role!=='operator';
+const canV=()=>!!S.me&&['kepala','admin'].includes(S.me.role);
 const canM=()=>canV(),canA=()=>canV(),canP=()=>isK(),canU=()=>isK(),canE=()=>canV();
 const connOK=()=>S.me?isK():(!S.lastRole||S.lastRole==='kepala');
-const ops=()=>S.profiles.filter(p=>p.aktif&&p.role==='operator');
-const isOp=k=>{const p=prof(k);return !!p&&p.role==='operator'};
+const ops=()=>S.profiles.filter(p=>p.aktif&&['operator','packing'].includes(p.role));
+const isOp=k=>{const p=prof(k);return !!p&&['operator','packing'].includes(p.role)};
 const opLbl=o=>`${o.nama} — ${o.mesin||o.jabatan||'Operator'}`;
 const canEdit=r=>{if(!S.me||r.deletedAt)return false;if(canV())return true;return r.operatorId===S.me.kode&&r.status!=='verified'};
 const isFlexo=k=>{const kk=String(k||'').toLowerCase();if(kk==='yanto')return true;const p=prof(k);return !!p&&/flexo/i.test(String(p.mesin||''))};
 const fUnit=(k,j)=>isFlexo(k)?'meter':((JENIS[j]||JENIS.pack).unit);
-const rUnit=r=>r.jenis==='lainnya'?'':(r.unit||fUnit(r.operatorId,r.jenis));
+const rUnit=r=>r.jenis==='lainnya'?'':r.jenis==='packing'?packingUnit(r):(r.unit||fUnit(r.operatorId,r.jenis));
 const iW=i=>num(i.prep)+num(i.setting)+num(i.ops);
 const iN=i=>num(i.hasil)-num(i.reject);
 const iK=i=>String(i.ket||'').trim();
@@ -1627,13 +1638,13 @@ const rO=r=>(r.items||[]).reduce((a,i)=>a+num(i.ops),0);
 const rKC=r=>(r.items||[]).filter(i=>iK(i)).length;
 const rK1=r=>{const i=(r.items||[]).find(x=>iK(x));return i?iK(i):''};
 const sumF=(a,f)=>a.reduce((x,r)=>x+f(r),0);
-const rFam=r=>{const u=rUnit(r);return u==='meter'?'meter':(u==='pack'||u==='roll')?'unit':'none'};
+const rFam=r=>{const u=rUnit(r);return u==='meter'?'meter':(String(u).includes('pack')||String(u).includes('roll'))?'unit':'none'};
 const unitRows=a=>a.filter(r=>rFam(r)==='unit');
 const meterRows=a=>a.filter(r=>rFam(r)==='meter');
 const jB=j=>{const m=JENIS[j]||JENIS.pack;return `<span class="badge b-${m.cls}">${icon(m.icon,11)} ${m.short}</span>`};
 const sB=s=>{const m=ST[s]||ST.submit;return `<span class="badge ${m.cls}">${icon(m.icon,11)} ${m.short}</span>`};
 const rB=r=>{const m=ROLES[r]||ROLES.operator;return `<span class="badge ${m.cls}">${icon(m.icon,11)} ${m.short}</span>`};
-const vis=()=>!S.me?[]:S.me.role==='operator'?S.reports.filter(r=>r.operatorId===S.me.kode&&!r.deletedAt):S.reports.filter(r=>S.f.arch?!!r.deletedAt:!r.deletedAt);
+const vis=()=>!S.me?[]:['operator','packing'].includes(S.me.role)?S.reports.filter(r=>r.operatorId===S.me.kode&&!r.deletedAt):S.reports.filter(r=>S.f.arch?!!r.deletedAt:!r.deletedAt);
 const savePref=()=>{try{localStorage.setItem(K.pref,JSON.stringify({views:S.views,sound:S.sound}))}catch(e){}};
 const loadPref=()=>{try{const d=JSON.parse(localStorage.getItem(K.pref)||'{}');S.views=d.views||[];S.sound=d.sound!==false}catch(e){}};
 let PR={list:[],mode:'local'};
@@ -2036,9 +2047,9 @@ aPush({state:'ok',title:'Diagnosa selesai'});sfx.tick()}
 catch(e){aPush({state:'bad',title:'Terhenti',detail:esc(e.message)})}
 finally{S.acctRun=false;if(b){b.disabled=false;b.innerHTML=icon('rotate',14)+' Jalankan Diagnosa'}}}
 async function reloadAll(){S.profiles=await DB.profiles();S.products=await DB.products();S.reports=await DB.reports();S.audit=isK()?await DB.audit():[];S.loginEvents=isK()?await DB.loginEvents():[];S.sync=Date.now();
-if(S.profiles.length)mergeDir(S.profiles,{complete:!!S.me&&S.me.role!=='operator',src:S.me&&S.me.role!=='operator'?'cache':S.dirSrc})}
+if(S.profiles.length)mergeDir(S.profiles,{complete:!!S.me&&!['operator','packing'].includes(S.me.role),src:S.me&&!['operator','packing'].includes(S.me.role)?'cache':S.dirSrc})}
 async function boot(){await reloadAll();await prLoad();
-if(S.me.role==='operator'){S.f.operator=S.me.kode;S.f.arch=false}
+if(['operator','packing'].includes(S.me.role)){S.f.operator=S.me.kode;S.f.arch=false}
 S.form=bForm();$('#topbar').hidden=false;$('#main').hidden=false;
 buildTabs();buildSelects();roleUI();syncIdent();syncTool();syncUI();provUI();renderForm();renderOther();
 const hv=Object.keys(RT).find(k=>RT[k]===location.hash);
@@ -2046,20 +2057,20 @@ setView(hv&&ACC[hv].includes(S.me.role)?hv:'history',true);
 if(isK())detectProv();pubDir();startLoginPoll()}
 function buildTabs(){const pend=S.reports.filter(r=>r.status==='submit'&&!r.deletedAt).length;
 const t=[{v:'form',ic:'fileText',l:'Laporan Baru',n:'1'},{v:'detail',ic:'package',l:'Detail Produksi',n:'2'},
-{v:'history',ic:'barChart',l:S.me.role==='operator'?'Riwayat Saya':'Riwayat & Rekap',b:vis().length},
+{v:'history',ic:'barChart',l:['operator','packing'].includes(S.me.role)?'Riwayat Saya':'Riwayat & Rekap',b:vis().length},
 {v:'verify',ic:'checkCircle',l:'Verifikasi',b:pend},{v:'master',ic:'roll',l:'Master Produk'},{v:'users',ic:'userPlus',l:'Pengguna',b:S.profiles.length}].filter(x=>ACC[x.v].includes(S.me.role));
 $('#tabs').innerHTML=t.map(x=>`<button class="tab" data-act="nav" data-nav="${x.v}">${icon(x.ic,15)}<span class="lbl">${x.n?`<span class="mono" style="font-size:10px;opacity:.7">${x.n} · </span>`:''}${x.l}</span>${x.b!==undefined?`<span class="tbadge${x.b?'':' zero'}">${x.b}</span>`:''}</button>`).join('');
 $$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.nav===S.view||(S.view==='other'&&b.dataset.nav==='form')));
 requestAnimationFrame(()=>{arrows();scrollAct()})}
 function arrows(){const w=$('#tabsWrap'),n=$('#tabs'),p=$('#tPrev'),x=$('#tNext');if(!w||!n)return;
-const show=!!S.me&&S.me.role!=='operator'&&n.scrollWidth-n.clientWidth>2;
+const show=!!S.me&&!['operator','packing'].includes(S.me.role)&&n.scrollWidth-n.clientWidth>2;
 const a=n.scrollLeft<=2,b=n.scrollLeft+n.clientWidth>=n.scrollWidth-2;
 p.hidden=!show||a;x.hidden=!show||b;w.classList.toggle('cl',show&&!a);w.classList.toggle('cr',show&&!b)}
 function scrollAct(){const n=$('#tabs');if(!n)return;const a=n.querySelector('.tab.active');if(!a)return;
 const l=a.offsetLeft,r=l+a.offsetWidth;
 if(l<n.scrollLeft+10)n.scrollTo({left:Math.max(0,l-10),behavior:'smooth'});
 else if(r>n.scrollLeft+n.clientWidth-10)n.scrollTo({left:r-n.clientWidth+10,behavior:'smooth'})}
-function roleUI(){const op=S.me.role==='operator',k=isK();
+function roleUI(){const op=['operator','packing'].includes(S.me.role),k=isK();
 $('#uAv').textContent=ini(S.me.nama);$('#uAv').style.setProperty('--av',S.me.warna);
 $('#uName').textContent=S.me.nama;$('#uRole').textContent=ROLES[S.me.role].short;$('#uRole').style.color=ROLES[S.me.role].color;
 $('#umName').textContent=S.me.nama;$('#umMeta').textContent=`@${S.me.kode} · ${S.me.jabatan||S.me.mesin||''}`;$('#umBadge').innerHTML=rB(S.me.role);
@@ -2068,7 +2079,7 @@ const pn=prPending();const pnEl=$('#umSandiN');if(pnEl){pnEl.textContent=String(
 $('#sync').hidden=!connOK();$('#umSetup').hidden=!connOK();
 ['bReload','bXlsx','bCsv','bPrint'].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=op});
 ['#f-op','#o-op'].forEach(s=>{const e=$(s);if(e)e.disabled=op});
-$('#identHint').textContent=op?'Operator terkunci pada akun Anda sendiri.':'Hanya akun berperan Operator yang dapat dipilih.';
+$('#identHint').textContent=op?'Terkunci pada akun Anda sendiri.':'Hanya akun berperan Operator / Packing yang dapat dipilih.';
 $('#fl-op').disabled=op;$('#archChip').hidden=op;
 $('#hScope').textContent=op?'ARSIP PRIBADI · '+S.me.nama.toUpperCase():'REKAP & ARSIP · DIVISI KONVERSI';
 $('#opChartT').textContent=op?'PRODUKSI SAYA':'OPERATOR TERAKTIF';
@@ -2077,10 +2088,11 @@ function syncUI(){const c=$('#sync');c.classList.toggle('cloud',S.mode==='cloud'
 function buildSelects(){const o=ops(),opt=o.map(x=>`<option value="${esc(x.kode)}">${esc(opLbl(x))}</option>`).join('');
 const ph=o.length?'<option value="">— Pilih Operator —</option>':'<option value="">Belum ada akun Operator aktif</option>';
 $('#f-op').innerHTML=ph+opt;$('#o-op').innerHTML=ph+opt;
-if(S.form.operatorId&&!o.some(x=>x.kode===S.form.operatorId)){S.form.operatorId=(S.me&&S.me.role==='operator'&&o.some(x=>x.kode===S.me.kode))?S.me.kode:'';try{syncIdent();opPrev(false);sumForm();sumOther()}catch(e){}}
+if(S.form.operatorId&&!o.some(x=>x.kode===S.form.operatorId)){S.form.operatorId=(S.me&&['operator','packing'].includes(S.me.role)&&o.some(x=>x.kode===S.me.kode))?S.me.kode:'';try{syncIdent();opPrev(false);sumForm();sumOther()}catch(e){}}
 const leg=[...new Set(S.reports.map(r=>r.operatorId))].filter(k=>k&&!o.some(x=>x.kode===k));
 $('#fl-op').innerHTML='<option value="all">Semua Operator</option>'+o.map(x=>`<option value="${esc(x.kode)}">${esc(x.nama)}${x.mesin?' · '+esc(x.mesin):''}</option>`).join('')+leg.map(k=>{const p=prof(k)||dirOf(k)||{nama:k};return `<option value="${esc(k)}">${esc(p.nama)} · arsip</option>`}).join('');
 $('#dl-pack').innerHTML=S.products.filter(p=>p.jenis==='pack'&&p.aktif).map(p=>`<option value="${esc(p.nama)}">`).join('');
+const _dlPk=document.getElementById('dl-packing');if(_dlPk)_dlPk.innerHTML=S.products.filter(p=>p.aktif).map(p=>`<option value="${esc(p.nama)}">`).join('');
 $('#dl-roll').innerHTML=S.products.filter(p=>p.jenis==='roll'&&p.aktif).map(p=>`<option value="${esc(p.nama)}">`).join('');
 const sns=[...new Set(S.reports.flatMap(r=>(r.items||[]).map(i=>iSN(i))).filter(Boolean))].slice(0,60);
 $('#dl-sn').innerHTML=sns.map(s=>`<option value="${esc(s)}">`).join('');
@@ -2108,7 +2120,7 @@ function syncIdent(){const f=S.form;
 ['f-shift','o-shift'].forEach(i=>{const e=document.getElementById(i);if(e)e.value=shMode(f.shift)});shiftSubs()}
 function opPrev(st){const o=prof(S.form.operatorId);
 const h=o?`<div class="opc ${st?'stamp':''}"><span class="atag">TERISI OTOMATIS</span><span class="av" style="--av:${o.warna}">${ini(o.nama)}</span><div class="opf"><div><label>NAMA OPERATOR</label><b>${esc(o.nama)}</b></div><div><label>JABATAN / POSISI</label><b>${esc(o.jabatan||'Operator')}</b></div></div><span class="mch">MESIN: ${esc(o.mesin||'—')}</span></div>`
-:`<div class="ope">${icon('users',15)} Pilih nama operator — hanya akun berperan Operator yang ditampilkan.</div>`;
+:`<div class="ope">${icon('users',15)} Pilih nama operator — hanya akun berperan Operator / Packing yang ditampilkan.</div>`;
 $('#opvF').innerHTML=h;$('#opvO').innerHTML=h}
 function bdSeg(p,s,o,x,c){if((p+s+o+(x||0)+(c||0))<=0)return '<span class="be"></span>';
 return `<span class="bp" style="flex:${p}"></span><span class="bs" style="flex:${s}"></span><span class="bo" style="flex:${o}"></span>${c>0?`<span class="bc" style="flex:${c}"></span>`:''}${x>0?`<span class="bx" style="flex:${x}"></span>`:''}`}
@@ -2116,21 +2128,22 @@ function bdLeg(p,s,o,x,c,showCut=true){const t=p+s+o+(x||0)+(c||0);
 return `<div class="bl"><i style="background:var(--amber)"></i>Persiapan<b>${fMin(p)}</b></div><div class="bl"><i style="background:var(--blue)"></i>Setting<b>${fMin(s)}</b></div><div class="bl"><i style="background:var(--green)"></i>Operasional<b>${fMin(o)}</b></div>${showCut?`<div class="bl"><i style="background:var(--teal)"></i>Cutting Core<b>${fMin(c||0)}</b></div>`:''}<div class="bl"><i style="background:repeating-linear-gradient(45deg,var(--plum) 0 3px,#A57BDE 3px 5px)"></i>Kegiatan Lainnya<b>${fMin(x||0)}</b></div><div class="bl total"><i style="background:linear-gradient(135deg,var(--amber),var(--plum))"></i>TOTAL WAKTU<b>${fMin(t)}</b></div>`}
 const split=(p,x,l,c)=>{const a=[`produksi ${fMin(p)}`];if(c>0)a.push(`<b>cutting core ${fMin(c)}</b>`);if(x>0)a.push(`<b>${l||'kegiatan lain'} ${fMin(x)}</b>`);return a.length>1?a.join(' <span class="plus">+</span> '):`produksi ${fMin(p)} · belum ada ${l||'kegiatan lain'}`};
 const reqMark=opt=>opt?'<span class="opt on">OPSIONAL</span>':'<b class="req">*</b>';
-function itemHTML(it,i){const j=JENIS[S.form.jenis==='roll'?'roll':'pack'],u=fUnit(S.form.operatorId,S.form.jenis),n=S.form.items.length,v=x=>esc(String(x??'')),opt=S.form.hasCut==='ya';
+function itemHTML(it,i){const j=JENIS[S.form.jenis]||JENIS.pack,u=S.form.jenis==='packing'?pUnit(it):fUnit(S.form.operatorId,S.form.jenis),n=S.form.items.length,v=x=>esc(String(x??'')),opt=S.form.hasCut==='ya',isPk=S.form.jenis==='packing';
 return `<article class="icard${opt?' relaxed':''}" data-key="${it.key}">
 <header class="ih">${n>1?`<span class="grip" data-grip title="Seret untuk mengubah urutan">${icon('grip',15)}</span>`:''}<span class="iidx">ITEM ${pad(i+1)}</span><span class="cchips" data-calc="${it.key}"></span><span class="iacts">${n>1?`<button type="button" class="ib" data-act="item-up" data-key="${it.key}" ${i===0?'disabled':''}>${icon('chevUp',15)}</button><button type="button" class="ib" data-act="item-down" data-key="${it.key}" ${i===n-1?'disabled':''}>${icon('chevDown',15)}</button>`:''}${S.form.multi&&n>1?`<button type="button" class="ib danger" data-act="item-del" data-key="${it.key}">${icon('trash',15)}</button>`:''}</span></header>
 <div class="ibody">
+${isPk?`<div class="field"><label>Pengerjaan Packing <b class="req">*</b></label><div class="seg" role="group" style="justify-content:flex-start">${[['pack','Pack'],['roll','Roll'],['both','Roll dan Pack']].map(([val,lbl])=>`<button type="button" data-act="pengerjaan" data-key="${it.key}" data-val="${val}" class="${(it.pengerjaan||'pack')===val?'active':''}">${lbl}</button>`).join('')}</div><div class="help">Pack = kemas pack, Roll = kemas roll, Roll dan Pack = kerjakan keduanya dalam item ini.</div></div>`:''}
 <div class="field"><label>Nama Produk / Item ${reqMark(opt)}</label><input class="inp" data-item="${it.key}" data-f="nama" list="dl-${j.cls}" placeholder="cth: ${esc(j.ex)}" value="${v(it.nama)}"><div class="err"></div></div>
 <div class="g2"><div class="field"><label>Nomor PO ${reqMark(opt)}</label><input class="inp num" inputmode="numeric" data-item="${it.key}" data-f="po" placeholder="cth: 7100006123" value="${v(it.po)}"><div class="err"></div></div><div class="field"><label>Nomor SPK ${reqMark(opt)}</label><input class="inp num" inputmode="numeric" data-item="${it.key}" data-f="spk" placeholder="cth: 00220" value="${v(it.spk)}"><div class="err"></div></div></div>
 <div class="trace">
 <div class="field sn-field"><label for="sn-${it.key}">${icon('roll',14)} No. SN Jumbo Roll ${reqMark(opt)}</label><input id="sn-${it.key}" class="inp mono${iSN(it)?' has':''}" data-item="${it.key}" data-f="sn" list="dl-sn" maxlength="${SNMAX}" placeholder="cth: JR-2611-0451" value="${v(it.sn)}"><div class="help">${opt?'Opsional saat Cutting Core aktif — boleh dikosongkan.':'Wajib diisi — nomor seri gulungan bahan baku yang dipakai.'}</div><div class="err"></div></div>
-<div class="lot-group"><label>${icon('droplet',14)} No. LOT Tinta <span class="opt">OPSIONAL</span></label>
+${isPk?'':`<div class="lot-group"><label>${icon('droplet',14)} No. LOT Tinta <span class="opt">OPSIONAL</span></label>
 <div class="inkgrid">
 <div class="field ink im"><label for="lot-m-${it.key}"><i class="inkdot"></i>Tinta Merah</label><input id="lot-m-${it.key}" class="inp mono${iLM(it)?' has':''}" data-item="${it.key}" data-f="lotMerah" list="dl-lot" maxlength="${LOTMAX}" placeholder="cth: LM-2611-07" value="${v(it.lotMerah)}"><div class="err"></div></div>
 <div class="field ink ih"><label for="lot-h-${it.key}"><i class="inkdot"></i>Tinta Hitam</label><input id="lot-h-${it.key}" class="inp mono${iLH(it)?' has':''}" data-item="${it.key}" data-f="lotHitam" list="dl-lot" maxlength="${LOTMAX}" placeholder="cth: LH-2611-03" value="${v(it.lotHitam)}"><div class="err"></div></div>
 <div class="field ink ig"><label for="lot-g-${it.key}"><i class="inkdot"></i>Tinta Hijau</label><input id="lot-g-${it.key}" class="inp mono${iLG(it)?' has':''}" data-item="${it.key}" data-f="lotHijau" list="dl-lot" maxlength="${LOTMAX}" placeholder="cth: LG-2611-02" value="${v(it.lotHijau)}"><div class="err"></div></div>
 </div>
-<div class="help">Isi LOT sesuai warna tinta yang dipakai — boleh satu, dua, atau ketiganya.</div></div>
+<div class="help">Isi LOT sesuai warna tinta yang dipakai — boleh satu, dua, atau ketiganya.</div></div>`}
 </div>
 <div class="g3"><div class="field"><label>Persiapan (mnt) ${reqMark(opt)}</label><input type="number" min="0" max="1440" class="inp num" data-item="${it.key}" data-f="prep" placeholder="0" value="${v(it.prep)}"><div class="help">Ambil bahan baku &amp; persiapan.</div><div class="err"></div></div><div class="field"><label>Setting (mnt) ${reqMark(opt)}</label><input type="number" min="0" max="1440" class="inp num" data-item="${it.key}" data-f="setting" placeholder="0" value="${v(it.setting)}"><div class="err"></div></div><div class="field"><label>Operasional (mnt) ${reqMark(opt)}</label><input type="number" min="0" max="1440" class="inp num" data-item="${it.key}" data-f="ops" placeholder="0" value="${v(it.ops)}"><div class="err"></div></div></div>
 <div class="g2"><div class="field"><label>Hasil Produksi (${u}) ${reqMark(opt)}</label><div class="wu"><input type="number" min="0" class="inp num" data-item="${it.key}" data-f="hasil" placeholder="0" value="${v(it.hasil)}"><span class="u">${u}</span></div><div class="help">${opt?'Boleh kosong saat Cutting Core aktif.':'Boleh 0 — mis. shift troubleshooting tanpa output.'}</div><div class="err"></div></div><div class="field"><label>Reject (${u}) ${reqMark(opt)}</label><div class="wu"><input type="number" min="0" class="inp num" data-item="${it.key}" data-f="reject" placeholder="0" value="${v(it.reject)}"><span class="u">${u}</span></div><div class="err"></div></div></div>
@@ -2162,7 +2175,7 @@ function renderCut(){$('#cutList').innerHTML=S.form.cut.map(cutHTML).join('');S.
 function renderExtra(){$('#extraList').innerHTML=S.form.extra.map(exHTML).join('')}
 function renderAgenda(){$('#agendaList').innerHTML=S.form.agenda.map(agHTML).join('')}
 function calcItem(k){const it=S.form.items.find(x=>x.key===k);if(!it)return;
-const j=JENIS[S.form.jenis==='roll'?'roll':'pack'],u=fUnit(S.form.operatorId,S.form.jenis),w=iW(it),h=num(it.hasil),r=num(it.reject),rt=rate(h,r),net=h-r,kt=iK(it),sn=iSN(it),m=iLM(it),hh=iLH(it),g=iLG(it),leg=String(it.lot||'').trim();
+const j=JENIS[S.form.jenis]||JENIS.pack,u=S.form.jenis==='packing'?pUnit(it):fUnit(S.form.operatorId,S.form.jenis),w=iW(it),h=num(it.hasil),r=num(it.reject),rt=rate(h,r),net=h-r,kt=iK(it),sn=iSN(it),m=iLM(it),hh=iLH(it),g=iLG(it),leg=String(it.lot||'').trim();
 const any=['prep','setting','ops','hasil','reject'].some(x=>it[x]!=='')||kt||sn||m||hh||g||leg;
 const e=$(`[data-calc="${k}"]`);
 if(e)e.innerHTML=any?`<span class="cc time">${icon('timer',11)} ${fMin(w)}</span><span class="cc">${icon(j.icon,11)} ${fNum(h)} ${u}</span><span class="cc ${rCls(rt)}">${icon('alert',11)} ${rt.toFixed(1)}%</span><span class="cc net">${icon('sigma',11)} bersih ${fNum(net)}</span>${sn?`<span class="cc sn" title="SN Jumbo Roll: ${esc(sn)}">${icon('roll',11)} ${esc(clip(sn,14))}</span>`:''}${m?`<span class="cc lm" title="LOT Tinta Merah: ${esc(m)}">${icon('droplet',11)} M ${esc(clip(m,12))}</span>`:''}${hh?`<span class="cc lh" title="LOT Tinta Hitam: ${esc(hh)}">${icon('droplet',11)} H ${esc(clip(hh,12))}</span>`:''}${g?`<span class="cc lg" title="LOT Tinta Hijau: ${esc(g)}">${icon('droplet',11)} G ${esc(clip(g,12))}</span>`:''}${!m&&!hh&&!g&&leg?`<span class="cc lot" title="LOT Tinta: ${esc(leg)}">${icon('droplet',11)} ${esc(clip(leg,14))}</span>`:''}${kt?`<span class="cc ket">${icon('note',11)} ket</span>`:''}`:'<span class="cc muted">belum diisi</span>';
@@ -2191,7 +2204,7 @@ if(kh){if(r>0&&!kt){kh.textContent=`Ada ${fNum(r)} pcs reject — tuliskan penye
 else if(kt){kh.textContent='Keterangan tercatat — ikut tampil di detail, Excel, dan cetakan.';kh.className='help ok'}
 else{kh.textContent='Catatan penyebab reject, kendala pisau, atau kondisi pipa.';kh.className='help'}}}
 let lastNet=null;
-function sumForm(){const f=S.form,j=JENIS[f.jenis==='roll'?'roll':'pack'],u=fUnit(f.operatorId,f.jenis),o=prof(f.operatorId);
+function sumForm(){const f=S.form,j=JENIS[f.jenis]||JENIS.pack,u=f.jenis==='packing'?packingUnit({items:f.items}):fUnit(f.operatorId,f.jenis),o=prof(f.operatorId);
 $('#sOp').innerHTML=o?`<b>${esc(o.nama)}</b><small>${esc(o.jabatan||o.mesin||'')}</small>`:'<small class="muted">Operator belum dipilih</small>';
 $('#sMeta').innerHTML=`${jB(f.jenis)}<span class="mono sm">${fDate(f.date||today())} · ${shShort(f.shift)}</span>`;
 let h=0,r=0,p=0,s=0,oo=0,kn=0;f.items.forEach(i=>{h+=num(i.hasil);r+=num(i.reject);p+=num(i.prep);s+=num(i.setting);oo+=num(i.ops);if(iK(i))kn++});
@@ -2206,14 +2219,14 @@ if(lastNet!==null&&lastNet!==net){pn.classList.remove('bump');void pn.offsetWidt
 $('#sWaktu').textContent=fMin(tw);$('#sSplit').innerHTML=split(pw,xw,'kegiatan lain',cw);
 $('#bdBar').innerHTML=bdSeg(p,s,oo,xw,cw);$('#bdLeg').innerHTML=bdLeg(p,s,oo,xw,cw,f.jenis==='roll');
 $('#sItems').innerHTML=f.items.map((i,x)=>{const tr=TRC(i);
-return `<div class="sir"><span class="sii">${pad(x+1)}</span><span class="sin">${esc(i.nama)||'<i>belum diisi</i>'}</span>${iK(i)?`<span class="sino">${icon('note',11)}</span>`:''}<span class="sit">${fMin(iW(i))}</span><span class="siv net">${fNum(iN(i))}</span></div>${tr.length?`<div class="strace">${tr.map(([c,l,v])=>`<span class="${c}">${l} ${esc(clip(v,18))}</span>`).join('')}</div>`:''}`}).join('');
+return `<div class="sir"><span class="sii">${pad(x+1)}</span><span class="sin">${esc(i.nama)||'<i>belum diisi</i>'}${f.jenis==='packing'?` <small style="color:#8A5A08">[${pMode(i).short}]</small>`:''}</span>${iK(i)?`<span class="sino">${icon('note',11)}</span>`:''}<span class="sit">${fMin(iW(i))}</span><span class="siv net">${fNum(iN(i))}</span></div>${tr.length?`<div class="strace">${tr.map(([c,l,v])=>`<span class="${c}">${l} ${esc(clip(v,18))}</span>`).join('')}</div>`:''}`}).join('');
 $('#sCutCount').textContent=f.hasCut==='ya'?`${cuts.length} item · ${fNum(cn)} pcs · ${fMin(cw)}`:'tidak aktif';
 $('#sCutList').innerHTML=f.hasCut==='ya'?(cuts.length?cuts.map((c,i)=>`<div class="sir"><span class="sii" style="background:var(--teal);color:#fff">C${pad(i+1)}</span><span class="sin">${esc(c.nama)||'<i>belum diisi</i>'}</span><span class="sit">${fMin(iW(c))}</span><span class="siv net">${fNum(iN(c))} pcs</span></div>`).join(''):'<div class="sir"><span class="sin muted">Belum ada cutting core</span></div>'):'<div class="sir"><span class="sin muted">Cutting Core tidak aktif</span></div>';
 $('#sExCount').textContent=`${ex.length} kegiatan · ${fMin(xw)}`;
 $('#sExList').innerHTML=f.hasExtra==='ya'?(ex.length?ex.map((x,i)=>`<div class="sir"><span class="sii" style="background:var(--plum);color:#fff">L${pad(i+1)}</span><span class="sin">${esc(x.ket)||'<i>belum diisi</i>'}</span><span class="siv" style="color:var(--plum)">${fMin(num(x.waktu))}</span></div>`).join(''):'<div class="sir"><span class="sin muted">Belum ada kegiatan</span></div>'):'<div class="sir"><span class="sin muted">Tidak ada kegiatan lainnya</span></div>';
 $('#mbsF').innerHTML=`bersih <b class="net">${fNum(net)}</b> ${u} · waktu <b>${fMin(tw)}</b>`;
 $('#mbsD').innerHTML=`bersih <b class="net">${fNum(net)}</b> ${u} · waktu <b>${fMin(tw)}</b>${cw?` · cut ${fNum(cn)} pcs`:''}${xw?` (incl. ${fMin(xw)} lain)`:''}`}
-function renderForm(){const f=S.form,j=JENIS[f.jenis==='roll'?'roll':'pack'],ed=f.mode==='edit';
+function renderForm(){const f=S.form,j=JENIS[f.jenis]||JENIS.pack,ed=f.mode==='edit';
 const cutOK=f.jenis==='roll';if(!cutOK)f.hasCut='tidak';const cutOn=cutOK&&f.hasCut==='ya';
 const secCut=document.getElementById('cutSec');if(secCut)secCut.hidden=!cutOK;
 const sumCut=document.getElementById('sCutWrap');if(sumCut)sumCut.hidden=!cutOK;
@@ -2222,7 +2235,7 @@ const lbW=document.getElementById('sTimeL');if(lbW)lbW.textContent='TOTAL WAKTU 
 ['ebF','ebD','ebO'].forEach(i=>{const e=document.getElementById(i);if(e)e.hidden=!ed});
 if(ed){const r=byId(f.editId),c=r?r.code:'—';['ebFc','ebDc','ebOc'].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=c})}
 $$('#view-form .jc').forEach(c=>{const on=c.dataset.jenis===f.jenis;c.classList.toggle('active',on);c.setAttribute('aria-checked',String(on))});
-$('#itemsTitle').textContent='Detail Produksi — '+j.short;$('#unitTag').textContent='SATUAN: '+fUnit(f.operatorId,f.jenis).toUpperCase();
+$('#itemsTitle').textContent='Detail Produksi — '+j.short;$('#unitTag').textContent='SATUAN: '+(f.jenis==='packing'?packingUnit({items:f.items}):fUnit(f.operatorId,f.jenis)).toUpperCase();const _ip=$('#itemsTitle').parentElement?$('#itemsTitle').parentElement.querySelector('p'):null;if(_ip)_ip.textContent=f.jenis==='packing'?'Pilih pengerjaan Pack / Roll / Roll dan Pack per item. Tiap item punya SN jumbo roll, keterangan, hasil bersih, dan total waktunya sendiri — tanpa LOT tinta.':'Tiap item punya SN jumbo roll, LOT tinta (merah / hitam / hijau), keterangan, hasil bersih, dan total waktunya sendiri.';
 $('#prodOptNote').hidden=!cutOn;
 $$('#multiSeg button').forEach(b=>{const on=b.dataset.val===(f.multi?'ya':'tidak');b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
 $$('#cutSeg button').forEach(b=>{const on=b.dataset.val===f.hasCut;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
@@ -2258,13 +2271,14 @@ function chkOp(sel,arr){const f=S.form;if(!f.operatorId){bad($(sel),'Pilih nama 
 function vIdent(){const f=S.form,a=[];chkOp('#f-op',a);if(!f.date)bad($('#f-date'),'Tanggal wajib diisi.',a);return done(a)}
 function vProd(){const f=S.form,a=[],cutOn=f.hasCut==='ya';chkOp('#f-op',a);if(!f.date)bad($('#f-date'),'Tanggal wajib diisi.',a);
 if(!cutOn)f.items.forEach(it=>{const q=k=>$(`#itemList [data-item="${it.key}"][data-f="${k}"]`);
+if(f.jenis==='packing'&&!['pack','roll','both'].includes(it.pengerjaan||'pack')){bad(q('nama'),'Pilih pengerjaan Pack / Roll / Roll dan Pack.',a);return}
 if(String(it.nama).trim().length<3)bad(q('nama'),'Nama produk min. 3 karakter.',a);
 if(!/^\d{6,14}$/.test(String(it.po).trim()))bad(q('po'),'PO: 6–14 digit angka.',a);
 if(!/^\d{3,10}$/.test(String(it.spk).trim()))bad(q('spk'),'SPK: 3–10 digit angka.',a);
 const sn=iSN(it);
 if(!sn)bad(q('sn'),'SN Jumbo Roll wajib diisi.',a);
 else if(sn.length<3||sn.length>SNMAX)bad(q('sn'),`SN Jumbo Roll: 3–${SNMAX} karakter.`,a);
-[['lotMerah','LOT Tinta Merah'],['lotHitam','LOT Tinta Hitam'],['lotHijau','LOT Tinta Hijau']].forEach(([k,l])=>{const val=String(it[k]||'').trim();if(val&&(val.length<3||val.length>LOTMAX))bad(q(k),l+`: 3–${LOTMAX} karakter (atau kosongkan).`,a)});
+if(f.jenis!=='packing')[['lotMerah','LOT Tinta Merah'],['lotHitam','LOT Tinta Hitam'],['lotHijau','LOT Tinta Hijau']].forEach(([k,l])=>{const val=String(it[k]||'').trim();if(val&&(val.length<3||val.length>LOTMAX))bad(q(k),l+`: 3–${LOTMAX} karakter (atau kosongkan).`,a)});
 [['prep','Persiapan'],['setting','Setting'],['ops','Operasional']].forEach(([k,l])=>{const v=it[k];if(v===''||!Number.isInteger(Number(v))||num(v)<0||num(v)>1440)bad(q(k),l+': bulat 0–1440 menit.',a)});
 [['hasil','Hasil'],['reject','Reject']].forEach(([k,l])=>{const v=it[k];if(v===''||!Number.isInteger(Number(v))||num(v)<0)bad(q(k),l+': angka bulat ≥ 0.',a)});
 if(num(it.reject)>num(it.hasil))bad(q('reject'),'Reject melebihi hasil.',a)});
@@ -2290,13 +2304,13 @@ return done(a)}
 function lock(on){['#saveD','#saveDM','#saveD2','#saveO','#saveOM'].forEach(s=>{const b=$(s);if(b){b.disabled=on;if(on){b.dataset.o=b.innerHTML;b.innerHTML='Menyimpan…'}else if(b.dataset.o)b.innerHTML=b.dataset.o}})}
 function upsert(r){const i=S.reports.findIndex(x=>x.id===r.id);if(i>=0)S.reports[i]=r;else S.reports.unshift(r)}
 function afterSave(r,msg){const keep={operatorId:S.form.operatorId,date:S.form.date,shift:S.form.shift};
-if(S.me.role==='operator')keep.operatorId=S.me.kode;
+if(['operator','packing'].includes(S.me.role))keep.operatorId=S.me.kode;
 sfx.save();S.form={...bForm(),...keep};S.hl=r.id;lastNet=null;buildSelects();syncIdent();renderForm();renderOther();buildTabs();
 setView('history');toast(msg,{icon:'checkCircle',duration:4200});setTimeout(()=>openDrawer(r.id),380)}
 async function saveProd(){if(!vProd())return;const f=S.form;
-let items=f.items.map(i=>({nama:i.nama.trim(),po:String(i.po).trim(),spk:String(i.spk).trim(),sn:iSN(i).slice(0,SNMAX),lot:String(i.lot||'').trim(),lotMerah:iLM(i).slice(0,LOTMAX),lotHitam:iLH(i).slice(0,LOTMAX),lotHijau:iLG(i).slice(0,LOTMAX),prep:num(i.prep),setting:num(i.setting),ops:num(i.ops),hasil:num(i.hasil),reject:num(i.reject),ket:iK(i).slice(0,KMAX)}));
+let items=f.items.map(i=>({pengerjaan:(f.jenis==='packing'?(i.pengerjaan||'pack'):'pack'),nama:i.nama.trim(),po:String(i.po).trim(),spk:String(i.spk).trim(),sn:iSN(i).slice(0,SNMAX),lot:String(i.lot||'').trim(),lotMerah:f.jenis==='packing'?'':iLM(i).slice(0,LOTMAX),lotHitam:f.jenis==='packing'?'':iLH(i).slice(0,LOTMAX),lotHijau:f.jenis==='packing'?'':iLG(i).slice(0,LOTMAX),prep:num(i.prep),setting:num(i.setting),ops:num(i.ops),hasil:num(i.hasil),reject:num(i.reject),ket:iK(i).slice(0,KMAX)}));
 if(f.hasCut==='ya')items=items.filter(i=>!itemEmpty(i));
-const p={date:f.date,shift:f.shift,operatorId:f.operatorId,jenis:f.jenis,unit:fUnit(f.operatorId,f.jenis),items,
+const p={date:f.date,shift:f.shift,operatorId:f.operatorId,jenis:f.jenis,unit:f.jenis==='packing'?packingUnit({items:f.items}):fUnit(f.operatorId,f.jenis),items,
 hasCut:f.hasCut==='ya',cut:f.hasCut==='ya'?f.cut.map(c=>({nama:c.nama.trim(),ukuran:c.ukuran.trim(),lotPipa:String(c.lotPipa||'').trim().slice(0,LOTMAX),prep:num(c.prep),setting:num(c.setting),ops:num(c.ops),hasil:num(c.hasil),reject:num(c.reject),ket:iK(c).slice(0,KMAX)})):[],
 agenda:[],hasAgenda:null,extra:f.hasExtra==='ya'?f.extra.map(x=>({waktu:num(x.waktu),ket:x.ket.trim()})):[]};
 const id=f.mode==='edit'?f.editId:null;lock(true);
@@ -2311,28 +2325,28 @@ catch(e){toast('Gagal menyimpan: '+esc(e.message),{type:'error',icon:'alert'});s
 function startEdit(id){const r=byId(id);if(!r)return;
 if(!canEdit(r)){toast(r.status==='verified'?'Laporan terverifikasi dan terkunci.':'Anda tidak berhak mengubah laporan ini.',{type:'warn',icon:'alert'});return}
 S.form={mode:'edit',editId:id,operatorId:r.operatorId,date:r.date,shift:shNorm(r.shift),jenis:r.jenis,multi:(r.items||[]).length>1,
-items:(r.items&&r.items.length)?r.items.map(i=>({...i,sn:i.sn||'',lot:i.lot||'',lotMerah:i.lotMerah||'',lotHitam:i.lotHitam||'',lotHijau:i.lotHijau||'',ket:i.ket||'',key:uid()})):[bItem()],
+items:(r.items&&r.items.length)?r.items.map(i=>({...i,pengerjaan:i.pengerjaan||'pack',sn:i.sn||'',lot:i.lot||'',lotMerah:i.lotMerah||'',lotHitam:i.lotHitam||'',lotHijau:i.lotHijau||'',ket:i.ket||'',key:uid()})):[bItem()],
 hasCut:(r.cut&&r.cut.length)?'ya':'tidak',cut:(r.cut&&r.cut.length)?r.cut.map(c=>({...c,key:uid()})):[bCut()],
 hasAgenda:r.hasAgenda===false?'tidak':'ya',agenda:(r.agenda&&r.agenda.length)?r.agenda.map(a=>({...a,key:uid()})):[bAg()],
 hasExtra:(r.extra&&r.extra.length)?'ya':'tidak',extra:(r.extra&&r.extra.length)?r.extra.map(e=>({...e,ket:e.ket||'',key:uid()})):[bEx()]};
-if(!isOp(S.form.operatorId))S.form.operatorId=S.me.role==='operator'?S.me.kode:'';
+if(!isOp(S.form.operatorId))S.form.operatorId=['operator','packing'].includes(S.me.role)?S.me.kode:'';
 lastNet=null;buildSelects();syncIdent();closeDrawer();setView(r.jenis==='lainnya'?'other':'detail');
 toast(`Mode edit aktif — <b>${esc(r.code)}</b>.`,{type:'info',icon:'pencil'});sfx.open()}
 function dup(id){const r=byId(id);if(!r)return;
 S.form={mode:'create',editId:null,operatorId:r.operatorId,date:today(),shift:shNorm(r.shift),jenis:r.jenis,multi:(r.items||[]).length>1,
-items:(r.items&&r.items.length)?r.items.map(i=>({...i,sn:i.sn||'',lot:i.lot||'',lotMerah:i.lotMerah||'',lotHitam:i.lotHitam||'',lotHijau:i.lotHijau||'',ket:i.ket||'',key:uid()})):[bItem()],
+items:(r.items&&r.items.length)?r.items.map(i=>({...i,pengerjaan:i.pengerjaan||'pack',sn:i.sn||'',lot:i.lot||'',lotMerah:i.lotMerah||'',lotHitam:i.lotHitam||'',lotHijau:i.lotHijau||'',ket:i.ket||'',key:uid()})):[bItem()],
 hasCut:(r.cut&&r.cut.length)?'ya':'tidak',cut:(r.cut&&r.cut.length)?r.cut.map(c=>({...c,key:uid()})):[bCut()],
 hasAgenda:r.hasAgenda===false?'tidak':'ya',agenda:(r.agenda&&r.agenda.length)?r.agenda.map(a=>({...a,key:uid()})):[bAg()],
 hasExtra:(r.extra&&r.extra.length)?'ya':'tidak',extra:(r.extra&&r.extra.length)?r.extra.map(e=>({...e,ket:e.ket||'',key:uid()})):[bEx()]};
-if(!isOp(S.form.operatorId))S.form.operatorId=S.me.role==='operator'?S.me.kode:'';
+if(!isOp(S.form.operatorId))S.form.operatorId=['operator','packing'].includes(S.me.role)?S.me.kode:'';
 lastNet=null;buildSelects();syncIdent();closeDrawer();setView(r.jenis==='lainnya'?'other':'detail');
-toast('Laporan disalin — periksa tanggal, SN jumbo roll, LOT tinta per warna, cutting core &amp; keterangan, lalu simpan.',{type:'info',icon:'copy',duration:4600});sfx.tick()}
-const dirty=()=>S.form.mode==='edit'||(S.me&&S.me.role!=='operator'&&!!S.form.operatorId)||S.form.items.some(i=>['nama','po','spk','sn','lot','lotMerah','lotHitam','lotHijau','prep','setting','ops','hasil','reject','ket'].some(k=>String(i[k]??'').trim()!==''))||S.form.cut.some(c=>['nama','ukuran','lotPipa','prep','setting','ops','hasil','reject','ket'].some(k=>String(c[k]??'').trim()!==''))||S.form.hasCut==='ya'||S.form.agenda.some(a=>a.kategori||String(a.deskripsi).trim()||a.waktu!=='')||S.form.hasExtra==='ya';
+toast('Laporan disalin — periksa tanggal, SN jumbo roll, pengerjaan packing, LOT tinta per warna, cutting core &amp; keterangan, lalu simpan.',{type:'info',icon:'copy',duration:4600});sfx.tick()}
+const dirty=()=>S.form.mode==='edit'||(S.me&&!['operator','packing'].includes(S.me.role)&&!!S.form.operatorId)||S.form.items.some(i=>['nama','po','spk','sn','lot','lotMerah','lotHitam','lotHijau','prep','setting','ops','hasil','reject','ket'].some(k=>String(i[k]??'').trim()!==''))||S.form.cut.some(c=>['nama','ukuran','lotPipa','prep','setting','ops','hasil','reject','ket'].some(k=>String(c[k]??'').trim()!==''))||S.form.hasCut==='ya'||S.form.agenda.some(a=>a.kategori||String(a.deskripsi).trim()||a.waktu!=='')||S.form.hasExtra==='ya';
 const CMP={dateDesc:(a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt,dateAsc:(a,b)=>a.date.localeCompare(b.date)||a.createdAt-b.createdAt,
 netDesc:(a,b)=>rN(b)-rN(a),netAsc:(a,b)=>rN(a)-rN(b),hasilDesc:(a,b)=>rH(b)-rH(a),hasilAsc:(a,b)=>rH(a)-rH(b),
 rejectDesc:(a,b)=>rJ(b)-rJ(a),rejectAsc:(a,b)=>rJ(a)-rJ(b),waktuDesc:(a,b)=>rW(b)-rW(a),waktuAsc:(a,b)=>rW(a)-rW(b),
 operatorAsc:(a,b)=>opOf(a).nama.localeCompare(opOf(b).nama)};
-const hay=r=>{const o=opOf(r);return[r.code,r.date,shLabel(r.shift),o.nama,o.jabatan,(JENIS[r.jenis]||{}).label,(ST[r.status]||{}).label,r.catatan||'',...(r.items||[]).flatMap(i=>[i.nama,i.po,i.spk,iSN(i),iLOT(i),i.ket||'']),...(r.cut||[]).flatMap(c=>[c.nama,c.ukuran,c.lotPipa,c.ket||'']),...(r.agenda||[]).flatMap(a=>[a.kategori,a.deskripsi]),...(r.extra||[]).map(e=>e.ket)].join(' ').toLowerCase()};
+const hay=r=>{const o=opOf(r);return[r.code,r.date,shLabel(r.shift),o.nama,o.jabatan,(JENIS[r.jenis]||{}).label,(ST[r.status]||{}).label,r.catatan||'',...(r.items||[]).flatMap(i=>[i.nama,pMode(i).label,i.po,i.spk,iSN(i),iLOT(i),i.ket||'']),...(r.cut||[]).flatMap(c=>[c.nama,c.ukuran,c.lotPipa,c.ket||'']),...(r.agenda||[]).flatMap(a=>[a.kategori,a.deskripsi]),...(r.extra||[]).map(e=>e.ket)].join(' ').toLowerCase()};
 function filtered(){let a=vis();const f=S.f,T=today();
 if(f.period!=='all'){const c=f.period==='today'?T:addDays(T,-(Number(f.period)-1));a=a.filter(r=>r.date>=c)}
 if(f.operator!=='all')a=a.filter(r=>r.operatorId===f.operator);
@@ -2380,6 +2394,7 @@ function chartData(){const src=vis(),T=today(),N=S.chartDays||7,days=[...Array(N
 return days.map(d=>{const day=src.filter(r=>r.date===d),un=unitRows(day),me=meterRows(day);
 return{d,
 pack:sumF(un.filter(r=>rUnit(r)==='pack'),rH),
+packing:sumF(un.filter(r=>r.jenis==='packing'),rH),
 roll:sumF(un.filter(r=>rUnit(r)==='roll'),rH),
 uN:sumF(un,rN),uJ:sumF(un,rJ),
 mH:sumF(me,rH),mN:sumF(me,rN),mJ:sumF(me,rJ),
@@ -2387,6 +2402,7 @@ cH:sumF(day,rCH),cN:sumF(day,rCN),cJ:sumF(day,rCJ)}})}
 const CSER={
 unit:[{k:'pack',l:'Pack',f:'#D6403C',u:'pack',get:x=>x.pack},
 {k:'roll',l:'Roll',f:'url(#hB)',u:'roll',get:x=>x.roll},
+{k:'packing',l:'Packing',f:'#B26F05',u:'pack+roll',get:x=>x.packing},
 {k:'bersih',l:'Bersih',f:'url(#hN)',u:'unit',get:x=>x.uN},
 {k:'reject',l:'Reject',f:'#E8940F',u:'unit',get:x=>x.uJ}],
 meter:[{k:'hasil',l:'Hasil (m)',f:'#D6403C',u:'m',get:x=>x.mH},
@@ -2537,15 +2553,17 @@ if(isK())$('#sysPanel').innerHTML=`<div class="sysg">
 ${S.mode==='cloud'?'':`<div class="sysc"><h4>${icon('alert',15)} Reset Data Demo</h4><p>Kembalikan data lokal ke contoh bawaan.</p><button class="btn btn-danger btn-sm" data-act="reset-demo">Reset Data Demo</button></div>`}</div>`}
 const PERM={kepala:[['Semua laporan',1],['Verifikasi',1],['Hapus permanen',1],['Master',1],['Excel & cetak',1],['Info cloud',1],['Kelola pengguna',1],['Setujui reset sandi',1]],
 admin:[['Semua laporan',1],['Verifikasi',1],['Master',1],['Excel & cetak',1],['Hapus permanen',0],['Info cloud',0],['Kelola pengguna',0],['Setujui reset sandi',0]],
-operator:[['Laporan sendiri',1],['Edit belum verified',1],['Verifikasi',0],['Master',0],['Excel & cetak',0],['Info cloud',0],['Kelola pengguna',0],['Lupa sandi',1]]};
+operator:[['Laporan sendiri',1],['Edit belum verified',1],['Verifikasi',0],['Master',0],['Excel & cetak',0],['Info cloud',0],['Kelola pengguna',0],['Lupa sandi',1]],
+packing:[['Laporan packing sendiri',1],['Edit belum verified',1],['Verifikasi',0],['Master',0],['Excel & cetak',0],['Info cloud',0],['Kelola pengguna',0],['Lupa sandi',1]]};
 function renderUsers(){if(!canU()){$('#uPane').innerHTML='';return}
-const all=S.profiles,c={kepala:0,admin:0,operator:0};all.forEach(x=>c[x.role]=(c[x.role]||0)+1);
+const all=S.profiles,c={kepala:0,admin:0,operator:0,packing:0};all.forEach(x=>c[x.role]=(c[x.role]||0)+1);
 $('#uCount').textContent=`${all.length} AKUN · ${all.filter(x=>x.aktif).length} AKTIF`;$('#uCnt').textContent=all.length;
 const pn=prPending();$('#prCnt').textContent=String(pn);
 const _gs=S.loginEvents.filter(e=>e.aksi==='GANTI_SANDI');const _gsLast=_gs[0]?`${(prof(_gs[0].actor)||{nama:_gs[0].actor}).nama} (@${_gs[0].actor}) · ${fTS(_gs[0].at)}`:'belum ada yang ganti sandi';
 $('#uStats').innerHTML=stat('st-red','shield','KEPALA PRODUKSI',c.kepala,'akses penuh + kelola pengguna')+
 stat('st-blue','checkCircle','ADMIN PRODUKSI',c.admin,'verifikasi & master')+
 stat('st-green','users','OPERATOR',c.operator,'muncul di pilihan formulir')+
+stat('st-amber','package','PETUGAS PACKING',c.packing,'produksi packing · pack / roll')+
 stat('st-amber','key','PERMINTAAN SANDI',pn,pn?'menunggu persetujuan Anda':'tidak ada yang menunggu')+
 `<div class="stc st-red click" data-act="u-ganti-sandi" role="button" tabindex="0" title="Klik: lihat hanya riwayat ganti sandi"><div class="stt"><span class="stl">GANTI SANDI</span><span class="sti">${icon('key',16)}</span></div><div class="stv" data-count="${_gs.length}">0</div><div class="sts">${_gs.length?`terakhir: ${esc(_gsLast)}`:'belum ada yang ganti sandi'}</div></div>`;
 $$('#uStats [data-count]').forEach(e=>countUp(e,Number(e.dataset.count)));
@@ -2555,7 +2573,7 @@ $('#uAkses').hidden=S.utab!=='akses';$('#uDiag').hidden=S.utab!=='diagnosa';$('#
 $('#uSearchW').hidden=S.utab!=='pengguna';$('#uAdd').hidden=S.utab!=='pengguna';provUI();
 if(S.utab==='pengguna'){const q=S.uq.toLowerCase();
 const l=all.filter(u=>!q||[u.nama,u.kode,u.mesin,u.jabatan,ROLES[u.role].label].join(' ').toLowerCase().includes(q));
-const ord={kepala:0,admin:1,operator:2};
+const ord={kepala:0,admin:1,operator:2,packing:3};
 $('#uPane').innerHTML=l.slice().sort((a,b)=>ord[a.role]-ord[b.role]||a.nama.localeCompare(b.nama)).map(uCard).join('');
 if(!l.length){$('#uPane').innerHTML='';$('#uEmpty').hidden=false;
 $('#uEmpty').innerHTML=`<svg class="flat" viewBox="0 0 320 44"><path d="M0 22 L320 22" fill="none" stroke="#D8C9B2" stroke-width="2" stroke-dasharray="4 6"/></svg><h3>Tidak ada akun cocok</h3><p>Ubah kata kunci atau tambah pengguna baru.</p><div class="ebtns"><button class="btn btn-ghost" data-act="u-clear">Reset Pencarian</button><button class="btn btn-primary" data-act="user-add">${icon('userPlus',14)} Tambah Pengguna</button></div>`}}
@@ -2595,13 +2613,13 @@ return `<article class="uc r-${u.role} ${u.aktif?'':'off'} ${me?'me':''}">
 <div class="umeta"><div class="umc"><label>JABATAN</label><b>${esc(u.jabatan||'—')}</b></div><div class="umc"><label>MESIN / AREA</label><b>${esc(u.mesin||'—')}</b></div><div class="umc"><label>LAPORAN</label><b>${my.length} laporan</b></div><div class="umc"><label>TERAKHIR MASUK</label><b>${lastLoginFor(u.kode)}</b></div><div class="umc"><label>TERAKHIR GANTI SANDI</label><b>${lastPasswordChangeFor(u.kode)}</b></div><div class="umc"><label>HASIL BERSIH</label><b style="color:var(--green)">${fNum(my.reduce((a,r)=>a+rN(r),0))} unit</b></div></div>
 <div class="uperm">${ch}</div>
 ${pr&&pr.status==='pending'?`<div class="prnote" style="background:var(--amber-soft);border-color:#EFD3A0;color:#8A5A08">${icon('key',12)} Mengajukan reset sandi · ${fTS(pr.at)}</div>`:''}
-<div class="usw"><span>${u.role==='operator'?'Muncul di pilihan Nama Operator':'Tidak muncul di pilihan Operator'}</span><button class="sw3 ${u.aktif?'on':''}" data-act="u-toggle" data-id="${u.id}" ${me?'disabled':''} aria-label="Aktifkan atau nonaktifkan"></button></div>
+<div class="usw"><span>${['operator','packing'].includes(u.role)?'Muncul di pilihan Nama Operator':'Tidak muncul di pilihan Operator'}</span><button class="sw3 ${u.aktif?'on':''}" data-act="u-toggle" data-id="${u.id}" ${me?'disabled':''} aria-label="Aktifkan atau nonaktifkan"></button></div>
 <div class="uacts"><button class="btn btn-ghost btn-sm" data-act="u-edit" data-id="${u.id}">${icon('pencil',13)} Ubah</button><button class="btn btn-ghost btn-sm" data-act="u-pass" data-id="${u.id}">${icon('key',13)} Sandi</button><button class="ib danger" data-act="u-del" data-id="${u.id}" ${me?'disabled':''}>${icon('trash',15)}</button></div></article>`}
 function renderMx(){const cell=v=>v===1?`<span class="my">${icon('check',13)}</span>`:v==='own'?`<span class="mown">MILIK SENDIRI</span>`:`<span class="mno">${icon('x',13)}</span>`;
 const leg=`<div class="mleg"><div class="mlg k"><span class="av" style="--av:#B22F2C">${icon('shield',13)}</span><div><b>Kepala Produksi</b><small>AKSES PENUH</small></div></div>
 <div class="mlg a"><span class="av" style="--av:#236FD6">${icon('checkCircle',13)}</span><div><b>Admin Produksi</b><small>VERIFIKASI &amp; MASTER</small></div></div>
-<div class="mlg o"><span class="av" style="--av:#0FA3A3">${icon('package',13)}</span><div><b>Operator</b><small>LAPORAN MILIKNYA</small></div></div></div>`;
-const g=MX.map(x=>`<div class="mgrp"><div class="mgt">${esc(x.g)}</div><div class="mscr"><table class="mtbl"><thead><tr><th>Kemampuan</th><th class="k">Kepala</th><th class="a">Admin</th><th class="o">Operator</th></tr></thead><tbody>${x.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${cell(r[1])}</td><td>${cell(r[2])}</td><td>${cell(r[3])}</td></tr>`).join('')}</tbody></table></div></div>`).join('');
+<div class="mlg o"><span class="av" style="--av:#0FA3A3">${icon('package',13)}</span><div><b>Operator</b><small>LAPORAN MILIKNYA</small></div></div><div class="mlg p"><span class="av" style="--av:#B26F05">${icon('package',13)}</span><div><b>Petugas Packing</b><small>LAPORAN PACKING MILIKNYA</small></div></div></div>`;
+const g=MX.map(x=>`<div class="mgrp"><div class="mgt">${esc(x.g)}</div><div class="mscr"><table class="mtbl"><thead><tr><th>Kemampuan</th><th class="k">Kepala</th><th class="a">Admin</th><th class="o">Operator</th><th class="p">Packing</th></tr></thead><tbody>${x.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${cell(r[1])}</td><td>${cell(r[2])}</td><td>${cell(r[3])}</td><td>${cell(r[4]!==undefined?r[4]:r[3])}</td></tr>`).join('')}</tbody></table></div></div>`).join('');
 $('#mxBody').innerHTML=leg+g+`<div class="dnote2" style="margin-top:18px">${icon('info',15)}<span>Layar login hanya memuat <b>Masuk ke Sistem</b>, pilihan Kode Akun / Email Lengkap, Akun Pengguna, Kata Sandi, Lupa sandi, dan tombol Masuk. Pengaturan koneksi tersedia di menu <b>Koneksi Data</b> khusus kepala produksi.</span></div>`}
 let editU=null,pickRole='operator';
 function setRole(r){pickRole=r;$$('#uuPick button').forEach(b=>b.classList.toggle('on',b.dataset.role===r));
@@ -2619,7 +2637,7 @@ function uMsg(m,c,raw){const e=$('#uuMsg');e.className='smsg'+(c?' '+c:'');e.inn
 async function saveUser(){if(!canU())return uMsg('Hanya kepala produksi.','err');
 const kode=$('#uuKode').value.trim().toLowerCase().replace(/[^a-z0-9._-]/g,''),nama=$('#uuNama').value.trim();
 const mesin=$('#uuMesin').value.trim(),warna=$('#uuWarna').value,pass=$('#uuPass').value;
-const jab=$('#uuJab').value.trim()||(pickRole==='operator'?'Operator '+(mesin||'Produksi'):ROLES[pickRole].label);
+const jab=$('#uuJab').value.trim()||(pickRole==='operator'?'Operator '+(mesin||'Produksi'):pickRole==='packing'?'Petugas Packing'+(mesin?' '+mesin:''):ROLES[pickRole].label);
 if(kode.length<3)return uMsg('Kode akun minimal 3 karakter.','err');
 if(!nama)return uMsg('Nama lengkap wajib diisi.','err');
 if(!editU&&pass.length<6)return uMsg('Kata sandi minimal 6 karakter.','err');
@@ -2713,16 +2731,16 @@ else s+=`<div class="dnote2">${icon('info',15)}<span>Operator melaporkan <b>tida
 s+=`<div class="dtot"><div class="dtime" style="margin-bottom:0"><label>TOTAL WAKTU · DI LUAR JOBDESK</label><div class="dttime">${fMin(w)}</div><div class="dtsplit">${ags.length} agenda terjumlah</div></div>${ags.length?`<div class="dbrk">${ags.map((a,i)=>`<div class="br"><i style="background:var(--plum)"></i><span class="nm">A${pad(i+1)} · ${esc(a.kategori)}</span><b>${fMin(num(a.waktu))}</b></div>`).join('')}</div>`:''}</div>`}
 else{const items=r.items||[],cuts=r.cut||[];
 if(items.length){s+=`<div class="dl">ITEM PRODUKSI (${items.length})<span class="lt">${icon('timer',10)} total ${fMin(pw)}</span>${rKC(r)?`<span class="lt plum">${icon('note',10)} ${rKC(r)} keterangan</span>`:''}</div>`;
-s+=items.map((it,i)=>{const ih=num(it.hasil),ir=num(it.reject),rt=rate(ih,ir),iw=iW(it),k=iK(it),sn=iSN(it),m=iLM(it),ihh=iLH(it),ig=iLG(it),leg=String(it.lot||'').trim();
-return `<div class="di"><div class="dih"><span class="iidx">ITEM ${pad(i+1)}</span><span class="cc ${rCls(rt)}">${rt.toFixed(1)}% reject</span></div><div class="dnm">${esc(it.nama)||'<span class="muted">Tanpa nama produk</span>'}</div>
+s+=items.map((it,i)=>{const ih=num(it.hasil),ir=num(it.reject),rt=rate(ih,ir),iw=iW(it),k=iK(it),sn=iSN(it),m=iLM(it),ihh=iLH(it),ig=iLG(it),leg=String(it.lot||'').trim(),isPk=r.jenis==='packing',iu=isPk?pUnit(it):u;
+return `<div class="di"><div class="dih"><span class="iidx">ITEM ${pad(i+1)}</span>${isPk?`<span class="badge b-packing">${pMode(it).short}</span>`:''}<span class="cc ${rCls(rt)}">${rt.toFixed(1)}% reject</span></div><div class="dnm">${esc(it.nama)||'<span class="muted">Tanpa nama produk</span>'}</div>${isPk?`<div class="dc tr" style="margin-top:7px"><label>PENGERJAAN PACKING</label><b>${pMode(it).label}</b></div>`:''}
 <div class="dg2 two"><div class="dc"><label>NO. PO</label><b>${esc(it.po)||'—'}</b></div><div class="dc"><label>NO. SPK</label><b>${esc(it.spk)||'—'}</b></div></div>
 <div class="dc sn tr" style="margin-top:7px"><label>NO. SN JUMBO ROLL</label><b>${sn?esc(sn):'—'}</b></div>
-<div class="dg2 ink3"><div class="dc im tr"><label>LOT TINTA MERAH</label><b>${m?esc(m):'—'}</b></div><div class="dc ih tr"><label>LOT TINTA HITAM</label><b>${ihh?esc(ihh):'—'}</b></div><div class="dc ig tr"><label>LOT TINTA HIJAU</label><b>${ig?esc(ig):'—'}</b></div></div>
-${leg&&!m&&!ihh&&!ig?`<div class="dc lot tr" style="margin-top:7px"><label>NO. LOT TINTA</label><b>${esc(leg)}</b></div>`:''}
+${isPk?'':`<div class="dg2 ink3"><div class="dc im tr"><label>LOT TINTA MERAH</label><b>${m?esc(m):'—'}</b></div><div class="dc ih tr"><label>LOT TINTA HITAM</label><b>${ihh?esc(ihh):'—'}</b></div><div class="dc ig tr"><label>LOT TINTA HIJAU</label><b>${ig?esc(ig):'—'}</b></div></div>`}
+${!isPk&&leg&&!m&&!ihh&&!ig?`<div class="dc lot tr" style="margin-top:7px"><label>NO. LOT TINTA</label><b>${esc(leg)}</b></div>`:''}
 <div class="dg2"><div class="dc"><label>PERSIAPAN</label><b>${num(it.prep)}′</b></div><div class="dc"><label>SETTING</label><b>${num(it.setting)}′</b></div><div class="dc"><label>OPERASIONAL</label><b>${num(it.ops)}′</b></div></div>
-<div class="dg2 two"><div class="dc hl"><label>HASIL</label><b>${fNum(ih)} <small>${u}</small></b></div><div class="dc warn"><label>REJECT</label><b>${fNum(ir)} <small>${u}</small></b></div></div>
-${k?`<div class="dket">${icon('note',13)}<div><label>KETERANGAN</label><p>${esc(k)}</p></div></div>`:(ir>0?`<div class="dket" style="border-left-color:var(--amber)">${icon('alert',13)}<div><label>KETERANGAN</label><p style="color:#B26F05">Belum diisi — ada ${fNum(ir)} ${u} reject tanpa penjelasan.</p></div></div>`:'')}
-<div class="dnl">${icon('sigma',13)} Hasil bersih kegiatan ini <b>${fNum(ih-ir)}</b> ${u}<span class="calc">${fNum(ih)} − ${fNum(ir)}</span></div>
+<div class="dg2 two"><div class="dc hl"><label>HASIL</label><b>${fNum(ih)} <small>${iu}</small></b></div><div class="dc warn"><label>REJECT</label><b>${fNum(ir)} <small>${iu}</small></b></div></div>
+${k?`<div class="dket">${icon('note',13)}<div><label>KETERANGAN</label><p>${esc(k)}</p></div></div>`:(ir>0?`<div class="dket" style="border-left-color:var(--amber)">${icon('alert',13)}<div><label>KETERANGAN</label><p style="color:#B26F05">Belum diisi — ada ${fNum(ir)} ${iu} reject tanpa penjelasan.</p></div></div>`:'')}
+<div class="dnl">${icon('sigma',13)} Hasil bersih kegiatan ini <b>${fNum(ih-ir)}</b> ${iu}<span class="calc">${fNum(ih)} − ${fNum(ir)}</span></div>
 ${tlHTML(iw,pct(iw,w),`${num(it.prep)} + ${num(it.setting)} + ${num(it.ops)} mnt`,bdSeg(num(it.prep),num(it.setting),num(it.ops),0,0),false)}</div>`}).join('')}
 else s+=`<div class="dnote2 teal" style="margin-bottom:12px">${icon('info',15)}<span>Shift ini hanya mengerjakan <b>Cutting Core</b> — tidak ada item produksi kertas.</span></div>`;
 if(cuts.length){s+=`<div class="dl" style="color:#0A7373">CUTTING CORE (${cuts.length})<span class="lt teal">${icon('timer',10)} total ${fMin(cw)}</span><span class="lt teal">${icon('sigma',10)} bersih ${fNum(rCN(r))} pcs</span></div>`;
@@ -2771,7 +2789,7 @@ const head=['Kode','Tanggal','Shift','Operator','Jabatan','Jenis','Status','Veri
 const L=[head];rows.forEach(r=>{const o=opOf(r),u=rUnit(r),vb=r.verifiedBy?(prof(r.verifiedBy)||dirOf(r.verifiedBy)||{nama:r.verifiedBy}).nama:'';
 const b=[r.code,r.date,shLabel(r.shift),o.nama,o.jabatan||'',JENIS[r.jenis].label,(ST[r.status]||{}).label,vb],t=rW(r);
 if(r.jenis==='lainnya'){if(r.agenda&&r.agenda.length)r.agenda.forEach(a=>L.push([...b,a.kategori,'','','','','','','','','',num(a.waktu),t,'','','','',a.deskripsi]));else L.push([...b,'Tanpa agenda di luar jobdesk','','','','','','','','','','',t,'','','','',''])}
-else{(r.items||[]).forEach(i=>L.push([...b,i.nama,i.po,i.spk,iSN(i),iLM(i),iLH(i),iLG(i),'',num(i.prep),num(i.setting),num(i.ops),iW(i),'',t,num(i.hasil),u,num(i.reject),iN(i),iK(i)]));
+else{(r.items||[]).forEach(i=>L.push([...b,r.jenis==='packing'?`${i.nama} [${pMode(i).label}]`:i.nama,i.po,i.spk,iSN(i),iLM(i),iLH(i),iLG(i),'',num(i.prep),num(i.setting),num(i.ops),iW(i),'',t,num(i.hasil),r.jenis==='packing'?pUnit(i):u,num(i.reject),iN(i),iK(i)]));
 (r.cut||[]).forEach(c=>L.push([...b,`Cutting Core: ${c.nama} (${c.ukuran})`,'','','','','','',String(c.lotPipa||'').trim(),num(c.prep),num(c.setting),num(c.ops),iW(c),'',t,num(c.hasil),'pcs',num(c.reject),iN(c),iK(c)]));
 (r.extra||[]).forEach(x=>L.push([...b,'Kegiatan Lainnya','','','','','','','','','','',num(x.waktu),t,'','','','',x.ket]))}});
 dl('\uFEFF'+L.map(l=>l.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8','laporan-produksi_'+today()+'.csv');
@@ -2827,7 +2845,7 @@ if(!rows||!rows.length){toast('Tidak ada data untuk diexport.',{type:'warn',icon
 try{const dc=[{l:'Kode Laporan',w:15,t:'code'},{l:'Tanggal',w:13,t:'center'},{l:'Shift',w:11,t:'center'},{l:'Operator',w:15},{l:'Jabatan / Mesin',w:24,wrap:1},{l:'Jenis Kegiatan',w:16,wrap:1},{l:'Status',w:17,wrap:1},{l:'Item / Kegiatan',w:44,wrap:1},{l:'No. PO',w:14,t:'code'},{l:'No. SPK',w:11,t:'code'},{l:'No. SN Jumbo Roll',w:19,t:'code'},{l:'LOT Tinta Merah',w:16,t:'code'},{l:'LOT Tinta Hitam',w:16,t:'code'},{l:'LOT Tinta Hijau',w:16,t:'code'},{l:'No. LOT Pipa (Cutting)',w:17,t:'code'},{l:'Persiapan (mnt)',w:12,t:'int'},{l:'Setting (mnt)',w:11,t:'int'},{l:'Operasional (mnt)',w:13,t:'int'},{l:'Total Waktu (mnt)',w:13,t:'int'},{l:'Hasil',w:10,t:'int'},{l:'Satuan',w:9,t:'center'},{l:'Reject',w:9,t:'reject'},{l:'Hasil Bersih',w:12,t:'net'},{l:'Reject %',w:10,t:'pct'},{l:'Keterangan',w:50,wrap:1},{l:'Verifikator',w:15}];
 const det=[];rows.forEach(r=>{const o=opOf(r),u=rUnit(r),b=[r.code,r.date,shShort(r.shift),o.nama,o.jabatan||o.mesin||'',JENIS[r.jenis].label,(ST[r.status]||{}).label],vb=vName(r);
 if(r.jenis==='lainnya'){const a=r.agenda||[];if(a.length)a.forEach(x=>det.push([...b,`${x.kategori} — ${x.deskripsi}`,'','','','','','','',0,0,0,num(x.waktu),0,'',0,0,0,x.deskripsi,vb]));else det.push([...b,'Tanpa agenda di luar jobdesk','','','','','','','',0,0,0,0,0,'',0,0,0,'',vb])}
-else{(r.items||[]).forEach(i=>{const h=num(i.hasil),j=num(i.reject);det.push([...b,i.nama,i.po,i.spk,iSN(i),iLM(i),iLH(i),iLG(i),'',num(i.prep),num(i.setting),num(i.ops),iW(i),h,u,j,h-j,Number(rate(h,j).toFixed(1)),iK(i),vb])});
+else{(r.items||[]).forEach(i=>{const h=num(i.hasil),j=num(i.reject);det.push([...b,r.jenis==='packing'?`${i.nama} [${pMode(i).label}]`:i.nama,i.po,i.spk,iSN(i),iLM(i),iLH(i),iLG(i),'',num(i.prep),num(i.setting),num(i.ops),iW(i),h,r.jenis==='packing'?pUnit(i):u,j,h-j,Number(rate(h,j).toFixed(1)),iK(i),vb])});
 (r.cut||[]).forEach(c=>{const h=num(c.hasil),j=num(c.reject);det.push([...b,`Cutting Core: ${c.nama} — ${c.ukuran}`,'','','','','','',String(c.lotPipa||'').trim(),num(c.prep),num(c.setting),num(c.ops),iW(c),h,'pcs',j,h-j,Number(rate(h,j).toFixed(1)),iK(c),vb])});
 (r.extra||[]).forEach(x=>det.push([...b,'Kegiatan Lainnya: '+x.ket,'','','','','','','',0,0,0,num(x.waktu),0,'',0,0,0,x.ket,vb]))}});
 const rc=[{l:'Kode Laporan',w:15,t:'code'},{l:'Tanggal',w:13,t:'center'},{l:'Shift',w:24,wrap:1},{l:'Operator',w:15},{l:'Jenis',w:16,wrap:1},{l:'Status',w:17,wrap:1},{l:'Jml Item / Agenda',w:12,t:'int'},{l:'Hasil',w:10,t:'int'},{l:'Satuan',w:9,t:'center'},{l:'Reject',w:9,t:'reject'},{l:'Hasil Bersih',w:12,t:'net'},{l:'Reject %',w:10,t:'pct'},{l:'Waktu Produksi (mnt)',w:14,t:'int'},{l:'Waktu Lain (mnt)',w:13,t:'int'},{l:'Cutting Bersih (pcs)',w:13,t:'net'},{l:'Waktu Cutting (mnt)',w:13,t:'int'},{l:'Total Waktu (mnt)',w:13,t:'int'},{l:'Verifikator',w:15},{l:'SN Jumbo Roll terpakai',w:32,wrap:1},{l:'LOT Tinta terpakai',w:34,wrap:1},{l:'LOT Pipa Cutting terpakai',w:26,wrap:1},{l:'Catatan / Keterangan',w:52,wrap:1}];
@@ -2855,7 +2873,7 @@ const trs=rows.map(r=>{const o=opOf(r),j=JENIS[r.jenis],u=rUnit(r),h=rH(r),rej=r
 const p=r.jenis!=='lainnya';
 const xd=(r.extra&&r.extra.length)?'<br><b>Kegiatan Lainnya ('+fMin(rXW(r))+'):</b><br>'+r.extra.map(v=>`${esc(v.ket)} — <b>${fMin(num(v.waktu))}</b>`).join('<br>'):'';
 const cd=(r.cut&&r.cut.length)?'<br><b>Cutting Core ('+fMin(cw)+' · bersih '+fNum(rCN(r))+' pcs):</b><br>'+r.cut.map(c=>`${esc(c.nama)} (${esc(c.ukuran)}) — <b>${fNum(num(c.hasil))} pcs</b>${num(c.reject)?`, reject ${fNum(num(c.reject))}`:''}<br><small>LOT ${esc(c.lotPipa||'—')} · Waktu ${fMin(iW(c))}</small>${iK(c)?`<br><small><i>Ket: ${esc(iK(c))}</i></small>`:''}`).join('<br>'):'';
-const d=p?((r.items||[]).map(i=>`${esc(i.nama)||'Tanpa nama'} — <b>${fNum(num(i.hasil))} ${u}</b>${num(i.reject)?`, reject ${fNum(num(i.reject))}`:''}<br><small>Bersih ${fNum(iN(i))} ${u} · Waktu ${fMin(iW(i))}</small>${iK(i)?`<br><small><i>Ket: ${esc(iK(i))}</i></small>`:''}`).join('<br>')||'')+cd+xd:(r.agenda.length?r.agenda.map(a=>`${esc(a.kategori)}: ${esc(a.deskripsi)}<br><small>Waktu ${fMin(num(a.waktu))}</small>`).join('<br>'):'Tanpa agenda');
+const d=p?((r.items||[]).map(i=>`${esc(i.nama)||'Tanpa nama'}${r.jenis==='packing'?` <small>[${pMode(i).label}]</small>`:''} — <b>${fNum(num(i.hasil))} ${r.jenis==='packing'?pUnit(i):u}</b>${num(i.reject)?`, reject ${fNum(num(i.reject))}`:''}<br><small>Bersih ${fNum(iN(i))} ${r.jenis==='packing'?pUnit(i):u} · Waktu ${fMin(iW(i))}</small>${iK(i)?`<br><small><i>Ket: ${esc(iK(i))}</i></small>`:''}`).join('<br>')||'')+cd+xd:(r.agenda.length?r.agenda.map(a=>`${esc(a.kategori)}: ${esc(a.deskripsi)}<br><small>Waktu ${fMin(num(a.waktu))}</small>`).join('<br>'):'Tanpa agenda');
 const rf=p?((r.items||[]).map(i=>{const m=iLM(i),h2=iLH(i),g=iLG(i),leg=String(i.lot||'').trim();
 return `PO ${esc(i.po)||'—'} / SPK ${esc(i.spk)||'—'}${iSN(i)?`<br>SN ${esc(iSN(i))}`:''}${m?`<br><span style="color:#B22F2C">M ${esc(m)}</span>`:''}${h2?`<br><span style="color:#232733">H ${esc(h2)}</span>`:''}${g?`<br><span style="color:#0B6E50">G ${esc(g)}</span>`:''}${!m&&!h2&&!g&&leg?`<br>LOT ${esc(leg)}`:''}`}).join('<br>')||'—')+((r.cut||[]).length?'<br>'+r.cut.map(c=>`<span style="color:#0A7373">CUT ${esc(c.lotPipa||'—')}</span>`).join('<br>'):''):'—';
 const pt=p?[...(r.items||[]).map(i=>fMin(iW(i))),...(r.cut||[]).map(c=>fMin(iW(c))),...(r.extra||[]).map(v=>fMin(num(v.waktu)))].join('<br>'):(r.agenda||[]).map(a=>fMin(num(a.waktu))).join('<br>')||'—';
@@ -2872,7 +2890,7 @@ s+=`<table class="p-id"><tr><td>Nama Operator</td><td>${esc(o.nama)}</td></tr><t
 if(p){s+=`<div class="p-net"><label>TOTAL HASIL BERSIH · HASIL − REJECT</label><b>${fNum(n)} ${u}</b><span>${fNum(h)} hasil − ${fNum(rej)} reject · rate ${rate(h,rej).toFixed(1)}%</span></div>
 <div class="p-time"><label>TOTAL WAKTU · PRODUKSI + CUTTING + KEGIATAN LAINNYA</label><b>${fMin(w)}</b><span>produksi ${fMin(pw)}${cw?` + cutting ${fMin(cw)}`:''}${xw?` + lainnya ${fMin(xw)}`:''}</span></div>`;
 if((r.items||[]).length){s+=r.items.map((i,x)=>{const ih=num(i.hasil),ir=num(i.reject),iw=iW(i),k=iK(i),m=iLM(i),hh=iLH(i),g=iLG(i),leg=String(i.lot||'').trim();
-return `<div class="p-sec">Item ${x+1} — ${esc(i.nama)||'Tanpa nama produk'}</div><table class="p-tbl"><thead><tr><th>PO</th><th>SPK</th><th>SN Jumbo Roll</th><th>LOT Merah</th><th>LOT Hitam</th><th>LOT Hijau</th><th>Persiapan</th><th>Setting</th><th>Operasional</th><th class="r">Total Waktu</th><th class="r">Hasil</th><th class="r">Reject</th><th class="r">Bersih</th><th class="r">Rate</th></tr></thead><tbody><tr><td>${esc(i.po)||'—'}</td><td>${esc(i.spk)||'—'}</td><td class="sc">${iSN(i)?esc(iSN(i)):'—'}</td><td class="mc">${m?esc(m):'—'}</td><td class="hc">${hh?esc(hh):'—'}</td><td class="gc">${g?esc(g):'—'}</td><td>${num(i.prep)} mnt</td><td>${num(i.setting)} mnt</td><td>${num(i.ops)} mnt</td><td class="r tc">${iw} mnt<br><small>${fMin(iw)} · ${pct(iw,w)}%</small></td><td class="r"><b>${fNum(ih)}</b></td><td class="r">${fNum(ir)}</td><td class="r nc">${fNum(ih-ir)}</td><td class="r">${rate(ih,ir).toFixed(1)}%</td></tr></tbody></table><div class="p-line">Bersih ${fNum(ih-ir)} ${u} · Waktu ${fMin(iw)} (${num(i.prep)} + ${num(i.setting)} + ${num(i.ops)} mnt)</div>${leg&&!m&&!hh&&!g?`<div class="p-line">LOT Tinta: ${esc(leg)}</div>`:''}${k?`<div class="p-ket"><b>Keterangan:</b> ${esc(k)}</div>`:''}`}).join('');
+return `<div class="p-sec">Item ${x+1} — ${esc(i.nama)||'Tanpa nama produk'}${r.jenis==='packing'?` · ${pMode(i).label}`:''}</div><table class="p-tbl"><thead><tr><th>PO</th><th>SPK</th><th>SN Jumbo Roll</th><th>LOT Merah</th><th>LOT Hitam</th><th>LOT Hijau</th><th>Persiapan</th><th>Setting</th><th>Operasional</th><th class="r">Total Waktu</th><th class="r">Hasil</th><th class="r">Reject</th><th class="r">Bersih</th><th class="r">Rate</th></tr></thead><tbody><tr><td>${esc(i.po)||'—'}</td><td>${esc(i.spk)||'—'}</td><td class="sc">${iSN(i)?esc(iSN(i)):'—'}</td><td class="mc">${m?esc(m):'—'}</td><td class="hc">${hh?esc(hh):'—'}</td><td class="gc">${g?esc(g):'—'}</td><td>${num(i.prep)} mnt</td><td>${num(i.setting)} mnt</td><td>${num(i.ops)} mnt</td><td class="r tc">${iw} mnt<br><small>${fMin(iw)} · ${pct(iw,w)}%</small></td><td class="r"><b>${fNum(ih)}</b></td><td class="r">${fNum(ir)}</td><td class="r nc">${fNum(ih-ir)}</td><td class="r">${rate(ih,ir).toFixed(1)}%</td></tr></tbody></table><div class="p-line">Bersih ${fNum(ih-ir)} ${r.jenis==='packing'?pUnit(i):u} · Waktu ${fMin(iw)} (${num(i.prep)} + ${num(i.setting)} + ${num(i.ops)} mnt)</div>${leg&&!m&&!hh&&!g?`<div class="p-line">LOT Tinta: ${esc(leg)}</div>`:''}${k?`<div class="p-ket"><b>Keterangan:</b> ${esc(k)}</div>`:''}`}).join('');
 s+=`<table class="p-tbl"><tbody><tr><td><b>TOTAL — ${r.items.length} item</b></td><td class="r"><b>Hasil ${fNum(h)} ${u}</b></td><td class="r"><b>Reject ${fNum(rej)}</b></td><td class="r nc"><b>Bersih ${fNum(n)} ${u}</b></td><td class="r tc"><b>Waktu ${fMin(w)}</b></td></tr></tbody></table>`}
 else s+=`<p class="p-sub"><b>Shift ini hanya mengerjakan Cutting Core</b> — tidak ada item produksi kertas.</p>`;
 if(r.cut&&r.cut.length){s+=`<div class="p-sec">Cutting Core — ${r.cut.length} item · ${fMin(cw)} · bersih ${fNum(rCN(r))} pcs</div><table class="p-tbl"><thead><tr><th>No</th><th>Nama Produk</th><th>Ukuran Pengerjaan</th><th>LOT Pipa</th><th>Persiapan</th><th>Setting</th><th>Operasional</th><th class="r">Waktu</th><th class="r">Hasil (pcs)</th><th class="r">Reject</th><th class="r">Bersih</th><th class="r">Rate</th></tr></thead><tbody>${r.cut.map((c,i)=>{const ch=num(c.hasil),cr=num(c.reject);return `<tr><td>${i+1}</td><td>${esc(c.nama)}</td><td>${esc(c.ukuran)}</td><td class="pc">${esc(c.lotPipa||'—')}</td><td>${num(c.prep)} mnt</td><td>${num(c.setting)} mnt</td><td>${num(c.ops)} mnt</td><td class="r tc">${fMin(iW(c))}</td><td class="r"><b>${fNum(ch)}</b></td><td class="r">${fNum(cr)}</td><td class="r nc">${fNum(ch-cr)}</td><td class="r">${rate(ch,cr).toFixed(1)}%</td></tr>${iK(c)?`<tr><td colspan="12"><i>Ket: ${esc(iK(c))}</i></td></tr>`:''}`}).join('')}</tbody><tfoot><tr><td colspan="8"><b>TOTAL CUTTING</b></td><td class="r"><b>${fNum(rCH(r))}</b></td><td class="r"><b>${fNum(rCJ(r))}</b></td><td class="r nc"><b>${fNum(rCN(r))}</b></td><td class="r tc"><b>${fMin(cw)}</b></td></tr></tfoot></table>`}
@@ -3022,8 +3040,8 @@ case 'pass-save':await savePass();break;
 case 'umenu':{const m=$('#uMenu');m.hidden=!m.hidden;t.setAttribute('aria-expanded',String(!m.hidden));break}
 case 'tscroll':{const n=$('#tabs');n.scrollBy({left:Number(t.dataset.dir)*Math.max(180,n.clientWidth*.6),behavior:'smooth'});setTimeout(arrows,320);break}
 case 'nav':{const v=t.dataset.nav;
-if(v==='form'&&S.form.jenis==='lainnya')S.form.jenis='pack';
-if(v==='detail'){if(S.form.jenis==='lainnya'){toast('Detail Produksi hanya untuk Pack / Roll.',{type:'info',icon:'info'});setView('form');break}
+if(v==='form'&&S.form.jenis==='lainnya')S.form.jenis=(S.me&&S.me.role==='packing')?'packing':'pack';
+if(v==='detail'){if(S.form.jenis==='lainnya'){toast('Detail Produksi hanya untuk Pack / Roll / Packing.',{type:'info',icon:'info'});setView('form');break}
 if(!S.form.operatorId||!S.form.date){toast('Lengkapi Identitas dulu.',{type:'info',icon:'info'});setView('form');break}}
 setView(v);break}
 case 'go-detail':goDetail();break;
@@ -3035,6 +3053,7 @@ case 'multi':{const v=t.dataset.val;
 if(v==='tidak'&&S.form.items.length>1){const ok=await confirmBox({title:'Kembalikan ke 1 item?',msg:`<b>${S.form.items.length-1} item tambahan</b> beserta SN, LOT &amp; keterangannya akan dihapus dari formulir.`,ok:'Ya, sisakan 1'});
 if(ok){S.form.multi=false;S.form.items=S.form.items.slice(0,1);renderForm();sfx.tick()}}
 else{S.form.multi=v==='ya';renderForm();sfx.tick()}break}
+case 'pengerjaan':{const it=S.form.items.find(x=>x.key===t.dataset.key);if(it){it.pengerjaan=t.dataset.val||'pack';renderItems();sumForm();sfx.tick()}break}
 case 'item-add':{S.form.items.push(bItem());renderItems();sumForm();sfx.tick();const l=S.form.items[S.form.items.length-1],i=$(`#itemList [data-item="${l.key}"][data-f="nama"]`);if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'})}break}
 case 'item-del':S.form.items=S.form.items.filter(i=>i.key!==t.dataset.key);if(!S.form.items.length)S.form.items.push(bItem());renderItems();sumForm();sfx.del();break;
 case 'item-up':case 'item-down':{const ar=S.form.items,i=ar.findIndex(x=>x.key===t.dataset.key),d=a==='item-up'?-1:1;
@@ -3049,7 +3068,7 @@ case 'reset':{if(!dirty()){toast('Formulir masih kosong.',{type:'info',icon:'inf
 const ok=await confirmBox({title:'Reset formulir?',msg:'Semua isian yang belum disimpan akan dikosongkan.',ok:'Reset'});
 if(ok){S.form=bForm();lastNet=null;syncIdent();renderForm();renderOther();setView('form');toast('Formulir direset.',{type:'info',icon:'rotate'});sfx.del()}break}
 case 'cancel-edit':S.form=bForm();lastNet=null;syncIdent();renderForm();renderOther();setView('form');toast('Edit dibatalkan.',{type:'info',icon:'undo'});break;
-case 'back-form':S.form.jenis='pack';setView('form');break;
+case 'back-form':S.form.jenis=(S.me&&S.me.role==='packing')?'packing':'pack';setView('form');break;
 case 'has-agenda':S.form.hasAgenda=t.dataset.val;renderOther();sfx.tick();break;
 case 'has-extra':S.form.hasExtra=t.dataset.val;renderForm();sfx.tick();break;
 case 'extra-add':{S.form.extra.push(bEx());renderExtra();sumForm();sfx.tick();const l=S.form.extra[S.form.extra.length-1],i=$(`#extraList [data-extra="${l.key}"][data-f="waktu"]`);if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'})}break}
@@ -3062,11 +3081,11 @@ case 'cperiod':S.chartDays=parseInt(t.dataset.days||'7',10)||7;renderCharts();sf
 case 'cunit':S.cu=t.dataset.u;renderCharts();sfx.tick();break;
 case 'cseries':{const k=t.dataset.k;S.cs[k]=!S.cs[k];renderCharts();sfx.tick();break}
 case 'opfocus':{const id=t.dataset.id;S.f.operator=S.f.operator===id?'all':id;syncTool();renderHist();sfx.tick();break}
-case 'view-apply':{const v=S.views.find(x=>x.id===t.dataset.id);if(v){S.f={...S.f,...v.f};if(S.me.role==='operator')S.f.operator=S.me.kode;syncTool();renderHist();sfx.tick()}break}
+case 'view-apply':{const v=S.views.find(x=>x.id===t.dataset.id);if(v){S.f={...S.f,...v.f};if(['operator','packing'].includes(S.me.role))S.f.operator=S.me.kode;syncTool();renderHist();sfx.tick()}break}
 case 'view-del':e.stopPropagation();S.views=S.views.filter(x=>x.id!==t.dataset.id);savePref();renderHist();toast('Tampilan dihapus.',{type:'info',icon:'bookmark',duration:2200});break;
 case 'view-save':{const n=await promptBox({title:'Simpan Tampilan Filter',msg:'Kombinasi filter saat ini disimpan sebagai pintasan.',label:'Nama tampilan',placeholder:'cth: Pack Menunggu Verifikasi'});
 if(n){S.views.push({id:uid(),name:n,f:{...S.f}});savePref();renderHist();toast(`Tampilan “${esc(n)}” disimpan.`,{icon:'bookmark'})}break}
-case 'filter-reset':S.f={q:'',operator:S.me.role==='operator'?S.me.kode:'all',jenis:'all',status:'all',period:'all',sort:'dateDesc',arch:false};syncTool();renderHist();break;
+case 'filter-reset':S.f={q:'',operator:['operator','packing'].includes(S.me.role)?S.me.kode:'all',jenis:'all',status:'all',period:'all',sort:'dateDesc',arch:false};syncTool();renderHist();break;
 case 'csv':csvExport(filtered());break;
 case 'xlsx':xlsxExport(filtered());break;
 case 'print-recap':printRecap();break;
