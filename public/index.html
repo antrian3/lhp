@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V10 Pack Roll Terpisah + Riwayat Login & Ganti Sandi</title>
+<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V11 Pack Roll Terpisah + Riwayat Login & Kotak Ganti Sandi</title>
 <meta name="description" content="Laporan harian produksi kertas ECG/EKG — Paper Pack, Paper Roll, Cutting Core, kegiatan di luar jobdesk. SN jumbo roll wajib, LOT tinta per warna, LOT pipa cutting. Tiga hak akses, rekap, verifikasi, export Excel, dan Riwayat Login.">
 <meta name="theme-color" content="#D6403C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23D6403C'/%3E%3Cpolyline points='4 12 8 12 10 6 13 18 15 12 20 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -1577,7 +1577,7 @@ const bCut=()=>({key:uid(),nama:'',ukuran:'',lotPipa:'',prep:'',setting:'',ops:'
 const bAg=()=>({key:uid(),kategori:'',deskripsi:'',waktu:''});
 const bEx=()=>({key:uid(),waktu:'',ket:''});
 const bForm=()=>({mode:'create',editId:null,operatorId:(S.me&&S.me.role==='operator')?S.me.kode:'',date:today(),shift:autoShift(),jenis:'pack',multi:false,items:[bItem()],hasCut:'tidak',cut:[bCut()],hasAgenda:'ya',agenda:[bAg()],hasExtra:'tidak',extra:[bEx()]});
-let S={mode:'local',me:null,view:'login',profiles:[],products:[],reports:[],audit:[],loginEvents:[],views:[],sound:true,uq:'',dir:[],dirSrc:'seed',lastRole:'',
+let S={mode:'local',me:null,view:'login',profiles:[],products:[],reports:[],audit:[],loginEvents:[],loginFilter:'all',views:[],sound:true,uq:'',dir:[],dirSrc:'seed',lastRole:'',
 lmode:'kode',lemail:'',acct:[],acctRun:false,prov:'unknown',rawErr:'',
 cu:'unit',chartDays:7,cs:{pack:true,roll:true,hasil:true,bersih:true,reject:true},
 f:{q:'',operator:'all',jenis:'all',status:'all',period:'all',sort:'dateDesc',arch:false},
@@ -1707,13 +1707,19 @@ function lastLoginFor(kode){
 function renderLoginEvents(){
  const b=$('#loginB');if(!b)return;
  const c=$('#lgCnt');if(c)c.textContent=String(S.loginEvents.length);
+ const gs=S.loginEvents.filter(e=>e.aksi==='GANTI_SANDI');
+ const chips=[['all','Semua',S.loginEvents.length],['GANTI_SANDI','Ganti Sandi',gs.length],['LOGIN','Masuk',S.loginEvents.filter(e=>e.aksi==='LOGIN'||e.aksi==='AUTO_LOGIN').length],['LOGOUT','Keluar',S.loginEvents.filter(e=>e.aksi==='LOGOUT').length],['SWITCH','Ganti Akun',S.loginEvents.filter(e=>e.aksi==='SWITCH').length]].map(([k,lbl,n])=>`<button class="chip${S.loginFilter===k?' active':''}" data-act="login-filter" data-filter="${k}">${lbl} (${n})</button>`).join('');
+ const chipsHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${chips}</div>`;
+ const sum=gs.length?`<div class="dnote2" style="margin-bottom:12px">${icon('key',15)}<span><b>Laporan ganti sandi: ${gs.length} kali tercatat.</b> Terakhir: <b>${esc((prof(gs[0].actor)||{nama:gs[0].actor}).nama)} (@${esc(gs[0].actor)})</b> · ${fTS(gs[0].at)} · ${esc(gs[0].detail||'')} — isi sandi tidak pernah disimpan atau ditampilkan.</span></div>`:`<div class="dnote2" style="margin-bottom:12px">${icon('key',15)}<span><b>Laporan ganti sandi: belum ada yang ganti sandi.</b> Begitu operator / pengguna ganti sandi, baris <b>GANTI SANDI</b> akan muncul di sini dan di Audit Log.</span></div>`;
  if(!S.loginEvents.length){
-   b.innerHTML=S.mode==='cloud'
+   b.innerHTML=chipsHTML+sum+(S.mode==='cloud'
      ?'<p class="muted sm">Belum ada riwayat login. Jika tabel <code>login_events</code> belum dibuat, jalankan SQL di tab <b>Diagnosa</b>, lalu minta operator login ulang.</p>'
-     :'<p class="muted sm">Belum ada riwayat login di perangkat ini. Mode lokal hanya mencatat login di perangkat yang sama.</p>';
+     :'<p class="muted sm">Belum ada riwayat login di perangkat ini. Mode lokal hanya mencatat login di perangkat yang sama.</p>');
    return;
  }
- b.innerHTML=S.loginEvents.slice(0,150).map(ev=>{
+ const list=S.loginFilter==='all'?S.loginEvents:S.loginEvents.filter(e=>S.loginFilter==='LOGIN'?['LOGIN','AUTO_LOGIN'].includes(e.aksi):e.aksi===S.loginFilter);
+ if(!list.length){b.innerHTML=chipsHTML+sum+'<p class="muted sm">Tidak ada riwayat untuk filter ini. Klik <b>Semua</b> untuk melihat semua riwayat.</p>';return}
+ b.innerHTML=chipsHTML+sum+list.slice(0,150).map(ev=>{
    const w=prof(ev.actor)||dirOf(ev.actor)||{nama:ev.actor};
    const lbl={LOGIN:'MASUK',LOGOUT:'KELUAR',SWITCH:'GANTI AKUN',AUTO_LOGIN:'MASUK OTOMATIS',GANTI_SANDI:'GANTI SANDI'}[ev.aksi]||ev.aksi;
    const cl=ev.aksi==='SWITCH'?'del':(ev.aksi==='LOGOUT'||ev.aksi==='GANTI_SANDI')?'upd':'ins';
@@ -2536,10 +2542,12 @@ function renderUsers(){if(!canU()){$('#uPane').innerHTML='';return}
 const all=S.profiles,c={kepala:0,admin:0,operator:0};all.forEach(x=>c[x.role]=(c[x.role]||0)+1);
 $('#uCount').textContent=`${all.length} AKUN · ${all.filter(x=>x.aktif).length} AKTIF`;$('#uCnt').textContent=all.length;
 const pn=prPending();$('#prCnt').textContent=String(pn);
+const _gs=S.loginEvents.filter(e=>e.aksi==='GANTI_SANDI');const _gsLast=_gs[0]?`${(prof(_gs[0].actor)||{nama:_gs[0].actor}).nama} (@${_gs[0].actor}) · ${fTS(_gs[0].at)}`:'belum ada yang ganti sandi';
 $('#uStats').innerHTML=stat('st-red','shield','KEPALA PRODUKSI',c.kepala,'akses penuh + kelola pengguna')+
 stat('st-blue','checkCircle','ADMIN PRODUKSI',c.admin,'verifikasi & master')+
 stat('st-green','users','OPERATOR',c.operator,'muncul di pilihan formulir')+
-stat('st-amber','key','PERMINTAAN SANDI',pn,pn?'menunggu persetujuan Anda':'tidak ada yang menunggu');
+stat('st-amber','key','PERMINTAAN SANDI',pn,pn?'menunggu persetujuan Anda':'tidak ada yang menunggu')+
+`<div class="stc st-red click" data-act="u-ganti-sandi" role="button" tabindex="0" title="Klik: lihat hanya riwayat ganti sandi"><div class="stt"><span class="stl">GANTI SANDI</span><span class="sti">${icon('key',16)}</span></div><div class="stv" data-count="${_gs.length}">0</div><div class="sts">${_gs.length?`terakhir: ${esc(_gsLast)}`:'belum ada yang ganti sandi'}</div></div>`;
 $$('#uStats [data-count]').forEach(e=>countUp(e,Number(e.dataset.count)));
 $$('#uTabs .chip').forEach(b=>b.classList.toggle('active',b.dataset.tab===S.utab));
 $('#uPane').hidden=S.utab!=='pengguna';$('#uEmpty').hidden=true;$('#uSandi').hidden=S.utab!=='sandi';
@@ -3005,7 +3013,9 @@ case 'setup-save':await saveSetup();break;
 case 'setup-local':$('#setupW').classList.remove('show');await useLocal();break;
 case 'logout':await doLogout();break;
 case 'switch-account':$('#uMenu').hidden=true;await doLogout('switch');break;
-case 'login-refresh':{if(!isK())break;try{S.loginEvents=await DB.loginEvents()}catch(e){}renderLoginEvents();toast('Riwayat login dimuat ulang.',{type:'info',icon:'rotate',duration:2200});break}
+case 'login-filter':S.loginFilter=t.dataset.filter||'all';renderLoginEvents();sfx.tick();break;
+ case 'u-ganti-sandi':S.utab='login';S.loginFilter='GANTI_SANDI';renderUsers();sfx.tick();break;
+ case 'login-refresh':{if(!isK())break;try{S.loginEvents=await DB.loginEvents()}catch(e){}renderLoginEvents();toast('Riwayat login dimuat ulang.',{type:'info',icon:'rotate',duration:2200});break}
 case 'mypass':$('#uMenu').hidden=true;openPass(S.me.id);break;
 case 'pass-cancel':$('#passW').classList.remove('show');break;
 case 'pass-save':await savePass();break;
