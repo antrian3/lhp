@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V22 HP Fitur Form Pindah Ke Bawah</title>
+<title>MHI PAPER — Laporan Harian Produksi Kertas ECG/EKG — V19 Packing Dropdown Nama Sesuai Kotak Pack Roll</title>
 <meta name="description" content="Laporan harian produksi kertas ECG/EKG — Paper Pack, Paper Roll, Cutting Core, kegiatan di luar jobdesk. SN jumbo roll wajib, LOT tinta per warna, LOT pipa cutting. Tiga hak akses, rekap, verifikasi, export Excel, dan Riwayat Login.">
 <meta name="theme-color" content="#D6403C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23D6403C'/%3E%3Cpolyline points='4 12 8 12 10 6 13 18 15 12 20 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -22,7 +22,7 @@
 --plum:#7B4FC0;--plum-soft:#F0E9F9;--teal:#0FA3A3;--teal-soft:#E1F5F5;
 --fd:'Archivo Black','Archivo',sans-serif;
 --fb:'Archivo',system-ui,sans-serif;
---fm:'Inter','Archivo',system-ui,sans-serif; /* FIX 0: Inter = 0 oval polos, tanpa garis/titik di tengah */
+--fm:'Inter','Archivo',system-ui,sans-serif;
 --fn:'Sora','Archivo',system-ui,sans-serif;
 --fbrand:'Space Grotesk','Archivo',sans-serif;
 --num:'tnum' 1,'lnum' 1;
@@ -48,9 +48,7 @@ input,select,textarea{font-family:inherit}
 b,strong{font-weight:600}
 code{font-family:var(--fm);font-size:.92em;background:rgba(35,39,51,.06);padding:1px 5px;border-radius:4px}
 .mono{font-family:var(--fm);font-variant-numeric:tabular-nums lining-nums;font-feature-settings:'tnum' 1,'lnum' 1,'zero' 0;letter-spacing:.01em}
-/* FIX ANGKA 0 — matikan slashed/dotted zero di semua angka */
 body,.mono,code,.num,.p-doc,.p-tbl,.p-tbl *,.p-net,.p-time,.p-stamp{font-feature-settings:'tnum' 1,'lnum' 1,'zero' 0}
-
 .muted{color:var(--ink-3)}.sm{font-size:11px}.ta-r{text-align:right}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ic{display:inline-block;vertical-align:-2px;flex:none}
@@ -962,157 +960,253 @@ body[data-view="other"] #mbO{display:flex}
 .segs button{font-size:11px;padding:8px}
 .dg2.two{grid-template-columns:1fr}
 .dg2.ink3{grid-template-columns:1fr}}
-/* ===== V20 — HP lebih responsif & enak dilihat ===== */
-*{ -webkit-tap-highlight-color:transparent }
-button,.tab,.jc,.pk-box,.seg button,.ib{ touch-action:manipulation }
-html{ -webkit-text-size-adjust:100% }
-@media (max-width:760px){
-  :root{ --tb:102px; --gap:14px }
-  body{ font-size:15px; line-height:1.55 }
-  .wrap{ padding:0 12px }
-  .topbar{ height:auto; min-height:58px }
-  .tb-in{ flex-wrap:wrap; gap:6px 8px; padding:8px 0 7px }
-  .brand{ gap:9px } .brand-t b{ font-size:14.5px } .brand-t small{ font-size:8px; letter-spacing:.1em }
-  .tr{ margin-left:0; gap:6px } .sync span,.snd .mono{ display:none } .sync,.snd{ padding:7px 9px } .ubtn{ padding:4px 8px 4px 4px }
-  .tabs-wrap{ order:10; flex-basis:100%; width:100% } .tabs{ gap:6px; padding:2px 1px 1px; scroll-snap-type:x mandatory } .tab{ scroll-snap-align:start; padding:9px 12px; font-size:12.5px; min-height:38px; border-radius:9px } .tab .lbl{ display:inline } .tarrow{ display:none }
-  .umenu{ width:min(300px,calc(100vw - 20px)); right:-4px }
-  main{ padding-top:calc(var(--tb) + 10px); padding-bottom:118px }
-  .hero{ padding:14px 0 2px } .hero-title{ font-size:clamp(24px,7.2vw,30px); line-height:1.22; margin:10px 0 6px } .hero-sub{ font-size:13px; line-height:1.55 } .ecg{ height:44px; margin-top:10px }
-  .hero-top{ font-size:9px; gap:6px }
-  .card{ border-radius:14px } .ch{ padding:12px 14px; gap:10px } .ch h2{ font-size:14.5px } .cb{ padding:14px 12px } .sect{ margin-top:14px }
-  .field>label{ font-size:12.5px } .inp{ min-height:48px; padding:12px 14px; font-size:16px; border-radius:10px } select.inp{ padding-right:36px } textarea.inp{ min-height:84px; font-size:15px } .inp.mono{ font-size:14px } .help{ font-size:11.5px; line-height:1.5 }
-  .btn{ min-height:46px; padding:12px 16px; font-size:14px; border-radius:10px } .btn-sm{ min-height:40px; padding:9px 12px; font-size:12.5px } .btn-block{ width:100% }
-  .jenis{ grid-template-columns:1fr; gap:10px } .jc{ flex-direction:row; align-items:center; padding:12px 13px; gap:11px } .jc .ji{ width:38px; height:38px; flex:none } .jc b{ font-size:13.5px } .jc small{ font-size:11.5px }
-  .g2,.g3,.trace,.inkgrid{ grid-template-columns:1fr; gap:11px } .cb>.g2,.cb>.g3,.cb>.field{ margin-bottom:11px }
-  .pk-boxes{ gap:8px } .pk-box{ padding:11px 10px; border-radius:11px } .pk-box .pk-t{ font-size:13px } .pk-box .pk-d{ font-size:10.5px } .pk-box .pk-check{ width:19px; height:19px; top:8px; right:8px }
-  .seg{ width:100%; flex-wrap:wrap } .seg button{ flex:1 1 auto; padding:10px 8px; font-size:12.5px; min-height:40px } .segs button{ padding:10px 8px }
-  .sgrid{ grid-template-columns:1fr 1fr; gap:10px; margin-top:14px } .stc{ padding:13px 13px } .stv{ font-size:22px }
-  .ilist{ gap:11px } .icard{ border-radius:14px } .ih{ padding:9px 11px } .cchips{ margin-left:0; width:100%; order:3 } .ibody{ padding:13px 12px; gap:11px } .sn-field,.lot-group,.core-field,.kf{ padding:11px 11px } .inet,.itime{ padding:10px 11px; gap:7px } .inet .calc,.itime .calc{ margin-left:0; width:100%; text-align:left }
-  .mrow{ padding:12px 12px; gap:8px } .qcard{ padding:14px 13px } .opf{ gap:5px 14px } .opc{ padding:12px 12px; gap:10px }
-  .mbar{ padding:10px 12px calc(10px + env(safe-area-inset-bottom)); gap:10px } .mbs{ font-size:11px; white-space:normal; line-height:1.4 } .mbar .btn{ min-height:44px; padding:11px 14px; flex:none }
-  .modal{ width:100%; max-width:100%; border-radius:18px 18px 0 0; padding:18px 14px calc(18px + env(safe-area-inset-bottom)); max-height:92dvh } .mbtns{ gap:8px } .mbtns .btn{ flex:1 1 40% }
-  #drawer{ width:100vw; max-width:100vw } .dbody{ padding:14px 12px } .dfoot{ padding:10px 12px calc(10px + env(safe-area-inset-bottom)); gap:7px; flex-wrap:wrap } .dfoot .btn{ flex:1 1 40%; min-height:44px }
-  .rcards{ padding:12px 12px } .rcard{ padding:13px 12px } .rcnet{ padding:10px 11px } .rcst{ gap:6px }
-  .vgrid,.ugrid{ grid-template-columns:1fr; gap:11px } .vnums{ grid-template-columns:repeat(2,1fr); gap:9px } .dmeta{ grid-template-columns:1fr; gap:10px }
-  .lg-card{ padding:22px 18px } .mon-in{ padding:26px 18px; gap:20px } .mon-title{ font-size:clamp(28px,8vw,38px) }
-  .tbl{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch } .tbl table{ min-width:640px }
-}
-@media (max-width:480px){
-  :root{ --tb:98px }
-  .wrap{ padding:0 10px }
-  .brand-t b{ font-size:13.5px } .brand-t small{ display:none }
-  .tab{ padding:8px 10px; font-size:12px } .tab .lbl{ display:none }
-  .sgrid{ grid-template-columns:1fr } .vnums{ grid-template-columns:1fr 1fr }
-  .hero-title{ font-size:clamp(22px,7.5vw,26px) }
-  .cb{ padding:13px 11px } .ibody{ padding:12px 11px }
-  .inp{ font-size:16px }
-  .pk-boxes{ gap:7px } .pk-box{ padding:10px 9px }
-  .dfoot .btn{ flex:1 1 100% } .mbtns .btn{ flex:1 1 100% }
-  .rcst{ grid-template-columns:1fr 1fr }
-  #toasts{ left:10px; right:10px; bottom:calc(78px + env(safe-area-inset-bottom)) }
-}
-@media (max-width:360px){
-  .pk-box .pk-d{ display:none } .pk-box{ align-items:center; text-align:center } .pk-box .pk-t{ font-size:12.5px }
-  .cchips .cc{ font-size:10px; padding:2px 6px }
-}
-/* ===== V21 — HP dirombak: layout khusus HP, bukan sekadar diperkecil ===== */
-@media (max-width:760px){
-  :root{ --tb:104px; --gap:12px }
-  body{ background:#F7F3EC }
-  .wrap{ padding:0 12px }
-  .topbar{ height:auto; background:#FFFDF9; box-shadow:0 4px 16px rgba(80,55,25,.06); border-bottom:1px solid #EFE7D8 }
-  .tb-in{ display:grid; grid-template-columns:1fr auto; grid-template-rows:auto auto; gap:0 10px; padding:9px 0 0 }
-  .brand{ grid-column:1; grid-row:1 } .brand-t b{ font-size:15px; letter-spacing:.02em } .brand-t small{ display:none } .bm{ width:34px; height:34px; border-radius:9px }
-  .tr{ grid-column:2; grid-row:1; margin-left:0; gap:0 } .tr .sync,.tr .snd,.tr .clock{ display:none } .ubtn{ padding:2px; gap:0 } .ubt,.ubtn>span[data-ic]{ display:none } .av.sm{ width:34px; height:34px; font-size:11px; box-shadow:0 0 0 2px #fff,0 0 0 3px #EFE7D8 }
-  .tabs-wrap{ grid-column:1 / -1; grid-row:2; flex-basis:100%; width:100%; margin-top:9px; padding-bottom:9px } .tabs-wrap::before,.tabs-wrap::after{ display:none } .tabs{ gap:7px; padding:1px; overflow-x:auto; scrollbar-width:none } .tabs::-webkit-scrollbar{ display:none } .tab{ flex:none; padding:8px 13px; font-size:12.5px; font-weight:700; border-radius:99px; background:#F3EEE5; border:1px solid #EDE6D6; color:var(--ink-2); min-height:36px } .tab.active{ background:var(--red); border-color:var(--red); color:#fff; box-shadow:0 4px 12px rgba(214,64,60,.28) } .tab .lbl{ display:inline } .tarrow{ display:none } .tbadge{ background:#fff; color:var(--red) } .tab.active .tbadge{ background:rgba(255,255,255,.22); color:#fff }
-  .umenu{ width:min(300px,calc(100vw - 20px)); right:0; top:calc(100% + 10px) }
-  main{ padding-top:calc(var(--tb) + 8px); padding-bottom:152px }
-  .hero,.hero-small{ padding:10px 2px 0 } .hero-top{ display:none } .hero-title{ font-size:26px; line-height:1.15; margin:0 0 2px } .hero-sub{ font-size:13px; line-height:1.5; margin-top:4px } .ecg,.hero .ecg{ display:none }
-  .wiz{ margin:12px 0 0; padding:8px; gap:6px; border-radius:14px; border:1px solid #EFE7D8; box-shadow:none } .ws{ flex:1; justify-content:center; padding:8px 6px; border-radius:10px; background:#F7F3EC } .ws.active{ background:#FFF1F0 } .ws .wn{ width:24px; height:24px; font-size:11px } .ws b{ font-size:12.5px } .ws small{ display:none } .wl{ display:none }
-  .card{ border-radius:18px; border:1px solid #EFE7D8; box-shadow:0 2px 10px rgba(80,55,25,.04); margin-top:12px } .ch{ padding:13px 14px; gap:10px } .ch h2{ font-size:15px; line-height:1.25 } .ch p{ font-size:11.5px; line-height:1.45 } .step{ width:29px; height:29px; font-size:11.5px; flex:none } .cb{ padding:14px 12px } .sect{ margin-top:12px }
-  .jenis{ grid-template-columns:1fr 1fr; gap:10px } .jc{ flex-direction:column; align-items:flex-start; padding:13px 12px; gap:8px; border-radius:16px } .jc .ji{ width:36px; height:36px; border-radius:9px } .jc b{ font-size:13.5px; line-height:1.2 } .jc small{ font-size:11px; line-height:1.4 } .jc .jgo{ font-size:9px } .jck{ top:9px; right:9px; width:20px; height:20px }
-  .field>label{ font-size:12px; font-weight:700; letter-spacing:.02em } .inp{ min-height:50px; padding:12px 14px; font-size:16px; border-radius:12px; border:1.5px solid #E7DED0; background:#fff } .inp:focus{ border-color:var(--red); box-shadow:0 0 0 3px rgba(214,64,60,.12) } select.inp{ padding-right:38px } textarea.inp{ min-height:88px } .help{ font-size:11.5px }
-  .btn{ min-height:48px; padding:12px 16px; font-size:14px; border-radius:12px; font-weight:700 } .btn-sm{ min-height:42px; padding:10px 12px; font-size:12.5px } .btn-block{ width:100% }
-  .g2,.g3,.trace,.inkgrid{ grid-template-columns:1fr; gap:12px }
-  .pk-boxes{ gap:8px } .pk-box{ padding:12px 10px; border-radius:13px; align-items:center; text-align:center } .pk-box .pk-check{ top:7px; right:7px; width:19px; height:19px } .pk-box .pk-t{ font-size:13px } .pk-box .pk-d{ font-size:10.5px }
-  .seg{ width:100%; gap:4px; padding:3px } .seg button{ flex:1; padding:11px 8px; font-size:12.5px; min-height:42px; border-radius:9px }
-  .opf{ grid-template-columns:1fr; gap:8px } .opc{ padding:12px 12px } .qcard{ padding:14px 12px; gap:10px } .mrow{ padding:12px 12px }
-  .sgrid{ grid-template-columns:1fr 1fr; gap:10px; margin-top:12px } .stc{ padding:12px 12px; border-radius:14px } .stt{ gap:6px } .stl{ font-size:8.5px } .stv{ font-size:21px } .sti{ width:28px; height:28px }
-  .ilist{ gap:12px } .icard{ border-radius:16px } .ih{ padding:10px 12px; gap:7px } .iidx{ font-size:10px; padding:4px 8px } .cchips{ order:3; width:100%; gap:5px } .cchips .cc{ font-size:10.5px; padding:3px 8px } .iacts{ gap:5px } .ib{ width:36px; height:36px; border-radius:9px } .ibody{ padding:14px 12px; gap:12px } .sn-field,.lot-group,.core-field,.kf{ padding:12px 11px; border-radius:12px } .inet,.itime{ padding:11px 12px; border-radius:12px; font-size:13px } .inet .calc,.itime .calc{ width:100%; text-align:left; margin-left:0; margin-top:2px }
-  .mbar{ flex-direction:column; align-items:stretch; gap:8px; padding:10px 12px calc(12px + env(safe-area-inset-bottom)); background:#FFFDF9; border-top:1px solid #EFE7D8; box-shadow:0 -10px 28px rgba(80,55,25,.10) } .mbs{ white-space:normal; text-align:center; font-size:12px; line-height:1.5; background:#F7F3EC; border:1px solid #EFE7D8; padding:8px 10px; border-radius:10px } .mbar .btn{ width:100%; min-height:50px; font-size:14.5px }
-  .modal{ border-radius:20px 20px 0 0; padding:18px 14px calc(18px + env(safe-area-inset-bottom)) } .modal h3{ font-size:17px } .mbtns{ gap:8px } .mbtns .btn{ flex:1 1 40% }
-  #drawer{ width:100vw; max-width:100vw; border-left:none } .dh{ padding:12px 14px } .dbody{ padding:14px 12px } .dfoot{ padding:10px 12px calc(10px + env(safe-area-inset-bottom)); gap:8px } .dfoot .btn{ flex:1 1 40%; min-height:46px }
-  .rcards{ padding:12px 10px; gap:12px } .rcard{ padding:14px 12px; border-radius:16px } .rcnet{ padding:11px 12px; border-radius:12px } .rcst{ gap:6px } .ctabs{ flex-wrap:wrap; gap:6px } .ctabs button{ padding:8px 11px; font-size:12px; min-height:36px; border-radius:99px } .fl{ grid-template-columns:1fr; gap:9px } .sw2{ min-width:0 }
-  .vgrid,.ugrid{ grid-template-columns:1fr; gap:11px } .vnums{ grid-template-columns:1fr 1fr; gap:9px } .dmeta{ grid-template-columns:1fr 1fr; gap:9px } .dc{ padding:8px 10px }
-  #loginScreen{ grid-template-columns:1fr; grid-template-rows:auto 1fr; min-height:100dvh } .lg-mon{ min-height:0 } .mon-in{ padding:18px 16px 6px; gap:8px; justify-content:flex-start } .mon-brand b{ font-size:15px } .mon-title{ font-size:30px; line-height:1.05; margin:0 } .mon-ecg{ height:38px } .lg-panel{ padding:6px 12px 20px } .lg-card{ padding:20px 16px; border-radius:18px; box-shadow:0 8px 24px rgba(80,55,25,.08) }
-  .arow{ flex-direction:column; gap:8px } .arow .btn{ width:100% }
-  .tbl{ display:block; overflow-x:auto } .tbl table{ min-width:640px }
-}
-@media (max-width:480px){
-  :root{ --tb:100px }
-  .wrap{ padding:0 10px }
-  .hero-title{ font-size:24px } .hero-sub{ font-size:12.5px }
-  .jenis{ gap:8px } .jc{ padding:12px 10px } .jc b{ font-size:13px } .jc small{ font-size:10.5px }
-  .sgrid{ grid-template-columns:1fr 1fr } .stv{ font-size:19px }
-  .dmeta{ grid-template-columns:1fr 1fr }
-  .dfoot .btn,.mbtns .btn{ flex:1 1 100% }
-  #toasts{ left:10px; right:10px; bottom:calc(150px + env(safe-area-inset-bottom)) }
-}
-@media (max-width:360px){
-  .jenis{ grid-template-columns:1fr 1fr } .pk-box .pk-d{ display:none } .sgrid{ grid-template-columns:1fr } .dmeta{ grid-template-columns:1fr }
-}
-/* ===== V22 — HP: fitur form pindah ke bawah, atas bersih, tidak lagi terpotong ===== */
-.bnav{ display:none }
-html,body{ overflow-x:clip }
-main{ overflow-x:clip }
-.card,.icard,.rcard,.cb,.dbody,.field{ min-width:0 }
-@media (max-width:760px){
-  :root{ --tb:56px; --gap:12px }
-  /* Atas: hanya brand + avatar, tanpa tab */
-  .topbar{ height:56px; min-height:56px }
-  .tb-in{ display:flex; align-items:center; gap:10px; height:56px; padding:0 }
-  .tabs-wrap{ display:none }
-  .tr{ margin-left:auto } .tr .sync,.tr .snd,.tr .clock{ display:none }
-  .brand-t small{ display:none }
-  main{ padding-top:calc(var(--tb) + 12px); padding-bottom:96px }
-  body[data-view="form"] main,body[data-view="detail"] main,body[data-view="other"] main{ padding-bottom:196px }
-  /* Wizard atas disembunyikan — sudah jadi menu bawah Form / Detail */
-  .wiz{ display:none }
-  .hero,.hero-small{ padding:10px 2px 0 }
-  /* Bar bawah: navigasi utama */
-  .bnav{ display:flex; position:fixed; bottom:0; left:0; right:0; z-index:50; background:#FFFDF9; border-top:1px solid #EFE7D8; padding:6px 6px calc(6px + env(safe-area-inset-bottom)); gap:2px; box-shadow:0 -8px 24px rgba(80,55,25,.10) }
-  .bnav-item{ flex:1; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-width:0; min-height:54px; padding:6px 2px 5px; border-radius:12px; color:var(--ink-2); font:700 10.5px var(--fb); line-height:1.1; background:transparent }
-  .bnav-item span{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100% }
-  .bnav-item.active{ color:var(--red); background:#FFF1F0 }
-  .bnav-item .tbadge{ position:absolute; top:3px; left:calc(50% + 6px); font:700 9px var(--fn); padding:1px 5px; min-width:16px; border-radius:99px; background:var(--red); color:#fff; font-style:normal }
-  /* Bar form (ringkasan + Lanjut/Simpan) naik di atas navigasi bawah */
-  .mbar{ bottom:calc(62px + env(safe-area-inset-bottom)); z-index:45 }
-  #toasts{ bottom:calc(84px + env(safe-area-inset-bottom)) }
-  body[data-view="form"] #toasts,body[data-view="detail"] #toasts,body[data-view="other"] #toasts{ bottom:calc(196px + env(safe-area-inset-bottom)) }
-  /* Menu akun jadi bottom sheet di atas navigasi bawah, tidak terpotong di atas */
-  .umenu{ position:fixed; left:10px; right:10px; width:auto; top:auto; bottom:calc(72px + env(safe-area-inset-bottom)); max-height:62vh; overflow-y:auto; border-radius:16px }
-  /* Cegah terpotong: semua yang bisa meluber dipaksa wrap / scroll di dalam */
-  .wrap{ overflow-x:clip }
-  .ch{ flex-wrap:wrap } .ch>span.utag{ margin-left:0 }
-  .ctabs{ overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none } .ctabs::-webkit-scrollbar{ display:none } .ctabs button{ flex:none }
-  .fl{ grid-template-columns:1fr } .sw2{ min-width:0 }
-  .tbl{ display:block; overflow-x:auto } .tbl table{ min-width:600px }
-  .dmeta{ grid-template-columns:1fr 1fr }
-  .rcst{ grid-template-columns:1fr 1fr }
-}
-@media (max-width:480px){
-  :root{ --tb:56px }
-  .bnav-item{ font-size:10px; min-height:52px } .bnav-item .tbadge{ left:calc(50% + 4px) }
-  body[data-view="form"] main,body[data-view="detail"] main,body[data-view="other"] main{ padding-bottom:204px }
-  .dmeta{ grid-template-columns:1fr 1fr } .rcst{ grid-template-columns:1fr 1fr }
-}
 @media (prefers-reduced-motion:reduce){
-
-
-
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 .ecg .run,.mon-ecg .run{stroke-dasharray:none;animation:none}
 html{scroll-behavior:auto}}
+</style>
+<!-- =====================================================================
+  MHI PAPER · PATCH RESPONSIVE MOBILE (V19.1) — SUDAH MENYATU DI FILE INI
+  Portrait 320px+ · landscape HP · notch/safe-area · anti auto-zoom iOS ·
+  modal & menu akun anti-terpotong · tabel→kartu di landscape ·
+  grafik terbaca · target sentuh diperbesar · scrollbar tetap bergaya.
+====================================================================== -->
+<style id="mhi-mobile-fix">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:hidden}
+@supports (overflow-x:clip){html,body{overflow-x:clip}}
+#loginScreen{min-height:100vh;min-height:100dvh}
+.mw{align-items:flex-start;justify-content:flex-start}
+.mw>.modal{margin:auto}
+.modal{max-height:92vh;max-height:calc(100dvh - 24px)}
+.umenu{max-height:calc(100vh - var(--tb) - 20px);max-height:calc(100dvh - var(--tb) - 20px);overflow-y:auto;overscroll-behavior:contain}
+.umenu::-webkit-scrollbar{width:8px}
+.topbar{height:calc(var(--tb) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+main{padding-top:calc(var(--tb) + var(--gap) + env(safe-area-inset-top))}
+.aside{top:calc(var(--tb) + 16px + env(safe-area-inset-top));max-height:calc(100vh - var(--tb) - 32px - env(safe-area-inset-top))}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.dh{padding-top:calc(15px + env(safe-area-inset-top))}
+.dfoot{padding-bottom:calc(13px + env(safe-area-inset-bottom))}
+#drawer{padding-right:env(safe-area-inset-right)}
+.mon-in{padding-top:calc(52px + env(safe-area-inset-top));padding-left:max(46px,env(safe-area-inset-left))}
+.field,.icard{scroll-margin-top:calc(var(--tb) + env(safe-area-inset-top) + 18px);scroll-margin-bottom:120px}
+@media (max-width:1240px){
+  .mbar{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  main{padding-bottom:calc(122px + env(safe-area-inset-bottom))}
+  #toasts{bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media (max-width:1080px){
+  .mon-in{padding-top:calc(34px + env(safe-area-inset-top));padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+  .lg-panel{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+}
+@media (max-width:900px),(pointer:coarse){
+  .inp,select.inp,textarea.inp,.inp.num,.inp.mono,.ink .inp,.kf .inp,.tsel,#lgPass,#lgEmail{font-size:16px}
+  .tsel{min-width:148px}
+  .mw{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+  .modal{max-height:calc(100dvh - 20px)}
+}
+@media (pointer:coarse){
+  .ib{width:36px;height:36px}
+  .dh .ib,.uacts .ib{width:38px;height:38px}
+  .tarrow{width:32px;height:32px}
+  input[type=checkbox]{width:20px;height:20px}
+  .btn{min-height:42px}
+  .btn-sm{min-height:36px}
+  .seg button{min-height:38px}
+  .segs button{min-height:40px}
+  .lg-modes button{min-height:38px}
+  .tab{min-height:40px}
+  .chip{padding:8px 13px}
+  .chipx{width:22px;height:22px}
+  .lgb{padding:7px 12px}
+  .umi{padding:11px}
+  .eye{width:36px;height:36px}
+  .pw .inp{padding-right:48px}
+  .tx{width:28px;height:28px}
+  .grip{padding:6px}
+  .sw3{width:48px;height:28px}
+  .sw3::after{width:22px;height:22px}
+  .sw3.on::after{transform:translateX(20px)}
+  .mbar .btn{min-height:44px}
+}
+@media (max-width:560px){
+  .wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .ch{padding:12px 14px}
+  .ibody{padding:13px}
+  .rpick{grid-template-columns:1fr 1fr}
+  .rpick button{padding:9px 6px}
+  .mon-in{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:14px;gap:14px}
+  .mon-title{font-size:clamp(24px,7.6vw,32px)}
+  .mon-ecg{height:52px}
+  .mon-brand b{font-size:16px}
+  .lg-panel{padding-top:18px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  .lg-card{padding:18px 16px}
+}
+@media (max-width:420px){
+  .wiz{gap:7px;padding:9px 11px}
+  .ws{gap:7px;padding:3px 4px}
+  .ws small{display:none}
+  .ws b{font-size:12px}
+  .wn{width:25px;height:25px;font-size:11px}
+  .wl{min-width:10px}
+}
+@media (max-width:400px){
+  .tb-in{gap:8px}
+  .tr{gap:6px}
+  .brand .bm{width:34px;height:34px}
+  .sgrid{gap:9px}
+  .stc{padding:11px 12px}
+  .stl{letter-spacing:.07em;font-size:8.5px}
+  .stv{font-size:20px}
+  .sts{font-size:10px}
+}
+@media (max-width:760px){
+  #barChart{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  #barChart .csvg{min-width:560px}
+  #barChart::-webkit-scrollbar{height:8px}
+  .csvg .gt{font-size:12px}
+  .csvg .cl{font-size:12.5px}
+  .csvg .cv{font-size:11px}
+}
+@media (max-width:900px),(max-height:560px) and (orientation:landscape) and (max-width:1240px){
+  .tbl{display:none!important}
+  .rcards{display:flex;flex-direction:column;gap:11px;padding:13px}
+  .rcard{border:1.5px solid var(--line);border-radius:12px;padding:13px;background:#fff;cursor:pointer;animation:slideIn .25s ease}
+  .rcard.selected{border-color:var(--blue);background:var(--blue-soft)}
+  .rcard.flash{animation:rf 1.8s ease}
+  .rct{display:flex;align-items:center;gap:9px;margin-bottom:9px;flex-wrap:wrap}
+  .rct .cd{flex:1;min-width:0}
+  .rcop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .rcop b{font-size:12.5px}.rcop small{color:var(--ink-3);font-size:10.5px}
+  .rcsum{font-size:12px;color:var(--ink-2);margin-bottom:10px}
+  .rcket{font-size:11.5px;color:#5E379C;line-height:1.5;background:var(--plum-soft);border:1px solid #DECDF2;border-radius:8px;padding:8px 10px;margin-bottom:10px;display:flex;gap:8px}
+  .rcnet{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:10px;background:linear-gradient(145deg,#0E2E24,#123B2C);color:#EAFBF3;margin-bottom:10px;flex-wrap:wrap}
+  .rcnet label{font:600 8px var(--fm);letter-spacing:.12em;color:#7FCBAE;display:block}
+  .rcnet b{font:700 21px var(--fn);font-variant-numeric:tabular-nums;color:var(--green-bright)}
+  .rcnet .calc{font:500 10px var(--fn);color:#9FD8BF;margin-left:auto}
+  .rcnet.zero{background:linear-gradient(145deg,#33260B,#3D2E0C)}.rcnet.zero b{color:#F5B94E}
+  .rcnet.neg{background:linear-gradient(145deg,#3A1512,#451915)}.rcnet.neg b{color:#FF8A82}
+  .rcst{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+  .rcs{background:var(--surface-2);border-radius:8px;padding:6px 9px}
+  .rcs label{font:600 8px var(--fm);letter-spacing:.1em;color:var(--ink-3);display:block}
+  .rcs b{font:700 12.5px var(--fn);font-variant-numeric:tabular-nums}
+  .rcs b small{font-size:9px;color:var(--ink-3)}
+  .rcs.time{background:var(--plum-soft)}.rcs.time label{color:#7B4FC0}.rcs.time b{color:#5E379C}
+  .rctrace{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .rctrace span{font:500 9.5px var(--fm);padding:2px 7px;border-radius:99px;border:1px solid}
+  .rctrace .s1{color:#1D539E;background:var(--blue-soft);border-color:#C6DAF4}
+  .rctrace .s2{color:#5E379C;background:var(--plum-soft);border-color:#DECDF2}
+  .rcacts{display:flex;gap:7px}.rcacts .btn{flex:1}
+}
+@media (max-height:560px) and (orientation:landscape){
+  :root{--tb:54px;--gap:12px}
+  .tb-in{gap:9px}
+  .tr{gap:6px}
+  .sync span,.snd .mono,.ubt{display:none}
+  .sync{padding:6px}
+  .snd{padding:6px 8px}
+  .ubtn{padding:5px}
+  .tab{padding:7px 10px;font-size:12.5px}
+  .hero{padding:12px 0 4px}
+  .hero-top{flex-direction:row;align-items:center}
+  .hero-title{font-size:clamp(20px,3.2vw,26px);margin:8px 0 4px}
+  .hero-small{padding-top:10px}
+  .hero-small .hero-title{font-size:clamp(18px,2.6vw,23px);margin:8px 0 4px}
+  .hero-sub{font-size:12px;margin-top:0}
+  .ecg{height:28px;margin-top:8px}
+  .exchips{margin-top:8px;gap:6px}
+  .exchip{padding:5px 10px;font-size:11px}
+  .wiz{margin:10px 0 2px;padding:8px 12px}
+  .ws small{display:none}
+  .ws b{font-size:12px}
+  .wn{width:24px;height:24px;font-size:11px}
+  .eban{margin-top:10px;padding:9px 12px;font-size:12px}
+  .sect{margin-top:12px}
+  .ch{padding:10px 14px}
+  .ch h2{font-size:14px}
+  .cb{padding:12px 13px}
+  .mrow{padding:10px 12px;margin-bottom:12px}
+  .qcard{padding:12px 14px}
+  .dnote2{padding:10px 12px;font-size:12px}
+  .ilist{gap:11px}
+  .ih{padding:8px 11px}
+  .ibody{padding:12px;gap:11px}
+  .addb{margin-top:11px}
+  .wnav{margin-top:13px;padding-top:12px}
+  .sgrid{margin-top:10px;gap:9px}
+  .stc{padding:10px 12px}
+  .sti{width:26px;height:26px}
+  .stv{font-size:20px;margin:4px 0 1px}
+  .sts{font-size:10px}
+  .cgrid{margin-top:10px;gap:10px}
+  .ccard{padding:12px}
+  .cch{margin-bottom:9px}
+  .ctabs{margin-bottom:8px}
+  .legbtn{margin-bottom:9px}
+  .tool{margin-top:10px;padding:11px 12px}
+  .tbr+.tbr{margin-top:9px;padding-top:9px}
+  .tcard{margin-top:10px}
+  .bulk{margin-top:10px;padding:9px 12px}
+  .vgrid{margin-top:10px;gap:10px}
+  .vc{padding:12px;gap:9px}
+  .ugrid{margin-top:10px;gap:10px}
+  .uc{padding:12px;gap:9px}
+  .mgrid{margin-top:12px;gap:12px}
+  .hfoot{margin-top:9px}
+  .foot{margin-top:22px}
+  .mbar{padding:8px max(14px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+  main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  #toasts{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .dh{padding:calc(11px + env(safe-area-inset-top)) 14px 11px}
+  .dbody{padding:13px}
+  .dsec{margin-bottom:12px}
+  .di{padding:10px;margin-bottom:8px}
+  .dtot{padding:13px}
+  .dmeta{grid-template-columns:1fr 1fr}
+  .dfoot{gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  .dfoot .btn{padding:9px 11px;font-size:12.5px}
+  .modal{padding:16px}
+  .modal h3{font-size:15.5px}
+  .modal p{font-size:12px}
+  .mi{margin-top:10px}
+  .mbtns{margin-top:13px}
+  .rpick{grid-template-columns:repeat(4,1fr)}
+  .rpick button{padding:8px 6px}
+  .acct{padding:9px 11px;margin-top:10px}
+  .reveal{padding:10px 11px;margin-top:10px}
+  .smsg{margin-top:10px;padding:9px 11px}
+  .alist{max-height:56vh}
+  .plist{max-height:48vh}
+  .sqlb pre{max-height:110px}
+  .ncalc,.dncalc,.dnl .calc,.dtl .calc,.inet .calc,.itime .calc,.rcnet .calc{margin-left:auto;text-align:right;width:auto}
+  .vnums{grid-template-columns:repeat(4,1fr)}
+  .mleg{flex-direction:row}
+}
+@media (max-height:560px) and (orientation:landscape) and (min-width:640px){
+  .sgrid{grid-template-columns:repeat(3,1fr)}
+  .qcard{flex-direction:row;align-items:center}
+  .opf{grid-template-columns:auto auto}
+  #loginScreen{grid-template-columns:1fr 1fr}
+  .mon-in{padding:calc(18px + env(safe-area-inset-top)) max(22px,env(safe-area-inset-left)) 18px 22px;gap:12px;justify-content:center}
+  .mon-title{font-size:clamp(22px,3.4vw,32px)}
+  .mon-ecg{height:54px}
+  .mon-brand b{font-size:16px}
+  .bm.lg{width:40px;height:40px}
+  .lg-panel{padding:14px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) 16px}
+  .lg-card{padding:14px 16px}
+  .lg-head{margin-bottom:11px}
+  .lg-head h2{font-size:16px}
+  .lg-modes{margin-bottom:10px}
+  #loginForm{gap:10px}
+}
+@media (max-height:560px) and (orientation:landscape) and (max-width:700px){
+  .tab .lbl{display:none}
+}
+@media (max-height:560px) and (orientation:landscape) and (max-width:639px){
+  .mon-ecg{display:none}
+  .mon-in{padding:calc(14px + env(safe-area-inset-top)) 18px 14px;gap:9px}
+  .mon-title{font-size:21px}
+}
 </style>
 </head>
 <body data-view="login">
@@ -1488,7 +1582,6 @@ html{scroll-behavior:auto}}
 </section>
 <p class="foot">Design By Rajiv</p>
 </main>
-<nav class="bnav" id="bottomNav" aria-label="Navigasi bawah"></nav>
 <div id="scrim"></div>
 <aside id="drawer" role="dialog" aria-modal="true" aria-label="Detail laporan">
 <header class="dh"><div><small>DETAIL LAPORAN</small><span class="mono" id="dCode">—</span></div><button class="ib" data-act="drawer-close" aria-label="Tutup detail"><span data-ic="x" data-sz="18"></span></button></header>
@@ -1576,12 +1669,12 @@ drop policy if exists pr_del on public.password_requests;
 create policy pr_del on public.password_requests for delete to authenticated using (public.auth_role() = 'kepala');`;
 const SQL_LOGIN=`-- Tabel riwayat login & ganti sandi (V10) — kepala produksi melihat siapa ganti akun / ganti sandi, kapan, dari akun mana ke akun mana. Isi sandi TIDAK pernah disimpan di sini.
 create table if not exists public.login_events(
- id uuid primary key default gen_random_uuid(),
- actor_id uuid,
- kode text not null,
- aksi text not null,
- detail text,
- at timestamptz not null default now()
+id uuid primary key default gen_random_uuid(),
+actor_id uuid,
+kode text not null,
+aksi text not null,
+detail text,
+at timestamptz not null default now()
 );
 alter table public.login_events enable row level security;
 drop policy if exists login_insert on public.login_events;
@@ -1840,82 +1933,82 @@ if(S.mode==='cloud'&&DB.sb){try{await DB.sb.from('password_requests').delete().i
 }
 let loginPoll=null;
 async function pushLoginEvent(aksi,detail,who){
- const p=who||S.me;if(!p||!p.kode)return;
- if(aksi==='AUTO_LOGIN'){
-   const last=S.loginEvents.find(e=>e.actor===p.kode&&e.aksi==='AUTO_LOGIN');
-   if(last&&Date.now()-last.at<5*60*1000)return;
- }
- const ev={id:uid(),actor:p.kode,aksi,detail:detail||'',at:Date.now()};
- S.loginEvents.unshift(ev);S.loginEvents=S.loginEvents.slice(0,200);
- const c=$('#lgCnt');if(c)c.textContent=String(S.loginEvents.length);
- try{
-   if(S.mode==='cloud'&&DB.sb){
-     const{error}=await DB.sb.from('login_events').insert({actor_id:p.id||null,kode:p.kode,aksi,detail:detail||'',at:new Date(ev.at).toISOString()});
-     if(error)S.loginWarn=true;
-   }else if(S.mode==='local'&&Local.d){
-     Local.d.audit.unshift(ev);Local.d.audit=Local.d.audit.slice(0,400);Local.save();
-   }
- }catch(e){if(S.mode==='cloud')S.loginWarn=true}
+const p=who||S.me;if(!p||!p.kode)return;
+if(aksi==='AUTO_LOGIN'){
+const last=S.loginEvents.find(e=>e.actor===p.kode&&e.aksi==='AUTO_LOGIN');
+if(last&&Date.now()-last.at<5*60*1000)return;
+}
+const ev={id:uid(),actor:p.kode,aksi,detail:detail||'',at:Date.now()};
+S.loginEvents.unshift(ev);S.loginEvents=S.loginEvents.slice(0,200);
+const c=$('#lgCnt');if(c)c.textContent=String(S.loginEvents.length);
+try{
+if(S.mode==='cloud'&&DB.sb){
+const{error}=await DB.sb.from('login_events').insert({actor_id:p.id||null,kode:p.kode,aksi,detail:detail||'',at:new Date(ev.at).toISOString()});
+if(error)S.loginWarn=true;
+}else if(S.mode==='local'&&Local.d){
+Local.d.audit.unshift(ev);Local.d.audit=Local.d.audit.slice(0,400);Local.save();
+}
+}catch(e){if(S.mode==='cloud')S.loginWarn=true}
 }
 async function logPasswordChange(target,detail){
- if(!target||!target.kode)return;
- await pushLoginEvent('GANTI_SANDI',detail,target);
- const ev=S.loginEvents[0];
- if(ev&&ev.aksi==='GANTI_SANDI'&&!S.audit.some(a=>a.id===ev.id)){S.audit.unshift({id:ev.id,actor:ev.actor,aksi:'GANTI_SANDI',detail:ev.detail,at:ev.at});S.audit=S.audit.slice(0,200)}
+if(!target||!target.kode)return;
+await pushLoginEvent('GANTI_SANDI',detail,target);
+const ev=S.loginEvents[0];
+if(ev&&ev.aksi==='GANTI_SANDI'&&!S.audit.some(a=>a.id===ev.id)){S.audit.unshift({id:ev.id,actor:ev.actor,aksi:'GANTI_SANDI',detail:ev.detail,at:ev.at});S.audit=S.audit.slice(0,200)}
 }
 function auditCombined(){
- const map=new Map();
- S.audit.forEach(a=>{if(a&&a.id)map.set(a.id,a)});
- S.loginEvents.filter(e=>e.aksi==='GANTI_SANDI').forEach(e=>{if(!map.has(e.id))map.set(e.id,{id:e.id,actor:e.actor,aksi:'GANTI_SANDI',detail:e.detail,at:e.at})});
- return [...map.values()].sort((a,b)=>b.at-a.at);
+const map=new Map();
+S.audit.forEach(a=>{if(a&&a.id)map.set(a.id,a)});
+S.loginEvents.filter(e=>e.aksi==='GANTI_SANDI').forEach(e=>{if(!map.has(e.id))map.set(e.id,{id:e.id,actor:e.actor,aksi:'GANTI_SANDI',detail:e.detail,at:e.at})});
+return [...map.values()].sort((a,b)=>b.at-a.at);
 }
 function lastPasswordChangeFor(kode){
- const e=S.loginEvents.find(x=>x.actor===kode&&x.aksi==='GANTI_SANDI');
- return e?fTS(e.at):'Belum pernah';
+const e=S.loginEvents.find(x=>x.actor===kode&&x.aksi==='GANTI_SANDI');
+return e?fTS(e.at):'Belum pernah';
 }
 function lastLoginFor(kode){
- const e=S.loginEvents.find(x=>x.actor===kode&&['LOGIN','SWITCH','AUTO_LOGIN'].includes(x.aksi));
- return e?fTS(e.at):'Belum tercatat';
+const e=S.loginEvents.find(x=>x.actor===kode&&['LOGIN','SWITCH','AUTO_LOGIN'].includes(x.aksi));
+return e?fTS(e.at):'Belum tercatat';
 }
 function renderLoginEvents(){
- const b=$('#loginB');if(!b)return;
- const c=$('#lgCnt');if(c)c.textContent=String(S.loginEvents.length);
- const gs=S.loginEvents.filter(e=>e.aksi==='GANTI_SANDI');
- const chips=[['all','Semua',S.loginEvents.length],['GANTI_SANDI','Ganti Sandi',gs.length],['LOGIN','Masuk',S.loginEvents.filter(e=>e.aksi==='LOGIN'||e.aksi==='AUTO_LOGIN').length],['LOGOUT','Keluar',S.loginEvents.filter(e=>e.aksi==='LOGOUT').length],['SWITCH','Ganti Akun',S.loginEvents.filter(e=>e.aksi==='SWITCH').length]].map(([k,lbl,n])=>`<button class="chip${S.loginFilter===k?' active':''}" data-act="login-filter" data-filter="${k}">${lbl} (${n})</button>`).join('');
- const chipsHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${chips}</div>`;
- const sum=gs.length?`<div class="dnote2" style="margin-bottom:12px">${icon('key',15)}<span><b>Laporan ganti sandi: ${gs.length} kali tercatat.</b> Terakhir: <b>${esc((prof(gs[0].actor)||{nama:gs[0].actor}).nama)} (@${esc(gs[0].actor)})</b> · ${fTS(gs[0].at)} · ${esc(gs[0].detail||'')} — isi sandi tidak pernah disimpan atau ditampilkan.</span></div>`:`<div class="dnote2" style="margin-bottom:12px">${icon('key',15)}<span><b>Laporan ganti sandi: belum ada yang ganti sandi.</b> Begitu operator / pengguna ganti sandi, baris <b>GANTI SANDI</b> akan muncul di sini dan di Audit Log.</span></div>`;
- if(!S.loginEvents.length){
-   b.innerHTML=chipsHTML+sum+(S.mode==='cloud'
-     ?'<p class="muted sm">Belum ada riwayat login. Jika tabel <code>login_events</code> belum dibuat, jalankan SQL di tab <b>Diagnosa</b>, lalu minta operator login ulang.</p>'
-     :'<p class="muted sm">Belum ada riwayat login di perangkat ini. Mode lokal hanya mencatat login di perangkat yang sama.</p>');
-   return;
- }
- const list=S.loginFilter==='all'?S.loginEvents:S.loginEvents.filter(e=>S.loginFilter==='LOGIN'?['LOGIN','AUTO_LOGIN'].includes(e.aksi):e.aksi===S.loginFilter);
- if(!list.length){b.innerHTML=chipsHTML+sum+'<p class="muted sm">Tidak ada riwayat untuk filter ini. Klik <b>Semua</b> untuk melihat semua riwayat.</p>';return}
- b.innerHTML=chipsHTML+sum+list.slice(0,150).map(ev=>{
-   const w=prof(ev.actor)||dirOf(ev.actor)||{nama:ev.actor};
-   const lbl={LOGIN:'MASUK',LOGOUT:'KELUAR',SWITCH:'GANTI AKUN',AUTO_LOGIN:'MASUK OTOMATIS',GANTI_SANDI:'GANTI SANDI'}[ev.aksi]||ev.aksi;
-   const cl=ev.aksi==='SWITCH'?'del':(ev.aksi==='LOGOUT'||ev.aksi==='GANTI_SANDI')?'upd':'ins';
-   const ic=ev.aksi==='SWITCH'?'users':ev.aksi==='LOGOUT'?'logout':ev.aksi==='GANTI_SANDI'?'key':'userPlus';
-   return `<div class="ar"><span class="ari ${cl}">${icon(ic,14)}</span><span class="art"><b>${esc(lbl)} — ${esc(w.nama)} (@${esc(ev.actor)})</b><small>${esc(ev.detail||'')}</small></span><span class="artm">${fTS(ev.at)}</span></div>`;
- }).join('');
+const b=$('#loginB');if(!b)return;
+const c=$('#lgCnt');if(c)c.textContent=String(S.loginEvents.length);
+const gs=S.loginEvents.filter(e=>e.aksi==='GANTI_SANDI');
+const chips=[['all','Semua',S.loginEvents.length],['GANTI_SANDI','Ganti Sandi',gs.length],['LOGIN','Masuk',S.loginEvents.filter(e=>e.aksi==='LOGIN'||e.aksi==='AUTO_LOGIN').length],['LOGOUT','Keluar',S.loginEvents.filter(e=>e.aksi==='LOGOUT').length],['SWITCH','Ganti Akun',S.loginEvents.filter(e=>e.aksi==='SWITCH').length]].map(([k,lbl,n])=>`<button class="chip${S.loginFilter===k?' active':''}" data-act="login-filter" data-filter="${k}">${lbl} (${n})</button>`).join('');
+const chipsHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${chips}</div>`;
+const sum=gs.length?`<div class="dnote2" style="margin-bottom:12px">${icon('key',15)}<span><b>Laporan ganti sandi: ${gs.length} kali tercatat.</b> Terakhir: <b>${esc((prof(gs[0].actor)||{nama:gs[0].actor}).nama)} (@${esc(gs[0].actor)})</b> · ${fTS(gs[0].at)} · ${esc(gs[0].detail||'')} — isi sandi tidak pernah disimpan atau ditampilkan.</span></div>`:`<div class="dnote2" style="margin-bottom:12px">${icon('key',15)}<span><b>Laporan ganti sandi: belum ada yang ganti sandi.</b> Begitu operator / pengguna ganti sandi, baris <b>GANTI SANDI</b> akan muncul di sini dan di Audit Log.</span></div>`;
+if(!S.loginEvents.length){
+b.innerHTML=chipsHTML+sum+(S.mode==='cloud'
+?'<p class="muted sm">Belum ada riwayat login. Jika tabel <code>login_events</code> belum dibuat, jalankan SQL di tab <b>Diagnosa</b>, lalu minta operator login ulang.</p>'
+:'<p class="muted sm">Belum ada riwayat login di perangkat ini. Mode lokal hanya mencatat login di perangkat yang sama.</p>');
+return;
+}
+const list=S.loginFilter==='all'?S.loginEvents:S.loginEvents.filter(e=>S.loginFilter==='LOGIN'?['LOGIN','AUTO_LOGIN'].includes(e.aksi):e.aksi===S.loginFilter);
+if(!list.length){b.innerHTML=chipsHTML+sum+'<p class="muted sm">Tidak ada riwayat untuk filter ini. Klik <b>Semua</b> untuk melihat semua riwayat.</p>';return}
+b.innerHTML=chipsHTML+sum+list.slice(0,150).map(ev=>{
+const w=prof(ev.actor)||dirOf(ev.actor)||{nama:ev.actor};
+const lbl={LOGIN:'MASUK',LOGOUT:'KELUAR',SWITCH:'GANTI AKUN',AUTO_LOGIN:'MASUK OTOMATIS',GANTI_SANDI:'GANTI SANDI'}[ev.aksi]||ev.aksi;
+const cl=ev.aksi==='SWITCH'?'del':(ev.aksi==='LOGOUT'||ev.aksi==='GANTI_SANDI')?'upd':'ins';
+const ic=ev.aksi==='SWITCH'?'users':ev.aksi==='LOGOUT'?'logout':ev.aksi==='GANTI_SANDI'?'key':'userPlus';
+return `<div class="ar"><span class="ari ${cl}">${icon(ic,14)}</span><span class="art"><b>${esc(lbl)} — ${esc(w.nama)} (@${esc(ev.actor)})</b><small>${esc(ev.detail||'')}</small></span><span class="artm">${fTS(ev.at)}</span></div>`;
+}).join('');
 }
 function startLoginPoll(){
- if(loginPoll)clearInterval(loginPoll);loginPoll=null;
- if(!isK())return;
- loginPoll=setInterval(async()=>{
-   try{
-     if(!S.me||!isK())return;
-     const fresh=await DB.loginEvents();if(!Array.isArray(fresh))return;
-     if(fresh.length>S.loginEvents.length){
-       const baru=fresh.slice(0,fresh.length-S.loginEvents.length);
-       S.loginEvents=fresh;
-       const c=$('#lgCnt');if(c)c.textContent=String(fresh.length);
-       if(S.view==='users'&&(S.utab==='login'||S.utab==='audit'))renderUsers();
-       baru.forEach(ev=>{if(ev.aksi==='SWITCH')toast(`<b>@${esc(ev.actor)}</b> ganti akun — ${esc(ev.detail||'')}`,{type:'warn',icon:'users',duration:6000});else if(ev.aksi==='GANTI_SANDI')toast(`<b>@${esc(ev.actor)}</b> baru saja ganti sandi — ${esc(ev.detail||'')} (isi sandi tidak ditampilkan)`,{type:'warn',icon:'key',duration:6000});else if(ev.aksi==='LOGIN'||ev.aksi==='AUTO_LOGIN')toast(`<b>@${esc(ev.actor)}</b> masuk — ${esc(ev.detail||'')}`,{type:'info',icon:'users',duration:5000})});
-     }else if(fresh.length!==S.loginEvents.length){S.loginEvents=fresh;if(S.view==='users'&&(S.utab==='login'||S.utab==='audit'))renderUsers()}
-   }catch(e){}
- },30000);
+if(loginPoll)clearInterval(loginPoll);loginPoll=null;
+if(!isK())return;
+loginPoll=setInterval(async()=>{
+try{
+if(!S.me||!isK())return;
+const fresh=await DB.loginEvents();if(!Array.isArray(fresh))return;
+if(fresh.length>S.loginEvents.length){
+const baru=fresh.slice(0,fresh.length-S.loginEvents.length);
+S.loginEvents=fresh;
+const c=$('#lgCnt');if(c)c.textContent=String(fresh.length);
+if(S.view==='users'&&(S.utab==='login'||S.utab==='audit'))renderUsers();
+baru.forEach(ev=>{if(ev.aksi==='SWITCH')toast(`<b>@${esc(ev.actor)}</b> ganti akun — ${esc(ev.detail||'')}`,{type:'warn',icon:'users',duration:6000});else if(ev.aksi==='GANTI_SANDI')toast(`<b>@${esc(ev.actor)}</b> baru saja ganti sandi — ${esc(ev.detail||'')} (isi sandi tidak ditampilkan)`,{type:'warn',icon:'key',duration:6000});else if(ev.aksi==='LOGIN'||ev.aksi==='AUTO_LOGIN')toast(`<b>@${esc(ev.actor)}</b> masuk — ${esc(ev.detail||'')}`,{type:'info',icon:'users',duration:5000})});
+}else if(fresh.length!==S.loginEvents.length){S.loginEvents=fresh;if(S.view==='users'&&(S.utab==='login'||S.utab==='audit'))renderUsers()}
+}catch(e){}
+},30000);
 }
 const Local={d:null,
 load(){try{const r=localStorage.getItem(K.db);if(r){this.d=JSON.parse(r);if(this.d&&this.d.profiles&&this.d.profiles.length){
@@ -2226,7 +2319,6 @@ const t=[{v:'form',ic:'fileText',l:'Laporan Baru',n:'1'},{v:'detail',ic:'package
 {v:'history',ic:'barChart',l:['operator','packing'].includes(S.me.role)?'Riwayat Saya':'Riwayat & Rekap',b:vis().length},
 {v:'verify',ic:'checkCircle',l:'Verifikasi',b:pend},{v:'master',ic:'roll',l:'Master Produk'},{v:'users',ic:'userPlus',l:'Pengguna',b:S.profiles.length}].filter(x=>ACC[x.v].includes(S.me.role));
 $('#tabs').innerHTML=t.map(x=>`<button class="tab" data-act="nav" data-nav="${x.v}">${icon(x.ic,15)}<span class="lbl">${x.n?`<span class="mono" style="font-size:10px;opacity:.7">${x.n} · </span>`:''}${x.l}</span>${x.b!==undefined?`<span class="tbadge${x.b?'':' zero'}">${x.b}</span>`:''}</button>`).join('');
-const short={form:'Form',detail:'Detail',history:'Riwayat',verify:'Verifikasi',master:'Master',users:'Pengguna'};const bn=document.getElementById('bottomNav');if(bn)bn.innerHTML=t.map(x=>`<button class="bnav-item${(x.v===S.view||(S.view==='other'&&x.v==='form'))?' active':''}" data-act="nav" data-nav="${x.v}">${icon(x.ic,19)}<span>${short[x.v]||x.l}</span>${x.b!==undefined&&x.b?`<i class="tbadge">${x.b}</i>`:''}</button>`).join('');
 $$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.nav===S.view||(S.view==='other'&&b.dataset.nav==='form')));
 requestAnimationFrame(()=>{arrows();scrollAct()})}
 function arrows(){const w=$('#tabsWrap'),n=$('#tabs'),p=$('#tPrev'),x=$('#tNext');if(!w||!n)return;
@@ -2438,7 +2530,6 @@ function chkOp(sel,arr){const f=S.form;if(!f.operatorId){bad($(sel),'Pilih nama 
 function vIdent(){const f=S.form,a=[];chkOp('#f-op',a);if(!f.date)bad($('#f-date'),'Tanggal wajib diisi.',a);return done(a)}
 function vProd(){const f=S.form,a=[],cutOn=f.hasCut==='ya';chkOp('#f-op',a);if(!f.date)bad($('#f-date'),'Tanggal wajib diisi.',a);
 if(!cutOn)f.items.forEach(it=>{const q=k=>$(`#itemList [data-item="${it.key}"][data-f="${k}"]`);
-
 if(f.jenis==='packing'&&!['pack','roll','both'].includes(it.pengerjaan||'')){const qk=document.querySelector(`#itemList [data-act="pengerjaan-toggle"][data-key="${it.key}"]`);if(qk)bad(qk,'Pilih kotak Pack dan/atau Roll.',a);else bad(q('nama'),'Pilih kotak Pack dan/atau Roll.',a);}
 if(String(it.nama).trim().length<3)bad(q('nama'),'Nama produk min. 3 karakter.',a);
 if(!/^\d{6,14}$/.test(String(it.po).trim()))bad(q('po'),'PO: 6–14 digit angka.',a);
@@ -2907,7 +2998,7 @@ ${isPk?'':`<div class="dg2 ink3"><div class="dc im tr"><label>LOT TINTA MERAH</l
 ${!isPk&&leg&&!m&&!ihh&&!ig?`<div class="dc lot tr" style="margin-top:7px"><label>NO. LOT TINTA</label><b>${esc(leg)}</b></div>`:''}
 ${isPk?`<div class="dg2 two"><div class="dc"><label>PERSIAPAN</label><b>${num(it.prep)}′</b></div><div class="dc"><label>OPERASIONAL</label><b>${num(it.ops)}′</b></div></div>`:`<div class="dg2"><div class="dc"><label>PERSIAPAN</label><b>${num(it.prep)}′</b></div><div class="dc"><label>SETTING</label><b>${num(it.setting)}′</b></div><div class="dc"><label>OPERASIONAL</label><b>${num(it.ops)}′</b></div></div>`}
 <div class="dg2 two"><div class="dc hl"><label>HASIL</label><b>${fNum(ih)}${isPk?'':` <small>${iu}</small>`}</b></div><div class="dc warn"><label>REJECT</label><b>${fNum(ir)}${isPk?'':` <small>${iu}</small>`}</b></div></div>
-${k?`<div class="dket">${icon('note',13)}<div><label>KETERANGAN</label><p>${esc(k)}</p></div></div>`:(ir>0?`<div class="dket" style="border-left-color:var(--amber)">${icon('alert',13)}<div><label>KETERANGAN</label><p style="color:#B26F05">Belum diisi — ada ${fNum(ir)}${isPk?'':' '+iu} reject tanpa penjelasan.</p></div></div>`:'')}
+${k?`<div class="dket">${icon('note',13)}<div><label>KETERANGAN</label><p>${esc(k)}</p></div>`:(ir>0?`<div class="dket" style="border-left-color:var(--amber)">${icon('alert',13)}<div><label>KETERANGAN</label><p style="color:#B26F05">Belum diisi — ada ${fNum(ir)}${isPk?'':' '+iu} reject tanpa penjelasan.</p></div></div>`:'')}
 <div class="dnl">${icon('sigma',13)} Hasil bersih kegiatan ini <b>${fNum(ih-ir)}</b>${isPk?'':` ${iu}`}<span class="calc">${fNum(ih)} − ${fNum(ir)}</span></div>
 ${tlHTML(iw,pct(iw,w),isPk?`${num(it.prep)} + ${num(it.ops)} mnt`:`${num(it.prep)} + ${num(it.setting)} + ${num(it.ops)} mnt`,bdSeg(num(it.prep),num(it.setting),num(it.ops),0,0),false)}</div>`}).join('')}
 else s+=`<div class="dnote2 teal" style="margin-bottom:12px">${icon('info',15)}<span>Shift ini hanya mengerjakan <b>Cutting Core</b> — tidak ada item produksi kertas.</span></div>`;
@@ -2917,7 +3008,7 @@ return `<div class="di" style="border-color:#B9E4E4"><div class="dih"><span clas
 <div class="dg2 two"><div class="dc"><label>UKURAN PENGERJAAN</label><b>${esc(c.ukuran)}</b></div><div class="dc core tr"><label>NO. LOT PIPA</label><b>${lp?esc(lp):'—'}</b></div></div>
 <div class="dg2"><div class="dc"><label>PERSIAPAN</label><b>${num(c.prep)}′</b></div><div class="dc"><label>SETTING</label><b>${num(c.setting)}′</b></div><div class="dc"><label>OPERASIONAL</label><b>${num(c.ops)}′</b></div></div>
 <div class="dg2 two"><div class="dc hl"><label>HASIL</label><b>${fNum(ch)} <small>pcs</small></b></div><div class="dc warn"><label>REJECT</label><b>${fNum(cr)} <small>pcs</small></b></div></div>
-${k?`<div class="dket">${icon('note',13)}<div><label>KETERANGAN</label><p>${esc(k)}</p></div></div>`:(cr>0?`<div class="dket" style="border-left-color:var(--amber)">${icon('alert',13)}<div><label>KETERANGAN</label><p style="color:#B26F05">Belum diisi — ada ${fNum(cr)} pcs reject tanpa penjelasan.</p></div></div>`:'')}
+${k?`<div class="dket">${icon('note',13)}<div><label>KETERANGAN</label><p>${esc(k)}</p></div>`:(cr>0?`<div class="dket" style="border-left-color:var(--amber)">${icon('alert',13)}<div><label>KETERANGAN</label><p style="color:#B26F05">Belum diisi — ada ${fNum(cr)} pcs reject tanpa penjelasan.</p></div></div>`:'')}
 <div class="dnl">${icon('sigma',13)} Hasil bersih cutting ini <b>${fNum(ch-cr)}</b> pcs<span class="calc">${fNum(ch)} − ${fNum(cr)}</span></div>
 ${tlHTML(cww,pct(cww,w),`${num(c.prep)} + ${num(c.setting)} + ${num(c.ops)} mnt`,bdSeg(num(c.prep),num(c.setting),num(c.ops),0,0),false)}</div>`}).join('')}
 const ex=r.extra||[];
@@ -3200,8 +3291,8 @@ case 'setup-local':$('#setupW').classList.remove('show');await useLocal();break;
 case 'logout':await doLogout();break;
 case 'switch-account':$('#uMenu').hidden=true;await doLogout('switch');break;
 case 'login-filter':S.loginFilter=t.dataset.filter||'all';renderLoginEvents();sfx.tick();break;
- case 'u-ganti-sandi':S.utab='login';S.loginFilter='GANTI_SANDI';renderUsers();sfx.tick();break;
- case 'login-refresh':{if(!isK())break;try{S.loginEvents=await DB.loginEvents()}catch(e){}renderLoginEvents();toast('Riwayat login dimuat ulang.',{type:'info',icon:'rotate',duration:2200});break}
+case 'u-ganti-sandi':S.utab='login';S.loginFilter='GANTI_SANDI';renderUsers();sfx.tick();break;
+case 'login-refresh':{if(!isK())break;try{S.loginEvents=await DB.loginEvents()}catch(e){}renderLoginEvents();toast('Riwayat login dimuat ulang.',{type:'info',icon:'rotate',duration:2200});break}
 case 'mypass':$('#uMenu').hidden=true;openPass(S.me.id);break;
 case 'pass-cancel':$('#passW').classList.remove('show');break;
 case 'pass-save':await savePass();break;
